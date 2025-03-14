@@ -1,8 +1,11 @@
-import Express from 'express'
+import { createServer } from 'http';
+import app from './app';
 
-const app = Express()
-const PORT: number = 3000
+const server = createServer(app);
+const PORT: number = 3000;
 
-app.listen(PORT, () => {
-    console.log(`Running on port ${PORT}`)
-})
+server.listen(PORT, () => {
+    console.log(`Running on port ${PORT}`);
+});
+
+export default app;
