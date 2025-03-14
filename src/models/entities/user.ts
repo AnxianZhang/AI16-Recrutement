@@ -1,11 +1,12 @@
 
 export type User = {
-    firstName: string,
-    lastName: string,
     email: string,
     password: string,
+    firstName?: string,
+    lastName?: string,
     phoneNumber?: string,
-    status: "inactive" | "active",
+    status: 'inactive' | 'active',
+    userType: 'candidate' | 'recruiter' | 'administrator',
     createdAt: Date,
     siren?: string,
 };
