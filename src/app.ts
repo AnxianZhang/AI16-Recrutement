@@ -1,6 +1,8 @@
 import Express from "express";
 import {configureHandlebars} from "./midlewares/handlebars";
 import layoutRoute from "./controllers/routes/page-route";
+import userRouter from "./controllers/routes/user-routes";
+
 
 const App: Express.Express = Express();
 
@@ -12,5 +14,7 @@ App.use(Express.urlencoded({
 }));
 
 App.use('/', layoutRoute);
+
+App.use('/api/auth/register', userRouter);
 
 export default App;
