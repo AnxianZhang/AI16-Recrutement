@@ -1,4 +1,4 @@
-import { User } from '../entities/user';
+import { User, UserStatus, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
 
 export const register = async (email: string, password: string, firstName?: string, lastName?: string, phoneNumber?: string): Promise<void> => {
@@ -8,8 +8,8 @@ export const register = async (email: string, password: string, firstName?: stri
         email,
         password,
         phoneNumber,
-        status: 'active',
-        userType: 'candidate',
+        status: UserStatus.active,
+        userType: UserType.candidate,
         createdAt: new Date()
     };
 

@@ -1,12 +1,22 @@
+export enum UserType {
+    candidate,
+    recruiter, 
+    administrator
+};
 
-export type User = {
+export enum UserStatus {
+    active,
+    inactive
+};
+
+export interface User {
     email: string,
     password: string,
     firstName?: string,
     lastName?: string,
     phoneNumber?: string,
-    status: 'inactive' | 'active',
-    userType: 'candidate' | 'recruiter' | 'administrator',
+    status: UserStatus,
+    userType: UserType,
     createdAt: Date,
     siren?: string,
 };
