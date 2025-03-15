@@ -13,8 +13,10 @@
   "authors": "TEA Steven, ZHANG Anxian",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "handlebars": "^4.7.8",
+    "jsonschema": "^1.5.0",
     "mysql2": "^3.13.0"
   },
   "devDependencies": {
