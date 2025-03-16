@@ -24,6 +24,20 @@ export const register = async (email: string, password: string, firstName?: stri
     await UserRepository.insert(user);
 }
 
+export const login = async (email: string, password: string): Promise<void> => {
+    const user = await UserRepository.getUserByEmail(email);
+    
+    if(user === undefined) {
+        throw Error('User not defined');
+    }
+
+    if(user.email == email && user.password == password) {
+        console.log('ok');
+    } else {
+        throw Error('Incorrect password');
+    }
+}
+
 const isPasswordValid = (password: string): boolean => {
     // Check if password contains upper and lowercase characters, number and special character
     const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/;

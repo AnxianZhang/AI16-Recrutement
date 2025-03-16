@@ -5,5 +5,6 @@ import { userSchema } from '../../models/entities/schemas/user-schema';
 
 const authRouter = Router();
 authRouter.post('/register/', validateSchema(userSchema), UserController.register);
+authRouter.post('/login/', UserController.login);
 
 export default authRouter;
