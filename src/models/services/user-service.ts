@@ -14,8 +14,11 @@ export const register = async (email: string, password: string, firstName?: stri
     };
 
     const emails = await UserRepository.getUserEmails();
-    if(emails.includes(email) || isPasswordValid(password)) {
-        throw new Error('Email already exists')
+    if(emails.includes(email)) {
+        throw new Error('Email already exists');
+    }
+    if(!isPasswordValid(password)) {
+        throw new Error('Password is not valid');
     }
 
     await UserRepository.insert(user);

@@ -18,6 +18,6 @@ App.use(Express.urlencoded({
 
 App.use('/', layoutRoute);
 
-App.use('/api/auth/register', userRouter);
+App.use('/api/auth', userRouter);
 
 export default App;
