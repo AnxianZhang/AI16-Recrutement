@@ -1,12 +1,12 @@
 export enum UserType {
-    candidate,
-    recruiter, 
-    administrator
+    candidate = 'candidate',
+    recruiter = 'recruiter', 
+    administrator = 'administrator'
 };
 
 export enum UserStatus {
-    active,
-    inactive
+    active = 'active',
+    inactive = 'inactive'
 };
 
 export interface User {
