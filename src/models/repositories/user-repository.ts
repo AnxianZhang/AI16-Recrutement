@@ -36,3 +36,21 @@ export const getUserEmails = async (): Promise<string[]> => {
         throw error;
     }
 };
+
+export const getUserByEmail = async (email: string): Promise<User | undefined> => {
+    const connection = await connectDatabase();
+    
+    try {
+        const [users] = await connection.execute<(RowDataPacket & User)[]>(
+            'SELECT * FROM User WHERE email = ? LIMIT 1',
+            toSQLValues(email)
+        );
+
+        return users.length > 0 ? users[0] : undefined;
+    } catch (error) {
+        console.error(error);
+        throw error;
+    } finally {
+        await disconnectDatabase();
+    }
+};
