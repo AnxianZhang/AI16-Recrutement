@@ -2,7 +2,7 @@ import Express from "express";
 import { configDotenv } from 'dotenv';
 
 import {configureHandlebars} from "./midlewares/handlebars";
-import layoutRoute from "./controllers/routes/page-route";
+import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
 
 
