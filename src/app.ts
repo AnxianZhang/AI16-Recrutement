@@ -1,6 +1,6 @@
 import Express from "express";
 
-import './configs/doten';
+import './configs/dotenv';
 import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
 import {configureHandlebars} from "./configs/handlebars";
