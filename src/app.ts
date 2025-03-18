@@ -1,14 +1,13 @@
 import Express from "express";
-import { configDotenv } from 'dotenv';
 
-import {configureHandlebars} from "./midlewares/handlebars";
+import './configs/doten';
 import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
+import {configureHandlebars} from "./configs/handlebars";
 
 
 const App: Express.Express = Express();
 
-configDotenv();
 configureHandlebars(App);
 
 App.use(Express.json());

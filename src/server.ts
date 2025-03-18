@@ -1,6 +1,5 @@
 import App from './app';
-
-const PORT: number = 3000;
+import {PORT} from "./configs/env-constants";
 
 App.listen(PORT, (): void => {
     console.log(`Running on port ${PORT}`);
