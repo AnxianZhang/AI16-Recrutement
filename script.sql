@@ -91,16 +91,16 @@ CREATE TABLE Offer
 CREATE TABLE JobApplication
 (
     dateApplication TIMESTAMP,
-    offerNum        INTEGER     NOT NULL REFERENCES Offer (num),
-    idPerson        VARCHAR(50) NOT NULL REFERENCES User (idPerson),
+    offerNum        INTEGER NOT NULL REFERENCES Offer (num),
+    idPerson        INTEGER NOT NULL REFERENCES User (idPerson),
     PRIMARY KEY (offerNum, idPerson)
 );
 
 CREATE TABLE Attachment
 (
     attachedFilePath VARCHAR(100),
-    offerNum         INTEGER     NOT NULL REFERENCES Offer (num),
-    idPerson         VARCHAR(50) NOT NULL REFERENCES User (idPerson),
+    offerNum         INTEGER NOT NULL REFERENCES Offer (num),
+    idPerson         INTEGER NOT NULL REFERENCES User (idPerson),
     PRIMARY KEY (offerNum, idPerson)
 );
 
