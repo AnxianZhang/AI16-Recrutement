@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import * as UserController from '../user-controller';
-import { validateSchema } from '../../models/middlewares/validate-schema';
-import { userSchema } from '../../models/entities/schemas/user-schema';
+import {authenticateToken} from "../../middlewares/authenticate-token";
 
-const authRouter = Router();
-authRouter.post('/register/', validateSchema(userSchema), UserController.register);
-authRouter.post('/login/', UserController.login);
+// Route for all operations related to users like, getting all user, delete .... (CRUD Operation)
+const userRoute = Router();
 
-export default authRouter;
+userRoute.get('/data', authenticateToken, UserController.data);
+
+export default userRoute;

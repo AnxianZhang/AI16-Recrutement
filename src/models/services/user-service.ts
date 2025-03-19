@@ -24,15 +24,15 @@ export const register = async (email: string, password: string, firstName?: stri
     await UserRepository.insert(user);
 }
 
-export const login = async (email: string, password: string): Promise<void> => {
+export const login = async (email: string, password: string): Promise<User> => {
     const user = await UserRepository.getUserByEmail(email);
-    
+
     if(user === undefined) {
         throw Error('User not defined');
     }
 
     if(user.email == email && user.password == password) {
-        console.log('ok');
+        return user;
     } else {
         throw Error('Incorrect password');
     }

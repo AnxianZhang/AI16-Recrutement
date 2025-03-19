@@ -1,23 +1,26 @@
 import Express from "express";
-import { configDotenv } from 'dotenv';
+import cookieParser from "cookie-parser";
 
-import {configureHandlebars} from "./midlewares/handlebars";
-import layoutRoute from "./controllers/routes/page-route";
+import './configs/dotenv';
+import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
+import authRouter from "./controllers/routes/auth-routes";
+import {configureHandlebars} from "./configs/handlebars";
 
 
 const App: Express.Express = Express();
 
-configDotenv();
 configureHandlebars(App);
 
+App.use(cookieParser()); // possible to sign cookies
 App.use(Express.json());
 App.use(Express.urlencoded({
-    extended: true,
+    extended: true, // all composed objects
 }));
 
 App.use('/', layoutRoute);
 
-App.use('/api/auth', userRouter);
+App.use('/api/auth', authRouter);
+App.use('/api/user', userRouter);
 
 export default App;
