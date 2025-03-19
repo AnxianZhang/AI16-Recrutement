@@ -6,19 +6,11 @@ DROP TABLE IF EXISTS JobDescription;
 DROP TABLE IF EXISTS EmploymentStatus;
 DROP TABLE IF EXISTS JobType;
 DROP TABLE IF EXISTS Admin;
+DROP TABLE IF EXISTS OrganisationRequest;
 DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Person;
 DROP TABLE IF EXISTS Organization;
 DROP TABLE IF EXISTS OrganizationType;
-DROP TABLE IF EXISTS OrganisationRequest;
-
-CREATE TABLE OrganisationRequest
-(
-    idRequest    int PRIMARY KEY,
-    siren        VARCHAR(30) UNIQUE NOT NULL,
-    name         VARCHAR(50),
-    headquarters VARCHAR(100)
-);
 
 CREATE TABLE OrganizationType
 (
@@ -53,6 +45,17 @@ CREATE TABLE User
 
     CONSTRAINT PK_USER_ID FOREIGN KEY (idPerson) REFERENCES Person (idPerson),
     CONSTRAINT FK_USER_AFFECTED_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren)
+);
+
+CREATE TABLE OrganisationRequest
+(
+    idRequest    INTEGER PRIMARY KEY,
+    idRecruiter       INTEGER,
+    siren        VARCHAR(30) UNIQUE NOT NULL,
+    name         VARCHAR(50),
+    headquarters VARCHAR(100),
+
+    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idUser) REFERENCES User (idPerson)
 );
 
 CREATE TABLE Admin
@@ -161,7 +164,7 @@ VALUES ('Cadre'),
        ('CDD'),
        ('Temps partiel'),
        ('Stage'),
-       ('Alternance');
+       ('Alternant');
 INSERT INTO JobDescription
 VALUES (1, '000 0000 10000 0000', 'Développeur', 'Informatique', 'CDD', 1, '50h/semaine, 0 jour télétravail',
         'Un bon travail si vous cherchez de l expérience', '1000€ / mois'),
