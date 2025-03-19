@@ -9,6 +9,18 @@ DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Person;
 DROP TABLE IF EXISTS Organization;
 DROP TABLE IF EXISTS OrganizationType;
+DROP TABLE IF EXISTS OrganisationRequest;
+
+CREATE TABLE OrganisationRequest(
+    idRequest int PRIMARY KEY,
+    siren VARCHAR(30) UNIQUE NOT NULL,
+    name VARCHAR(50),
+    headquarters VARCHAR(100)
+)
+
+CREATE TABLE Admin(
+    idAdmin int PRIMARY KEY REFERENCES User(idPerson),
+)
 
 CREATE TABLE OrganizationType(
     label VARCHAR(30) PRIMARY KEY
