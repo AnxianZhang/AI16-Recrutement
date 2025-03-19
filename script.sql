@@ -18,7 +18,7 @@ CREATE TABLE Organization(
     siren VARCHAR(30) PRIMARY KEY,
     name VARCHAR(50),
     headquarters VARCHAR(100),
-    typeOrganization VARCHAR(30) REFERENCES OrganizationType(label)
+    typeOrganization VARCHAR(30) REFERENCES OrganizationType(label) NOT NULL
 );
 
 CREATE TABLE Person(
@@ -33,7 +33,7 @@ CREATE TABLE User(
     password VARCHAR(50) NOT NULL,
     createdAt TIMESTAMP NOT NULL,
     status ENUM('active', 'inactive'),
-    userType ENUM('candidate', 'recruiter', 'administrator'),
+    userType ENUM('candidate', 'recruiter', 'administrator') NOT NULL,
     siren VARCHAR(30) REFERENCES Organization(siren)
 );
 
@@ -47,11 +47,11 @@ CREATE TABLE EmploymentStatus(
 
 CREATE TABLE JobDescription(
     id INTEGER PRIMARY KEY AUTO_INCREMENT,
-    siren VARCHAR(30) REFERENCES Organization(siren),
+    siren VARCHAR(30) REFERENCES Organization(siren) NOT NULL,
     jobName VARCHAR(50),
-    jobType VARCHAR(30) REFERENCES JobType(label),
-    employmentStatus VARCHAR(30) REFERENCES EmploymentStatus(label),
-    idManager INTEGER REFERENCES Person(idPerson),
+    jobType VARCHAR(30) REFERENCES JobType(label) NOT NULL,
+    employmentStatus VARCHAR(30) REFERENCES EmploymentStatus(label) NOT NULL,
+    idManager INTEGER REFERENCES Person(idPerson) NOT NULL,
     workSchedule VARCHAR(50),
     jobDescription TEXT,
     salaryRange VARCHAR(50)
@@ -59,7 +59,7 @@ CREATE TABLE JobDescription(
 
 CREATE TABLE Offer(
     num INTEGER PRIMARY KEY AUTO_INCREMENT,
-    jobId INTEGER REFERENCES JobDescription(id),
+    jobId INTEGER REFERENCES JobDescription(id) NOT NULL,
     status ENUM('not published', 'published', 'expired'),
     validDate TIMESTAMP,
     additionnalInfo TEXT
@@ -67,15 +67,15 @@ CREATE TABLE Offer(
 
 CREATE TABLE JobApplication(
     dateApplication TIMESTAMP,
-    offerNum INTEGER REFERENCES Offer(num),
-    idPerson VARCHAR(50) REFERENCES User(idPerson),
+    offerNum INTEGER REFERENCES Offer(num) NOT NULL,
+    idPerson VARCHAR(50) REFERENCES User(idPerson) NOT NULL,
     PRIMARY KEY(offerNum, idPerson)
 );
 
 CREATE TABLE Attachment(
     attachedFilePath VARCHAR(100),
-    offerNum INTEGER REFERENCES Offer(num),
-    idPerson VARCHAR(50) REFERENCES User(idPerson),
+    offerNum INTEGER REFERENCES Offer(num) NOT NULL,
+    idPerson VARCHAR(50) REFERENCES User(idPerson) NOT NULL,
     PRIMARY KEY(offerNum, idPerson)
 );
 
