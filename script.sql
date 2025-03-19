@@ -1,14 +1,13 @@
-use
-recrutementweb;
+use recrutementweb;
 DROP TABLE IF EXISTS Attachment;
 DROP TABLE IF EXISTS JobApplication;
 DROP TABLE IF EXISTS Offer;
 DROP TABLE IF EXISTS JobDescription;
 DROP TABLE IF EXISTS EmploymentStatus;
 DROP TABLE IF EXISTS JobType;
+DROP TABLE IF EXISTS Admin;
 DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Person;
-DROP TABLE IF EXISTS Admin;
 DROP TABLE IF EXISTS Organization;
 DROP TABLE IF EXISTS OrganizationType;
 DROP TABLE IF EXISTS OrganisationRequest;
@@ -31,7 +30,8 @@ CREATE TABLE Organization
     siren            VARCHAR(30) PRIMARY KEY,
     name             VARCHAR(50),
     headquarters     VARCHAR(100),
-    typeOrganization VARCHAR(30) NOT NULL REFERENCES OrganizationType (label)
+    typeOrganization VARCHAR(30) NOT NULL,
+    CONSTRAINT FK_ORGANISATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
 );
 
 CREATE TABLE Person
@@ -43,18 +43,23 @@ CREATE TABLE Person
 
 CREATE TABLE User
 (
-    idPerson  INTEGER PRIMARY KEY REFERENCES Person (idPerson),
+    idPerson  INTEGER PRIMARY KEY,
     email     VARCHAR(50) NOT NULL UNIQUE,
     password  VARCHAR(50) NOT NULL,
     createdAt TIMESTAMP   NOT NULL,
     status    ENUM ('active', 'inactive'),
     userType  ENUM ('candidate', 'recruiter', 'administrator') NOT NULL,
-    siren     VARCHAR(30) REFERENCES Organization (siren)
+    siren     VARCHAR(30) NOT NULL,
+
+    CONSTRAINT PK_USER_ID FOREIGN KEY (idPerson) REFERENCES Person (idPerson),
+    CONSTRAINT FK_USER_AFFECTED_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren)
 );
 
 CREATE TABLE Admin
 (
-    idAdmin INT PRIMARY KEY REFERENCES User (idPerson)
+    idAdmin INTEGER PRIMARY KEY,
+
+    CONSTRAINT FK_ADMIN_ID FOREIGN KEY (idAdmin) REFERENCES User (idPerson)
 );
 
 CREATE TABLE JobType
@@ -70,39 +75,52 @@ CREATE TABLE EmploymentStatus
 CREATE TABLE JobDescription
 (
     id               INTEGER PRIMARY KEY AUTO_INCREMENT,
-    siren            VARCHAR(30) NOT NULL REFERENCES Organization (siren),
+    siren            VARCHAR(30) NOT NULL,
     jobName          VARCHAR(50),
-    jobType          VARCHAR(30) NOT NULL REFERENCES JobType (label),
-    employmentStatus VARCHAR(30) NOT NULL REFERENCES EmploymentStatus (label),
-    idManager        INTEGER     NOT NULL REFERENCES Person (idPerson),
+    jobType          VARCHAR(30) NOT NULL,
+    employmentStatus VARCHAR(30) NOT NULL,
+    idManager        INTEGER     NOT NULL,
     workSchedule     VARCHAR(50),
     jobDescription   TEXT,
-    salaryRange      VARCHAR(50)
+    salaryRange      VARCHAR(50),
+
+    CONSTRAINT FK_JOB_DESCRIPTION_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren),
+    CONSTRAINT FK_JOB_DESCRIPTION_TYPE FOREIGN KEY (jobType) REFERENCES JobType (label),
+    CONSTRAINT FK_JOB_DESCRIPTION_STATUS FOREIGN KEY (employmentStatus) REFERENCES EmploymentStatus (label),
+    CONSTRAINT FK_JOB_DESCRIPTION_ID_MANAGER FOREIGN KEY (idManager) REFERENCES Person (idPerson)
 );
 
 CREATE TABLE Offer
 (
-    num             INTEGER PRIMARY KEY AUTO_INCREMENT,
-    jobId           INTEGER NOT NULL REFERENCES JobDescription (id),
-    status          ENUM ('not published', 'published', 'expired'),
-    validDate       TIMESTAMP,
-    additionnalInfo TEXT
+    num            INTEGER PRIMARY KEY AUTO_INCREMENT,
+    jobId          INTEGER NOT NULL,
+    status         ENUM ('not published', 'published', 'expired'),
+    validDate      TIMESTAMP,
+    additionalInfo TEXT,
+
+    CONSTRAINT FK_OFFER FOREIGN KEY (jobId) REFERENCES JobDescription (id)
 );
 
 CREATE TABLE JobApplication
 (
     dateApplication TIMESTAMP,
-    offerNum        INTEGER NOT NULL REFERENCES Offer (num),
-    idPerson        INTEGER NOT NULL REFERENCES User (idPerson),
-    PRIMARY KEY (offerNum, idPerson)
+    offerNum        INTEGER NOT NULL,
+    idPerson        INTEGER NOT NULL,
+    PRIMARY KEY (offerNum, idPerson),
+
+    CONSTRAINT FK_JOB_APPLICATION_OFFER_NUM FOREIGN KEY (offerNum) REFERENCES Offer (num),
+    CONSTRAINT FK_JOB_APPLICATION_PERSON_ID FOREIGN KEY (idPerson) REFERENCES User (idPerson)
 );
 
 CREATE TABLE Attachment
 (
     attachedFilePath VARCHAR(100),
-    offerNum         INTEGER NOT NULL REFERENCES Offer (num),
-    idPerson         INTEGER NOT NULL REFERENCES User (idPerson),
-    PRIMARY KEY (offerNum, idPerson)
+    offerNum         INTEGER NOT NULL,
+    idPerson         INTEGER NOT NULL,
+
+    PRIMARY KEY (offerNum, idPerson),
+    CONSTRAINT FK_ATTACHMENT_OFFER_NUM FOREIGN KEY (offerNum) REFERENCES Offer (num),
+    CONSTRAINT FK_ATTACHMENT_PERSON_ID FOREIGN KEY (idPerson) REFERENCES User (idPerson)
 );
 
 INSERT INTO OrganizationType
@@ -119,7 +137,14 @@ VALUES ('000 0000 10000 0000', 'AnxianCorp', '18 rue de la richesse, 75016 Paris
 INSERT INTO Person
 VALUES (1, 'Anxian', 'Zhang'),
        (2, 'Steven', 'Tea'),
-       (3, 'Marius', 'Soltane');
+       (3, 'Marius', 'Soltane'),
+       (4, 'Ahmad', 'El Hajj');
+
+INSERT INTO User
+VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactive', 'administrator', '000 0000 10000 0000'),
+       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'active', 'administrator', '000 0000 10000 0000'),
+       (3, 'soltan@gmail.com', 'L0iNorma|SY02', NOW(), 'active', 'recruiter', '000 1100 10000 0000'),
+       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'active', 'candidate', '000 0110 00000 0000');
 
 INSERT INTO Admin
 VALUES (1),
