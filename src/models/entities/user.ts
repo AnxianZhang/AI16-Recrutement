@@ -1,22 +1,25 @@
 export enum UserType {
     candidate = 'candidate',
-    recruiter = 'recruiter', 
+    recruiter = 'recruiter',
     administrator = 'administrator'
-};
+}
 
 export enum UserStatus {
     active = 'active',
     inactive = 'inactive'
-};
+}
 
-export interface User {
+export interface UserEssentialData {
     email: string,
     password: string,
+    userType: UserType,
+}
+
+export interface User extends UserEssentialData {
     firstName?: string,
     lastName?: string,
     phoneNumber?: string,
-    status: UserStatus,
-    userType: UserType,
-    createdAt: Date,
     siren?: string,
-};
+    status: UserStatus,
+    createdAt: Date,
+}
