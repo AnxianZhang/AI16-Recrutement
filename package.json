@@ -6,15 +6,20 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc --build",
-    "start": "node ./dist/out-tsc/index.js",
-    "start:dev": "nodemon ./src/index.ts"
+    "start": "node ./dist/out-tsc/server.js",
+    "start:dev": "nodemon ./src/server.ts"
   },
   "keywords": [],
   "authors": "TEA Steven, ZHANG Anxian",
   "license": "ISC",
   "dependencies": {
+    "@types/express-handlebars": "^5.3.1",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "handlebars": "^4.7.8"
+    "express-handlebars": "^8.0.1",
+    "jsonschema": "^1.5.0",
+    "mysql2": "^3.13.0",
+    "path": "^0.12.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
