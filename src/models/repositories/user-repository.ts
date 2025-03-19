@@ -3,8 +3,6 @@ import {connectDatabase, disconnectDatabase, toSQLValues} from "../configs/datab
 import {User} from "../entities/user";
 import {Pool} from "mysql2/promise";
 
-export const SELECT_USER: string = 'SELECT * FROM User WHERE email = ? LIMIT 1';
-
 export const insert = async (user: User): Promise<void> => {
     const connection = await connectDatabase();
 
@@ -44,7 +42,7 @@ export const getUserByEmail = async (email: string): Promise<User | undefined> =
 
     try {
         const [users] = await connection.execute<(RowDataPacket & User)[]>(
-            SELECT_USER,
+            'SELECT * FROM User WHERE email = ? LIMIT 1',
             toSQLValues(email)
         );
 
