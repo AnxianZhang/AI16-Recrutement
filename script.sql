@@ -19,7 +19,7 @@ CREATE TABLE OrganisationRequest(
 )
 
 CREATE TABLE Admin(
-    idAdmin int PRIMARY KEY REFERENCES User(idPerson),
+    idAdmin INT PRIMARY KEY REFERENCES User(idPerson),
 )
 
 CREATE TABLE OrganizationType(
@@ -102,6 +102,9 @@ INSERT INTO Person VALUES
 (1, 'Anxian', 'Zhang'),
 (2, 'Steven', 'Tea'),
 (3, 'Marius', 'Soltane');
+
+INSERT INTO Admin VALUES
+(1), (2);
 
 INSERT INTO JobType VALUES ('Informatique'), ('Ingénierie'), ('Statistique'), ('Cyber sécurité'), ('Intelligence Artificielle');
 INSERT INTO EmploymentStatus VALUES ('Cadre'), ('CDD'), ('Temps partiel'), ('Stage'), ('Alternance');
