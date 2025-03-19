@@ -1,4 +1,5 @@
-use recrutementweb;
+use
+recrutementweb;
 DROP TABLE IF EXISTS Attachment;
 DROP TABLE IF EXISTS JobApplication;
 DROP TABLE IF EXISTS Offer;
@@ -18,11 +19,6 @@ CREATE TABLE OrganisationRequest
     siren        VARCHAR(30) UNIQUE NOT NULL,
     name         VARCHAR(50),
     headquarters VARCHAR(100)
-);
-
-CREATE TABLE Admin
-(
-    idAdmin INT PRIMARY KEY REFERENCES User (idPerson)
 );
 
 CREATE TABLE OrganizationType
@@ -54,6 +50,11 @@ CREATE TABLE User
     status    ENUM ('active', 'inactive'),
     userType  ENUM ('candidate', 'recruiter', 'administrator') NOT NULL,
     siren     VARCHAR(30) REFERENCES Organization (siren)
+);
+
+CREATE TABLE Admin
+(
+    idAdmin INT PRIMARY KEY REFERENCES User (idPerson)
 );
 
 CREATE TABLE JobType
