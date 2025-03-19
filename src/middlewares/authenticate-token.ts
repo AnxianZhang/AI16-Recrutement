@@ -2,7 +2,7 @@ import {NextFunction, Response} from "express";
 import jwt from "jsonwebtoken";
 
 import {ACCESS_TOKEN_SECRET} from "../configs/env-constants";
-import {AuthenticateTokenRequest} from "./models/authentificate-token-request";
+import {AuthenticateTokenRequest} from "./types/authentificate-token-request";
 import {User} from "../models/entities/user";
 
 export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {

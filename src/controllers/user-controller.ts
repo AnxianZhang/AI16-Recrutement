@@ -1,5 +1,5 @@
 import {Response} from 'express';
-import {AuthenticateTokenRequest} from "../middlewares/models/authentificate-token-request";
+import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 
 
 
