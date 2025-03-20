@@ -1,0 +1,49 @@
+.navbar-custom {
+    background-color: #5C8E9E;
+    padding: 10px;
+}
+
+.navbar-custom .nav-link {
+    color: white;
+    font-style: italic;
+}
+
+.navbar-custom .btn-recruiter {
+    background-color: #8ED1DC;
+    color: black;
+    border-radius: 20px;
+}
+
+.navbar-custom .btn-disconnect {
+    background-color: #E57373;
+    color: white;
+    border-radius: 20px;
+}
+
+.navbar-custom .profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.navbar-responsive {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+
+.navbar-responsive ul {
+    display: flex;
+    justify-content: start;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.navbar-responsive .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+}
