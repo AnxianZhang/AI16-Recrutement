@@ -1,4 +1,3 @@
-use recrutementweb;
 DROP TABLE IF EXISTS Attachment;
 DROP TABLE IF EXISTS JobApplication;
 DROP TABLE IF EXISTS Offer;
@@ -41,10 +40,11 @@ CREATE TABLE User
     createdAt TIMESTAMP   NOT NULL,
     status    ENUM ('active', 'inactive'),
     userType  ENUM ('candidate', 'recruiter', 'administrator') NOT NULL,
-    siren     VARCHAR(30) NOT NULL,
+    siren     VARCHAR(30),
 
     CONSTRAINT PK_USER_ID FOREIGN KEY (idPerson) REFERENCES Person (idPerson),
-    CONSTRAINT FK_USER_AFFECTED_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren)
+    CONSTRAINT FK_USER_AFFECTED_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren),
+    CONSTRAINT CK_RECRUITER_SIREN CHECK((userType = 'recruiter' AND siren IS NOT NULL) OR (userType <> 'recruiter' AND siren IS NULL))
 );
 
 CREATE TABLE OrganisationRequest
@@ -55,7 +55,7 @@ CREATE TABLE OrganisationRequest
     name         VARCHAR(50),
     headquarters VARCHAR(100),
 
-    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idUser) REFERENCES User (idPerson)
+    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson)
 );
 
 CREATE TABLE Admin
@@ -144,10 +144,10 @@ VALUES (1, 'Anxian', 'Zhang'),
        (4, 'Ahmad', 'El Hajj');
 
 INSERT INTO User
-VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactive', 'administrator', '000 0000 10000 0000'),
-       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'active', 'administrator', '000 0000 10000 0000'),
+VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactive', 'administrator', NULL),
+       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'active', 'administrator', NULL),
        (3, 'soltan@gmail.com', 'L0iNorma|SY02', NOW(), 'active', 'recruiter', '000 1100 10000 0000'),
-       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'active', 'candidate', '000 0110 00000 0000');
+       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'active', 'candidate', NULL);
 
 INSERT INTO Admin
 VALUES (1),
