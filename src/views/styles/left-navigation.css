@@ -3,4 +3,5 @@
     max-width: 40%;
     min-width: 40%;
     border-radius: 20px;
+    overflow: scroll;
 }   
