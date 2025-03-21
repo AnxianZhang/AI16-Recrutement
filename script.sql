@@ -1,4 +1,4 @@
-use recrutementweb;
+use ai16p022;
 DROP TABLE IF EXISTS Attachment;
 DROP TABLE IF EXISTS JobApplication;
 DROP TABLE IF EXISTS Offer;
@@ -55,7 +55,7 @@ CREATE TABLE OrganisationRequest
     name         VARCHAR(50),
     headquarters VARCHAR(100),
 
-    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idUser) REFERENCES User (idPerson)
+    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson)
 );
 
 CREATE TABLE Admin
