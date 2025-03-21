@@ -1,4 +1,11 @@
-# Set up
+# Infos
+Livrable du TD 1: 
+1. le tableau des cas d'utilisation, digramme de cas d'utilisation, MDC et MLD se trouvent dans le dossier **[./documents](./documents)**
+2. En ce qui concerne les maquettes du site, nous vous fournissons le lien du figma ci-après: **[Figma site de recrutement](https://www.figma.com/design/WEDm5Dz3t63o0AFoXf0ywS/AI16-recrutement-projet?node-id=0-1&t=2liRAMDGPvCOFg8r-1)**
+
+___
+# How to run project
+## Set up
 1. Install nodeJS, then download this repository
 2. run this command to install package:
 ```bash
@@ -15,7 +22,7 @@ npm run build
 npm run start
 ```
 
-# TypeScript with express
+## TypeScript with express
 For each package installed with npm, you may need to install the equivalent with TS to get the variable typing:
 ```bash
 npm i @types/<package-name>
