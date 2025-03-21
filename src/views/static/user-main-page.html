@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offre d'emploi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../styles/job-offer-card.css" rel="stylesheet">
+    <link href="../styles/search-bar.css" rel="stylesheet">
+    <link href="../styles/job-offer.css" rel="stylesheet">
+    <link href="../styles/left-navigation.css" rel="stylesheet">
+    <link href="../styles/user-main-page.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="main-content">
+        <div class="job-navigation">
+            <div class="search-container">
+                <div class="search-box">
+                    <img class="search-icon" src="../public/images/search_icon.png">
+                    <input type="text" class="form-control border-0 bg-transparent" placeholder="Search...">
+                </div>
+                <div class="filter-box">
+                    <div class="filters">Autres filtres</div>
+                    <img class="filter-icon" src="../public/images/filter_icon.png">
+                </div>
+                <button class="btn btn-primary">Search</button>
+            </div>
+
+            <div class="container mt-4">
+                <div class="job-card d-flex">
+                    <div class="d-flex align-items-start flex-grow-1">
+                        <div class="organization-logo">
+                            <img src="../public/images/sorbonne_logo.jpg" alt="Logo">
+                        </div>
+                        <div class="job-content ms-3">
+                            <div class="job-title">Titre de l'offre / Intitulé</div>
+                            <div>Nom de l'organisation</div>
+                            <div>Lieu: Ville, Département, Pays</div>
+                            <div class="text-muted job-published">Publiée il y a n jours</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-apply">Candidater</button>
+                </div>
+            </div>
+        </div>
+        <div class="job-offer-container">
+            <div class="d-flex align-items-center mb-3">
+                <div class="organization-logo">
+                    <img src="../public/images/sorbonne_logo.jpg" alt="Logo">
+                </div>
+                <div>
+                    <h5 class="mb-0">Nom de l'organisation</h5>
+                </div>
+            </div>
+            <h3 class="fw-bold job-title">Titre de l'offre / Intitulé</h3>
+            <p class="text-muted">Lieu: Ville, Département, Pays</p>
+            <button class="btn btn-apply mb-3">Candidater</button>
+            <hr>
+            <h5 class="fw-bold">Description de l'offre d'emploi</h5>
+            <p>lorm</p>
+            <h6 class="fw-bold">Missions:</h6>
+            <p>Mauris tincidunt ultricies pulvinar. Donec nibh mi, Lorem ipsum dolor sit am Lorem ipsum dolor sit, amet
+                consectetur adipisicing elit. Illo perspiciatis delectus porro architecto qui ad. Incidunt accusantium
+                magni dignissimos, tenetur eum non in soluta quibusdam suscipit sapiente dolor rem doloremque. et
+                consectetur adipisicing elit. Fuga molestiae consequatur eaque sint, modi deleniti itaque harum porro
+                temporibus facilis corporis placeat, distinctio nemo, cumque ipsa recusandae ut necessitatibus dolores.
+                finibus quis tellus consectetur... lor</p>
+            <h6 class="fw-bold">Liste des pièces demandées:</h6>
+            <ul>
+                <li>Landit hendrerit era</li>
+                <li>Artera turpis lec</li>
+                <li>Is neque tortor</li>
+            </ul>
+            <p><strong>Rythme:</strong> XX/Semaine, X jours de télétravail</p>
+            <p><strong>Salaire:</strong> [x, y]</p>
+        </div>
+    </main>
+</body>
+
+</html>

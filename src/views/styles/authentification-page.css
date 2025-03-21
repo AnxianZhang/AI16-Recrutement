@@ -1,0 +1,87 @@
+body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.authentification-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.authentification-container > div > section > form > div{
+    display: flex;
+    gap: 1em;
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.left-bg, .right-bg {
+    position: absolute;
+    width: 75%;
+    height: 150%;
+    transform: rotate(12deg);
+}
+
+.left-bg {
+    background: #5FA4AB;
+    left: -25%;
+    top: -25%;
+}
+
+.right-bg {
+    background: #F1C232;
+    right: -10%;
+    top: -10%;
+    border: 5px solid #c59e2a;
+}
+
+.content {
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.password-forgot {
+    text-align: right;
+}
+
+.no-account {
+    text-align: left;
+}
+
+.left-panel {
+    color: white;
+    width: 25%;
+    text-align: center;
+}
+
+.right-panel {
+    width: 60%;
+    text-align: center;
+}
+
+.form-control {
+    margin-bottom: 15px;
+}
+
+.left-panel h2 {
+    position: relative;
+    top: -100px;
+}
+
+.right-panel img {
+    max-width: 80%;
+}
