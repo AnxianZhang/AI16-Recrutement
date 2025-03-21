@@ -12,6 +12,11 @@ body {
     align-items: center;
 }
 
+.authentification-container > div > section > form > div{
+    display: flex;
+    gap: 1em;
+}
+
 .background {
     position: absolute;
     top: 0;
