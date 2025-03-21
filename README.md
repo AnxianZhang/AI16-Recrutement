@@ -1,4 +1,14 @@
-# Set up
+# Infos
+Livrable du TD 1: le tableau des cas d'utilisation, digramme de cas d'utilisation, MDC et MLD se trouvent dans le dossier **/documnets** se trouvant à la racine du projet
+Livrable du TD 2: ...
+Livrable du TD 3: ...
+Livrable du TD 4: ...
+Livrable du TD 5: ...
+Livrable du TD 6: ...
+
+___
+# How to run project
+## Set up
 1. Install nodeJS, then download this repository
 2. run this command to install package:
 ```bash
@@ -15,7 +25,7 @@ npm run build
 npm run start
 ```
 
-# TypeScript with express
+## TypeScript with express
 For each package installed with npm, you may need to install the equivalent with TS to get the variable typing:
 ```bash
 npm i @types/<package-name>
