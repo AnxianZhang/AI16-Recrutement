@@ -46,3 +46,10 @@
     border-radius: 20px;
     align-self: flex-end;
 }
+
+.right-job-card {
+    height: parent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
