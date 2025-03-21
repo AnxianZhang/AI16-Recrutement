@@ -1,0 +1,40 @@
+body {
+    background-color: #d4d9d9;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px rgba(175, 152, 152, 0.1);
+    width: 100%;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 10px;
+    flex-grow: 1;
+}
+
+.filter-box {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 1em;
+    cursor: pointer;
+}
+
+.filter-box > div{
+    margin: 0 .5em;
+}
+
+.search-icon {
+    width: 32px;
+}
+
+.filter-icon {
+    width: 16px;
+}
