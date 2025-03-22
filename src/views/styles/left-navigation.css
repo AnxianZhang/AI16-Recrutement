@@ -2,8 +2,8 @@
     background-color: white;
     max-width: 40%;
     min-width: 40%;
-    border-radius: 20px;
+    border-radius: 20px 0 0 20px;
     overflow: scroll;
-    scrollbar-color: red;   
+    scrollbar-color: red;
     scrollbar-width: thin;
 }

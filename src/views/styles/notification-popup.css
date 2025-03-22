@@ -1,0 +1,23 @@
+#notification-container {
+    background-color: #f1f1f1;
+    max-width: 30em;
+    position: absolute;
+    border-radius: 15px;
+    right: 4em;
+    z-index: 10;
+    top: 2.25em;
+    border: #bfbfbf 1px solid;
+}
+
+#notification-container > section{
+    padding: 1em;
+}
+
+.notification-card {
+    border-block: 1px solid #000;
+    padding: 15px;
+}
+
+.notification-header {
+    margin-bottom: 10px;
+}

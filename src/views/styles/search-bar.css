@@ -1,5 +1,6 @@
 .search-container {
     display: flex;
+    gap: .5em;
     align-items: center;
     padding: 10px;
     border-radius: 10px;
@@ -16,14 +17,11 @@
     flex-grow: 1;
 }
 
-.filter-box {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 1em;
-    cursor: pointer;
+.search-box img {
+    width: 25px;
 }
 
-.filter-box > div{
+.filter-box > div {
     margin: 0 .5em;
 }
 
