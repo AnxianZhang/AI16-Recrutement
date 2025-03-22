@@ -1,0 +1,50 @@
+body {
+    background-color: #F1C232;
+}
+
+.main-content {
+    display: flex;
+    margin: auto 4em;
+    height: 58rem;
+}
+
+.job-offer-container, #user-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 0 20px 0 0;
+}
+
+/* Button Section */
+.btn-add {
+    background-color: #8ED1DC;
+    color: black;
+    border-radius: 20px;
+}
+
+.btn-add:hover {
+    background-color: #76acb8;
+    color: white;
+}
+
+.btn-remove {
+    background-color: #E57373;
+    color: white;
+    border-radius: 20px;
+}
+
+.btn-remove:hover {
+    background-color: #ca6666;
+}
+
+.btn-update {
+    background-color: #ffcc00;
+    color: black;
+    border-radius: 20px;
+}
+
+.btn-update:hover {
+    background-color: #e1b500;
+    color: white;
+}

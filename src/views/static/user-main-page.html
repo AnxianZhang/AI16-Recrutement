@@ -6,32 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Offre d'emploi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../styles/user-main-page.css" rel="stylesheet">
+    <link href="../styles/global.css" rel="stylesheet">
     <link href="../styles/job-offer-card.css" rel="stylesheet">
     <link href="../styles/search-bar.css" rel="stylesheet">
-    <link href="../styles/job-offer.css" rel="stylesheet">
     <link href="../styles/left-navigation.css" rel="stylesheet">
     <link href="../styles/nav-bar.css" rel="stylesheet">
 </head>
 
 <body>
-    <nav class="navbar navbar-responsive navbar-custom">
-        <div class="container-fluid collapse navbar-collapse justify-content-between">
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Postuler à une offre</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Mes candidatures</a>
-                </li>
-            </ul>
-            <aside class="d-flex align-items-center gap-2">
-                <button class="btn btn-recruiter">Devenir recruteur</button>
-                <button class="btn btn-disconnect">Se déconnecter</button>
-                <img class="profile-icon" alt="profile icon" src="../public/images/sorbonne_logo.jpg"/>
-            </aside>
-        </div>
-    </nav>
+<nav class="navbar navbar-responsive navbar-custom">
+    <div class="container-fluid collapse navbar-collapse justify-content-between">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="#">Postuler à une offre</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Mes candidatures</a>
+            </li>
+        </ul>
+        <aside class="d-flex align-items-center gap-2">
+            <button class="btn btn-add">Devenir recruteur</button>
+            <button class="btn btn-remove">Se déconnecter</button>
+            <button class="btn mx-1">
+                <img src="../public/images/notif.png" alt="Jobs">
+            </button>
+            <img class="profile-icon" alt="profile icon" src="../public/images/sorbonne_logo.jpg"/>
+        </aside>
+    </div>
+</nav>
 
     <main class="main-content">
         <div class="job-navigation">

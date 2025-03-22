@@ -8,18 +8,6 @@
     font-style: italic;
 }
 
-.navbar-custom .btn-recruiter {
-    background-color: #8ED1DC;
-    color: black;
-    border-radius: 20px;
-}
-
-.navbar-custom .btn-disconnect {
-    background-color: #E57373;
-    color: white;
-    border-radius: 20px;
-}
-
 .navbar-custom .profile-icon {
     width: 40px;
     height: 40px;
