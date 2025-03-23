@@ -14,6 +14,12 @@ export const createOrganizationRequest = async (idRecruiter: number, name: strin
         siren,
         headquarters,
         typeOrganization
-    }
+    };
+
     await OrganizationRequestRepository.insertOrganizationRequest(organizationRequest);
+}
+
+export const getOrganizationRequestById = async(idRequest: number) => {
+    const organizationRequest = await OrganizationRequestRepository.getOrganizationRequestById(idRequest);
+    return organizationRequest;
 }

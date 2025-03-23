@@ -28,7 +28,24 @@ export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
     try {
         const [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganisationRequest');
         await disconnectDatabase();
-        return rows.map(user => user.siren);
+        return rows.map(organizationRequest => organizationRequest.siren);
+    } catch (error) {
+        console.error(error);
+        await disconnectDatabase();
+        throw error;
+    }
+}
+
+export const getOrganizationRequestById = async (idRequest: number): Promise<OrganizationRequest | undefined> => {
+    const connection = await connectDatabase();
+
+    try {
+        const [rows] = await connection.execute<(RowDataPacket & OrganizationRequest)[]>(
+            'SELECT * FROM OrganisationRequest WHERE idRequest = ?',
+            toSQLValues(idRequest)
+        );
+        await disconnectDatabase();
+        return rows.length == 0 ? undefined : rows[0];
     } catch (error) {
         console.error(error);
         await disconnectDatabase();

@@ -12,7 +12,6 @@ export const checkUserIsRecruiterOrAdmin = (req: AuthenticateTokenRequest, res: 
 
         return;
     }
-
     next();
 };
 
