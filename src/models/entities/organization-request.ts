@@ -1,6 +1,6 @@
 
 export interface OrganizationRequest {
-    idRequest: number,
+    idRequest?: number,
     idRecruiter: number,
     name: string, 
     siren: string, 

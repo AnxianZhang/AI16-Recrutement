@@ -1,4 +1,4 @@
-import { ResultSetHeader } from "mysql2";
+import { ResultSetHeader, RowDataPacket } from "mysql2";
 import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
 import { OrganizationRequest } from "../entities/organization-request";
 
@@ -7,8 +7,14 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
 
     try {
         await connection.execute<ResultSetHeader>(
-            'INSERT INTO OrganisationRequest (firstName, lastName) VALUES (?, ?)',
-            toSQLValues(user.firstName, user.lastName)
+            'INSERT INTO OrganisationRequest (idRecruiter, siren, name, headquarters, typeOrganization) VALUES (?, ?, ?, ?, ?)',
+            toSQLValues(
+                organization.idRecruiter, 
+                organization.siren, 
+                organization.name, 
+                organization.headquarters, 
+                organization.typeOrganization
+            )
         );
     } catch (error) {
         console.error(error);
@@ -16,17 +22,16 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
     await disconnectDatabase();
 }
 
-export const getOrganizationRequestsSiren = async (organization: OrganizationRequest) => {
+export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
     const connection = await connectDatabase();
 
     try {
-        const [rows] = await connection.execute<ResultSetHeader>(
-            'SELECT siren FROM OrganisationRequest;'
-        );
+        const [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganisationRequest');
         await disconnectDatabase();
-        return rows.map(user => user.email);
+        return rows.map(user => user.siren);
     } catch (error) {
         console.error(error);
+        await disconnectDatabase();
+        throw error;
     }
-    await disconnectDatabase();
 }

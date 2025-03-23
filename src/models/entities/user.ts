@@ -10,12 +10,14 @@ export enum UserStatus {
 }
 
 export interface UserEssentialData {
+    idUser?: number,
     email: string,
     password: string,
     userType: UserType,
 }
 
 export interface User extends UserEssentialData {
+    idUser?: number,
     firstName?: string,
     lastName?: string,
     phoneNumber?: string,

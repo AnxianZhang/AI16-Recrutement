@@ -49,13 +49,15 @@ CREATE TABLE User
 
 CREATE TABLE OrganisationRequest
 (
-    idRequest    INTEGER PRIMARY KEY,
+    idRequest    INTEGER PRIMARY KEY AUTO_INCREMENT,
     idRecruiter       INTEGER,
     siren        VARCHAR(30) UNIQUE NOT NULL,
     name         VARCHAR(50),
     headquarters VARCHAR(100),
+    typeOrganization VARCHAR(30),
 
-    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson)
+    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson),
+    CONSTRAINT FK_ORGANISATION_REQUEST_ORGANISATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
 );
 
 CREATE TABLE Admin
