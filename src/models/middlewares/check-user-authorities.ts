@@ -17,7 +17,7 @@ export const checkUserIsRecruiterOrAdmin = (req: AuthenticateTokenRequest, res: 
 };
 
 export const checkUserIsAdmin = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
-    if(!req.user || req.user.userType === UserType.administrator) {
+    if(!req.user || req.user.userType !== UserType.administrator) {
         res.status(400).json({
             status: 'error',
             code: 400,
