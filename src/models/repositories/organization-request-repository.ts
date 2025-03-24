@@ -18,37 +18,43 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
         );
     } catch (error) {
         console.error(error);
+        throw error;
+    } finally {
+        await disconnectDatabase();
     }
-    await disconnectDatabase();
 }
 
 export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
     const connection = await connectDatabase();
+    let rows: (RowDataPacket & { siren: string })[] = [];
 
     try {
-        const [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganisationRequest');
-        await disconnectDatabase();
-        return rows.map(organizationRequest => organizationRequest.siren);
+        [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganisationRequest');
     } catch (error) {
         console.error(error);
-        await disconnectDatabase();
         throw error;
+    } finally {
+        await disconnectDatabase();
     }
+
+    return rows.map(organizationRequest => organizationRequest.siren);
 }
 
 export const getOrganizationRequestById = async (idRequest: number): Promise<OrganizationRequest | undefined> => {
     const connection = await connectDatabase();
+    let rows: (RowDataPacket & OrganizationRequest)[] = [];
 
     try {
-        const [rows] = await connection.execute<(RowDataPacket & OrganizationRequest)[]>(
+        [rows] = await connection.execute<(RowDataPacket & OrganizationRequest)[]>(
             'SELECT * FROM OrganisationRequest WHERE idRequest = ?',
             toSQLValues(idRequest)
         );
-        await disconnectDatabase();
-        return rows.length == 0 ? undefined : rows[0];
     } catch (error) {
         console.error(error);
-        await disconnectDatabase();
         throw error;
+    } finally {
+        await disconnectDatabase();
     }
+    
+    return rows.length == 0 ? undefined : rows[0];
 }

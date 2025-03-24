@@ -3,13 +3,12 @@ import * as OrganizationRequestService from "../models/services/organization-req
 import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
-    const { name, siren, headquarters, typeOrganization } = req.body;
     const idRecruiter = req.user?.idPerson;
 
     if(!idRecruiter) { throw new Error('Cannot get userId'); }
 
     try {
-        await OrganizationRequestService.createOrganizationRequest(idRecruiter, name, siren, headquarters, typeOrganization);
+        await OrganizationRequestService.createOrganizationRequest(idRecruiter, req.body);
 
         res.status(200).json();
     } catch (e) {

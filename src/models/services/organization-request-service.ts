@@ -1,19 +1,16 @@
 import { OrganizationRequest } from '../entities/organization-request';
 import * as OrganizationRequestRepository from '../repositories/organization-request-repository';
 
-export const createOrganizationRequest = async (idRecruiter: number, name: string, siren: string, headquarters: string, typeOrganization: string) => {
+export const createOrganizationRequest = async (idRecruiter: number, organizationData: {name: string, siren: string, headquarters: string, typeOrganization: string} ) => {
     const sirens = await OrganizationRequestRepository.getOrganizationRequestsSiren();
     
-    if(sirens.includes(siren)) {
+    if(sirens.includes(organizationData.siren)) {
         throw Error('Siren already exists');
     }
 
     const organizationRequest: OrganizationRequest = {
         idRecruiter,
-        name,
-        siren,
-        headquarters,
-        typeOrganization
+        ...organizationData
     };
 
     await OrganizationRequestRepository.insertOrganizationRequest(organizationRequest);
