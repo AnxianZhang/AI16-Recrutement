@@ -1,6 +1,6 @@
-import App from './app';
+import app from './app';
 import {PORT} from "./configs/env-constants";
 
-App.listen(PORT, (): void => {
+app.listen(PORT, (): void => {
     console.log(`Running on port ${PORT}`);
 });
