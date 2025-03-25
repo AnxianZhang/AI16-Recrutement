@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="../styles/nav-bar.css">
     <link href="../styles/job-offer-card.css" rel="stylesheet">
     <link href="../styles/search-bar.css" rel="stylesheet">
-    <link href="../styles/job-offer.css" rel="stylesheet">
     <link href="../styles/left-navigation.css" rel="stylesheet">
     <link href="../styles/global.css" rel="stylesheet">
     <link href="../styles/recruiter-main-page.css" rel="stylesheet">
@@ -23,32 +22,35 @@
                     <a class="nav-link" href="#">Gérer l'organisation</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Voir les offres de l'organisation</a>
+                    <a class="nav-link" href="#">Voir les offres de l'organisatoin</a>
                 </li>
             </ul>
             <aside class="d-flex align-items-center gap-2">
-                <button class="btn btn-recruiter">Passer en vue candidat</button>
-                <button class="btn btn-disconnect">Se déconnecter</button>
-                <img class="profile-icon" alt="profile icon" src="../public/images/sorbonne_logo.jpg" />
+                <button class="btn btn-add">Passer en vue candidat</button>
+                <button class="btn btn-remove">Se déconnecter</button>
+                <button class="btn mx-1">
+                    <img src="../public/images/notif.png" alt="Jobs">
+                </button>
+                <img class="profile-icon" alt="profile icon" src="../public/images/sorbonne_logo.jpg"/>
             </aside>
         </div>
     </nav>
 
     <main class="main-content">
-        <div class="job-navigation">
-            <div class="search-container">
-                <div class="search-box">
-                    <img class="search-icon" src="../public/images/search_icon.png">
+        <article class="job-navigation">
+            <section class="search-container">
+                <aside class="search-box">
+                    <img class="search-icon" src="../public/images/search_icon.png" alt="search.img">
                     <input type="text" class="form-control border-0 bg-transparent" placeholder="Search...">
-                </div>
-                <div class="filter-box">
-                    <div class="filters">Autres filtres</div>
-                    <img class="filter-icon" src="../public/images/filter_icon.png">
-                </div>
-                <button class="btn btn-primary">Search</button>
-            </div>
+                </aside>
+                <button class="btn btn-add d-flex align-items-center justify-content-center gap-2">
+                    Filtres
+                    <img class="filter-icon" src="../public/images/filter_icon.png" alt="filter.img">
+                </button>
+                <button class="btn btn-update">Search</button>
+            </section>
 
-            <div class="container mt-4">
+            <section class="container mt-4">
                 <div class="job-card d-flex">
                     <div class="d-flex align-items-start flex-grow-1">
                         <div class="organization-logo">
@@ -66,17 +68,17 @@
                         <button class="btn btn-apply">Modifier</button>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="job-offer-container">
-            <div class="d-flex align-items-center mb-3">
+            </section>
+        </article>
+        <article class="job-offer-container">
+            <section class="d-flex align-items-center mb-3">
                 <div class="organization-logo">
                     <img src="../public/images/sorbonne_logo.jpg" alt="Logo">
                 </div>
                 <div>
                     <h5 class="mb-0">Nom de l'organisation</h5>
                 </div>
-            </div>
+            </section>
             <h3 class="fw-bold job-title">Titre de l'offre / Intitulé</h3>
             <p class="text-muted">Lieu: Ville, Département, Pays</p>
             <button class="btn btn-apply mb-3">Modifier</button>
@@ -100,7 +102,7 @@
             </ul>
             <p><strong>Rythme:</strong> XX/Semaine, X jours de télétravail</p>
             <p><strong>Salaire:</strong> [x, y]</p>
-        </div>
+        </article>
     </main>
 </body>
 

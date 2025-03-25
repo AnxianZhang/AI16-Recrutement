@@ -2,12 +2,12 @@ body {
     background-color: #F1C232;
 }
 
-h1{
+h1 {
     font-size: 3.5em;
 }
 
-h2{
-
+p {
+    margin: 0;
 }
 
 .main-content {
