@@ -1,0 +1,23 @@
+export enum SuccessResponse {
+    OK = 200,
+    CREATED = 201,
+    ACCEPTED = 202,
+    NON_AUTHORITATIVE_INFORMATION = 203,
+    NO_CONTENT = 204,
+    RESET_CONTENT = 205,
+    PARTIAL_CONTENT = 206,
+
+    FOUND = 302,
+    NOT_MODIFIED = 304,
+}
+
+export enum ErrorResponse {
+    BAD_REQUEST = 400,
+    UNAUTHORISED = 401,
+    FORBIDDEN = 403,
+    NOT_FOUND = 404,
+    NOT_ALLOWED = 405,
+    NOT_ACCEPTABLE = 406,
+
+    INTERNAL_SERVER_ERROR = 500,
+}
