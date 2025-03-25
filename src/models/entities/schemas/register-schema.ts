@@ -1,5 +1,5 @@
 
-export const userSchema = {
+export const registerSchema = {
     type: 'object',
     properties: {
         email: { type: 'string', format: 'email' },
