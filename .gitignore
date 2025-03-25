@@ -2,4 +2,4 @@
 /dist
 /.idea
 /src/.ssl
-/.env
+/src/.env

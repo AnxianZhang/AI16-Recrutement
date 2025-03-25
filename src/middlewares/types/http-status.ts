@@ -1,4 +1,4 @@
-export enum SuccessResponse {
+export enum HttpSuccess {
     OK = 200,
     CREATED = 201,
     ACCEPTED = 202,
@@ -11,7 +11,7 @@ export enum SuccessResponse {
     NOT_MODIFIED = 304,
 }
 
-export enum ErrorResponse {
+export enum HttpError {
     BAD_REQUEST = 400,
     UNAUTHORISED = 401,
     FORBIDDEN = 403,

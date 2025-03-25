@@ -1,7 +1,7 @@
 import {Request, Response} from "express";
 import * as OrganizationRequestService from "../models/services/organization-request-service";
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
-import {ErrorResponse, SuccessResponse} from "../middlewares/types/response-status";
+import {HttpError, HttpSuccess} from "../middlewares/types/http-status";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     const idRecruiter = req.user?.idPerson;
@@ -13,15 +13,15 @@ export const createOrganizationRequest = async (req: AuthenticateTokenRequest, r
     try {
         await OrganizationRequestService.createOrganizationRequest(idRecruiter, req.body);
 
-        res.status(SuccessResponse.FOUND).json();
+        res.status(HttpSuccess.FOUND).json();
     } catch (e) {
-        res.status(ErrorResponse.INTERNAL_SERVER_ERROR).json();
+        res.status(HttpError.INTERNAL_SERVER_ERROR).json();
     }
 }
 
 export const getOrganizationRequestById = async (req: Request, res: Response): Promise<void> => {
     const idRequest = parseInt(req.params.id);
-    const response = await OrganizationRequestService.getOrganizationRequestById(idRequest);
+    const response = await OrganizationRequestService.getOrganizationRequestById(idRequest); // kilash
 
-    res.status(SuccessResponse.FOUND).json(response);
+    res.status(HttpSuccess.FOUND).json(response);
 }
