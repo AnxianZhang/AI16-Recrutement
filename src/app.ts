@@ -9,20 +9,20 @@ import {configureHandlebars} from "./configs/handlebars";
 import organizationRequestRouter from "./controllers/routes/organization-request-routes";
 
 
-const App: Express.Express = Express();
+const app: Express.Express = Express();
 
-configureHandlebars(App);
+configureHandlebars(app);
 
-App.use(cookieParser()); // possible to sign cookies
-App.use(Express.json());
-App.use(Express.urlencoded({
+app.use(cookieParser()); // possible to sign cookies
+app.use(Express.json());
+app.use(Express.urlencoded({
     extended: true, // all composed objects
 }));
 
-App.use('/', layoutRoute);
+app.use('/', layoutRoute);
 
-App.use('/api/auth', authRouter);
-App.use('/api/user', userRouter);
-App.use('/api/organizationRequest', organizationRequestRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/user', userRouter);
+app.use('/api/organizationRequest', organizationRequestRouter);
 
-export default App;
+export default app;
