@@ -7,7 +7,7 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
 
     try {
         await connection.execute<ResultSetHeader>(
-            'INSERT INTO OrganisationRequest (idRecruiter, siren, name, headquarters, typeOrganization) VALUES (?, ?, ?, ?, ?)',
+            'INSERT INTO OrganizationRequest (idRecruiter, siren, name, headquarters, typeOrganization) VALUES (?, ?, ?, ?, ?)',
             toSQLValues(
                 organization.idRecruiter, 
                 organization.siren, 
@@ -29,7 +29,7 @@ export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
     let rows: (RowDataPacket & { siren: string })[] = [];
 
     try {
-        [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganisationRequest');
+        [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganizationRequest');
     } catch (error) {
         console.error(error);
         throw error;
@@ -46,7 +46,7 @@ export const getOrganizationRequestById = async (idRequest: number): Promise<Org
 
     try {
         [rows] = await connection.execute<(RowDataPacket & OrganizationRequest)[]>(
-            'SELECT * FROM OrganisationRequest WHERE idRequest = ?',
+            'SELECT * FROM OrganizationRequest WHERE idRequest = ?',
             toSQLValues(idRequest)
         );
     } catch (error) {

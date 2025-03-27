@@ -5,7 +5,7 @@ DROP TABLE IF EXISTS JobDescription;
 DROP TABLE IF EXISTS EmploymentStatus;
 DROP TABLE IF EXISTS JobType;
 DROP TABLE IF EXISTS Admin;
-DROP TABLE IF EXISTS OrganisationRequest;
+DROP TABLE IF EXISTS OrganizationRequest;
 DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Person;
 DROP TABLE IF EXISTS Organization;
@@ -22,7 +22,7 @@ CREATE TABLE Organization
     name             VARCHAR(50),
     headquarters     VARCHAR(100),
     typeOrganization VARCHAR(30) NOT NULL,
-    CONSTRAINT FK_ORGANISATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
+    CONSTRAINT FK_ORGANIZATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
 );
 
 CREATE TABLE Person
@@ -47,7 +47,7 @@ CREATE TABLE User
     CONSTRAINT CK_RECRUITER_SIREN CHECK((userType = 'recruiter' AND siren IS NOT NULL) OR (userType <> 'recruiter' AND siren IS NULL))
 );
 
-CREATE TABLE OrganisationRequest
+CREATE TABLE OrganizationRequest
 (
     idRequest    INTEGER PRIMARY KEY AUTO_INCREMENT,
     idRecruiter       INTEGER,
@@ -56,8 +56,8 @@ CREATE TABLE OrganisationRequest
     headquarters VARCHAR(100),
     typeOrganization VARCHAR(30),
 
-    CONSTRAINT FK_ORGANISATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson),
-    CONSTRAINT FK_ORGANISATION_REQUEST_ORGANISATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
+    CONSTRAINT FK_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson),
+    CONSTRAINT FK_ORGANIZATION_REQUEST_ORGANIZATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
 );
 
 CREATE TABLE Admin
