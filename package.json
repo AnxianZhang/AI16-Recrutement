@@ -13,22 +13,23 @@
   "authors": "TEA Steven, ZHANG Anxian",
   "license": "ISC",
   "dependencies": {
-
     "cookie-parser": "^1.4.7",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "express-handlebars": "^8.0.1",
     "jsonschema": "^1.5.0",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.2",
     "mysql2": "^3.13.0",
     "path": "^0.12.7"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.8",
     "@types/dotenv": "^6.1.1",
+    "@types/express": "^5.0.0",
     "@types/express-handlebars": "^5.3.1",
     "@types/jsonwebtoken": "^9.0.9",
-    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12",
     "nodemon": "^3.1.9",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.2"
