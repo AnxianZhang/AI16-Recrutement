@@ -1,15 +1,20 @@
 import {UserEssentialData} from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
-import {Request, Response} from "express";
+import {NextFunction, Request, Response} from "express";
 import * as UserService from "../models/services/user-service";
+import {ApplicationError} from "../middlewares/types/application-error";
+import {HttpError} from "../middlewares/types/http-status";
 
 const generateNewAccessToken = (user: UserEssentialData) => {
     return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30s'});
 }
 
-export const register = async (req: Request, res: Response): Promise<void> => {
+export const register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     const {email, password, firstName, lastName, phoneNumber} = req.body;
+    next(new ApplicationError("test", HttpError.INTERNAL_SERVER_ERROR, "toto"));
+
+
     try {
         await UserService.register(email, password, firstName, lastName, phoneNumber);
 
