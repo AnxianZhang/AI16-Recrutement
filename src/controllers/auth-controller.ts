@@ -1,11 +1,11 @@
-import {UserEssentialData} from "../models/entities/user";
+import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
-import {NextFunction, Request, Response} from "express";
-import {HttpError, HttpSuccess} from "../helpers/types/http-status";
+import { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET } from "../configs/env-constants";
+import { sendResponse } from "../helpers/send-response";
+import { ErrorMessages, getErrorMessage, SuccessMessages } from "../helpers/types/error-messages";
+import { HttpError, HttpSuccess } from "../helpers/types/http-status";
+import { UserEssentialData } from "../models/entities/user";
 import * as AuthService from "../models/services/auth-service";
-import {ErrorMessages, getErrorMessage, SuccessMessages} from "../helpers/types/error-messages";
-import {sendResponse} from "../helpers/send-response";
 
 const generateNewAccessToken = (user: UserEssentialData) => {
     return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
@@ -30,7 +30,7 @@ export const register = async (req: Request, res: Response, next: NextFunction):
 }
 
 export const login = async (req: Request, res: Response): Promise<void> => {
-    const {email, password} = req.body;
+    const { email, password } = req.body;
 
     try {
         const {idPerson, userType} = await AuthService.login(email, password);
@@ -102,8 +102,8 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
     }
 
     try {
-        const {email, password, userType} = jwt.verify(token, REFRESH_TOKEN_SECRET) as UserEssentialData;
-        const newAccessToken: string = generateNewAccessToken({email, password, userType});
+        const { email, password, userType } = jwt.verify(token, REFRESH_TOKEN_SECRET) as UserEssentialData;
+        const newAccessToken: string = generateNewAccessToken({ email, password, userType });
 
         res.status(HttpSuccess.CREATED.status).json({accessToken: newAccessToken});
     } catch (e) {
