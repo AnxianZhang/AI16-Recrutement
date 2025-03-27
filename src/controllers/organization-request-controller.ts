@@ -7,6 +7,7 @@ import {sendResponse} from "../helpers/send-response";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     const idRecruiter = req.user?.idPerson;
+    const email = req.user?.email;
 
     if (!idRecruiter) {
         sendResponse(res, {
