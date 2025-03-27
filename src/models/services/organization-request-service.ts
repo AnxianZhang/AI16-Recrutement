@@ -14,8 +14,14 @@ export const createOrganizationRequest = async (idRecruiter: number, organizatio
         ...organizationData
     };
 
-    EmailService.sendEmail({
-    });
+    const mailOptions = {
+        to: "ouistitive@gmail.com",
+        subject: "Test Email",
+        template: "new-organization-request", // Fichier email.hbs dans views/
+        context: { username: "Jean" }
+    };
+
+    EmailService.sendEmail(mailOptions);
     await OrganizationRequestRepository.insertOrganizationRequest(organizationRequest);
 }
 
