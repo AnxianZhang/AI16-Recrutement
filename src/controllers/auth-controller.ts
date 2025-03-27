@@ -1,11 +1,11 @@
 import { NextFunction, Request, Response } from "express";
-import jwt from "jsonwebtoken";
-import { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET } from "../configs/env-constants";
-import { sendResponse } from "../helpers/send-response";
-import { ErrorMessages, getErrorMessage, SuccessMessages } from "../helpers/types/error-messages";
-import { HttpError, HttpSuccess } from "../helpers/types/http-status";
 import { UserEssentialData } from "../models/entities/user";
+import jwt from "jsonwebtoken";
+import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import * as AuthService from "../models/services/auth-service";
+import { HttpError, HttpSuccess } from "../helpers/types/http-status";
+import { sendResponse } from "../helpers/send-response";
+import { SuccessMessages, getErrorMessage, ErrorMessages } from "../helpers/types/error-messages";
 
 const generateNewAccessToken = (user: UserEssentialData) => {
     return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
