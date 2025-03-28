@@ -4,6 +4,9 @@ import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET} from "../configs/env-constants";
 import {AuthenticateTokenRequest} from "./types/authentificate-token-request";
 import {User} from "../models/entities/user";
+import {HttpError} from "./types/http-status";
+import {ErrorMessages} from "./types/error-messages";
+import {sendResponse} from "../helpers/send-response";
 
 export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
     const authHeader = req.headers['authorization'];
@@ -11,7 +14,10 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
     const token = authHeader && authHeader.split(' ')[1];
 
     if (!token) {
-        res.status(403).json("no token was found");
+        sendResponse(res, {
+            type: HttpError.NOT_FOUND,
+            description: ErrorMessages.NOT_PROVIDED_TOKEN
+        });
         return;
     }
 
@@ -21,7 +27,10 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
         next();
     } catch (e) {
         console.log(e);
-        res.status(403).json({message: 'Invalid Token or expired token'});
+        sendResponse(res, {
+            type: HttpError.NOT_FOUND,
+            description: `${ErrorMessages.TOKEN_ERROR} OR ${ErrorMessages.NOT_PROVIDED_TOKEN}`
+        });
     }
     return;
 }

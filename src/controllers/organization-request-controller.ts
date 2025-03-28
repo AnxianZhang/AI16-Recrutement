@@ -2,27 +2,43 @@ import {Request, Response} from "express";
 import * as OrganizationRequestService from "../models/services/organization-request-service";
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 import {HttpError, HttpSuccess} from "../middlewares/types/http-status";
-import {ApplicationError} from "../middlewares/types/application-error";
+import {ErrorMessages, getErrorMessage, SuccessMessages} from "../middlewares/types/error-messages";
+import {sendResponse} from "../helpers/send-response";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     const idRecruiter = req.user?.idPerson;
 
     if (!idRecruiter) {
-        throw new Error('Cannot get userId');
+        sendResponse(res, {
+            type: HttpError.NOT_FOUND,
+            description: ErrorMessages.NO_ORGANISATION_FOUND
+        });
+        return
     }
 
     try {
         await OrganizationRequestService.createOrganizationRequest(idRecruiter, req.body);
 
-        res.status(HttpSuccess.FOUND).json();
+        sendResponse(res, {
+            type: HttpSuccess.CREATED,
+            description: SuccessMessages.ORGANISATION_CREATED
+        });
     } catch (e) {
-        res.status(HttpError.INTERNAL_SERVER_ERROR).json();
+        sendResponse(res, {
+            type: HttpError.INTERNAL_SERVER_ERROR,
+            description: SuccessMessages.ORGANISATION_CREATED,
+            errors: getErrorMessage(e),
+        });
     }
 }
 
 export const getOrganizationRequestById = async (req: Request, res: Response): Promise<void> => {
     const idRequest = parseInt(req.params.id);
-    const response = await OrganizationRequestService.getOrganizationRequestById(idRequest); // kilash
+    const response = await OrganizationRequestService.getOrganizationRequestById(idRequest);
 
-    res.status(HttpSuccess.FOUND).json(response);
+    sendResponse(res, {
+        type: HttpSuccess.FOUND,
+        description: SuccessMessages.ORGANISATION_CREATED,
+        contents: response,
+    });
 }

@@ -1,0 +1,26 @@
+export const getErrorMessage = (error: unknown): string => {
+    if (error instanceof Error) return error.message
+    return String(error)
+}
+
+export enum ErrorMessages {
+    PATH_NOT_FOUND = "The provided URL was not found",
+    EMAIL_CONFLICT = "This email already exist",
+    NOT_VALID_PASSWORD = "Password is not valid, it should have at least 12 characters, 1 special, 1 number and one upper case",
+
+    EXPIRED_TOKEN = "Token has expired",
+    NOT_PROVIDED_TOKEN = "Token not provided",
+    TOKEN_ERROR = "Problem occurred when refreshing token",
+    NO_ORGANISATION_FOUND = "Organisation not found ",
+
+    NOT_VALID_DATA = "'Invalid input data",
+    IS_NOT_RECRUITER = "User is not a recruiter",
+    IS_NOT_ADMIN = "User is not an administrator",
+
+}
+
+export enum SuccessMessages {
+    REGISTERED = "Account registered",
+    DISCONNECT = "Successfully disconnected",
+    ORGANISATION_CREATED = "Organisation successfully created",
+}
