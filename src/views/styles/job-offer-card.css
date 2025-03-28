@@ -38,11 +38,6 @@
     font-style: italic;
 }
 
-.btn-apply {
-    background-color: #ffcc00;
-    border: none;
-    font-weight: bold;
-    padding: 5px 15px;
-    border-radius: 20px;
-    align-self: flex-end;
+.right-job-card {
+    align-self: flex-start;
 }

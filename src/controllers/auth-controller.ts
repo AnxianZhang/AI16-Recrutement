@@ -2,7 +2,7 @@ import {UserEssentialData} from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import {Request, Response} from "express";
-import * as UserService from "../models/services/user-service";
+import * as UserService from "../models/services/auth-service";
 
 const generateNewAccessToken = (user: UserEssentialData) => {
     return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30s'});
@@ -23,8 +23,8 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     const {email, password} = req.body;
 
     try {
-        const {userType} = await UserService.login(email, password);
-        const user: UserEssentialData = {email, password, userType};
+        const {idPerson, userType} = await UserService.login(email, password);
+        const user: UserEssentialData = {idPerson, email, password, userType};
 
         const accessToken: string = generateNewAccessToken(user);
         const refreshToken: string = jwt.sign(user, REFRESH_TOKEN_SECRET); // is manually handled

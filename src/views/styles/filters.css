@@ -3,7 +3,7 @@
 }
 
 .modal-content article {
-    margin: 1em 0em;
+    margin: 1em 0;
 }
 
 .modal-header {
@@ -14,11 +14,6 @@
     display: flex;
     align-items: center;
     gap: 5px;
-}
-
-.btn-apply {
-    background-color: #FFD700;
-    color: black;
 }
 
 .btn-cancel {
