@@ -3,3 +3,5 @@
 /.idea
 /src/.ssl
 /.env
+/src/.env
+/inbox/**
