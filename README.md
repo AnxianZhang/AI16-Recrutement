@@ -1,4 +1,8 @@
 # Infos
+
+Livrable du TD 2:
+Les fichiers statics se trouve dans **[./src/views/static](./src/views/static)**
+
 Livrable du TD 1: 
 1. le tableau des cas d'utilisation, digramme de cas d'utilisation, MDC et MLD se trouvent dans le dossier **[./documents](./documents)**
 2. En ce qui concerne les maquettes du site, nous vous fournissons le lien du figma ci-après: **[Figma site de recrutement](https://www.figma.com/design/WEDm5Dz3t63o0AFoXf0ywS/AI16-recrutement-projet?node-id=0-1&t=2liRAMDGPvCOFg8r-1)**
