@@ -12,10 +12,13 @@ import { sendResponse } from "./helpers/send-response";
 import { ErrorMessages } from "./helpers/types/error-messages";
 import { HttpError } from "./helpers/types/http-status";
 
+import express from 'express';
 
 const app: Express.Express = Express();
 
 configureHandlebars(app);
+
+app.use(express.static('./views/'));
 
 app.use(cookieParser()); // possible to sign cookies
 app.use(Express.json());
