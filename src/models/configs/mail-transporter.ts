@@ -14,10 +14,10 @@ export const transporter = createTransport({
 transporter.use("compile", hbs({
     viewEngine: {
         extname: ".hbs",
-        layoutsDir: path.join(__dirname, "..", "templates"),
+        layoutsDir: path.join(__dirname, "..", "email-templates"),
         defaultLayout: false,
     },
-    viewPath: path.join(__dirname, "..", "templates"),
+    viewPath: path.join(__dirname, "..", "email-templates"),
     extName: ".hbs",
 }));
 
