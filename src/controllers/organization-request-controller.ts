@@ -1,8 +1,8 @@
 import {Request, Response} from "express";
 import * as OrganizationRequestService from "../models/services/organization-request-service";
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
-import {HttpError, HttpSuccess} from "../middlewares/types/http-status";
-import {ErrorMessages, getErrorMessage, SuccessMessages} from "../middlewares/types/error-messages";
+import {HttpError, HttpSuccess} from "../helpers/types/http-status";
+import {ErrorMessages, getErrorMessage, SuccessMessages} from "../helpers/types/error-messages";
 import {sendResponse} from "../helpers/send-response";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {

@@ -3,8 +3,8 @@ import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import {NextFunction, Request, Response} from "express";
 import * as UserService from "../models/services/user-service";
-import {HttpError, HttpSuccess} from "../middlewares/types/http-status";
-import {ErrorMessages, getErrorMessage, SuccessMessages} from "../middlewares/types/error-messages";
+import {HttpError, HttpSuccess} from "../helpers/types/http-status";
+import {ErrorMessages, getErrorMessage, SuccessMessages} from "../helpers/types/error-messages";
 import {sendResponse} from "../helpers/send-response";
 
 const generateNewAccessToken = (user: UserEssentialData) => {

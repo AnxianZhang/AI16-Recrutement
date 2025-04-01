@@ -1,8 +1,8 @@
 import {Response} from 'express';
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
-import {HttpSuccess} from "../middlewares/types/http-status";
+import {HttpSuccess} from "../helpers/types/http-status";
 import {sendResponse} from "../helpers/send-response";
-import {SuccessMessages} from "../middlewares/types/error-messages";
+import {SuccessMessages} from "../helpers/types/error-messages";
 
 
 

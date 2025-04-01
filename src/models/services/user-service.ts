@@ -1,6 +1,6 @@
 import { User, UserStatus, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
-import {ErrorMessages} from "../../middlewares/types/error-messages";
+import {ErrorMessages} from "../../helpers/types/error-messages";
 
 export const register = async (email: string, password: string, firstName?: string, lastName?: string, phoneNumber?: string): Promise<void> => {
     const user: User = {

@@ -7,8 +7,8 @@ import userRouter from "./controllers/routes/user-routes";
 import authRouter from "./controllers/routes/auth-routes";
 import {configureHandlebars} from "./configs/handlebars";
 import organizationRequestRouter from "./controllers/routes/organization-request-routes";
-import {HttpError} from "./middlewares/types/http-status";
-import {ErrorMessages} from "./middlewares/types/error-messages";
+import {HttpError} from "./helpers/types/http-status";
+import {ErrorMessages} from "./helpers/types/error-messages";
 import {sendResponse} from "./helpers/send-response";
 
 
