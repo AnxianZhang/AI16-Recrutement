@@ -1,28 +1,44 @@
-import { Request, Response } from "express";
+import {Request, Response} from "express";
 import * as OrganizationRequestService from "../models/services/organization-request-service";
-import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
+import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
+import {HttpError, HttpSuccess} from "../helpers/types/http-status";
+import {ErrorMessages, getErrorMessage, SuccessMessages} from "../helpers/types/error-messages";
+import {sendResponse} from "../helpers/send-response";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     const idRecruiter = req.user?.idPerson;
 
-    if(!idRecruiter) { throw new Error('Cannot get userId'); }
+    if (!idRecruiter) {
+        sendResponse(res, {
+            type: HttpError.NOT_FOUND,
+            description: ErrorMessages.NO_ORGANISATION_FOUND
+        });
+        return
+    }
 
     try {
         await OrganizationRequestService.createOrganizationRequest(idRecruiter, req.body);
 
-        res.status(200).json();
+        sendResponse(res, {
+            type: HttpSuccess.CREATED,
+            description: SuccessMessages.ORGANISATION_CREATED
+        });
     } catch (e) {
-        res.status(400).json();
+        sendResponse(res, {
+            type: HttpError.INTERNAL_SERVER_ERROR,
+            description: SuccessMessages.ORGANISATION_CREATED,
+            errors: getErrorMessage(e),
+        });
     }
 }
 
 export const getOrganizationRequestById = async (req: Request, res: Response): Promise<void> => {
     const idRequest = parseInt(req.params.id);
+    const response = await OrganizationRequestService.getOrganizationRequestById(idRequest);
 
-    try {
-        const response = await OrganizationRequestService.getOrganizationRequestById(idRequest);
-        res.status(200).json(response);
-    } catch (e) {
-        res.status(400).json();
-    }
+    sendResponse(res, {
+        type: HttpSuccess.FOUND,
+        description: SuccessMessages.ORGANISATION_CREATED,
+        contents: response,
+    });
 }

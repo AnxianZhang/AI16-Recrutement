@@ -1,5 +1,6 @@
 import { User, UserStatus, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
+import {ErrorMessages} from "../../helpers/types/error-messages";
 
 export const register = async (email: string, password: string, firstName?: string, lastName?: string, phoneNumber?: string): Promise<void> => {
     const user: User = {
@@ -15,10 +16,10 @@ export const register = async (email: string, password: string, firstName?: stri
 
     const emails = await UserRepository.getUserEmails();
     if(emails.includes(email)) {
-        throw new Error('Email already exists');
+        throw new Error(ErrorMessages.EMAIL_CONFLICT);
     }
     if(!isPasswordValid(password)) {
-        throw new Error('Password is not valid');
+        throw new Error(ErrorMessages.NOT_VALID_PASSWORD);
     }
 
     await UserRepository.insert(user);

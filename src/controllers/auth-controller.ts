@@ -1,21 +1,31 @@
 import {UserEssentialData} from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
-import {Request, Response} from "express";
-import * as UserService from "../models/services/auth-service";
+import {NextFunction, Request, Response} from "express";
+import * as UserService from "../models/services/user-service";
+import {HttpError, HttpSuccess} from "../helpers/types/http-status";
+import {ErrorMessages, getErrorMessage, SuccessMessages} from "../helpers/types/error-messages";
+import {sendResponse} from "../helpers/send-response";
 
 const generateNewAccessToken = (user: UserEssentialData) => {
-    return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30s'});
+    return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
 }
 
-export const register = async (req: Request, res: Response): Promise<void> => {
+export const register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     const {email, password, firstName, lastName, phoneNumber} = req.body;
+
     try {
         await UserService.register(email, password, firstName, lastName, phoneNumber);
-
-        res.status(200).json();
+        sendResponse(res, {
+            type: HttpSuccess.ACCEPTED,
+            description: SuccessMessages.REGISTERED,
+        });
     } catch (e) {
-        res.status(400).json();
+        console.error(e)
+        sendResponse(res, {
+            type: HttpError.CONFLICT,
+            description: getErrorMessage(e)
+        });
     }
 }
 
@@ -29,16 +39,24 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         const accessToken: string = generateNewAccessToken(user);
         const refreshToken: string = jwt.sign(user, REFRESH_TOKEN_SECRET); // is manually handled
 
-        res.status(200)
+        res.status(HttpSuccess.CREATED.status)
             .cookie('refreshAccessToken', refreshToken, {
                 httpOnly: true,  // protect to XSS
                 //secure: true,    // use HTTPS, and only accessible in HTTPS
                 sameSite: "strict", // prevent from CSRF
                 path: "/api/user/auth/refresh", // the cookie will be sent to this path
             })
-            .json({accessToken: accessToken, refreshToken: refreshToken})
+            .json({
+                contents: {
+                    accessToken: accessToken,
+                    refreshToken: refreshToken
+                }
+            })
     } catch (e) {
-        res.status(400).json(e);
+        sendResponse(res, {
+            type: HttpError.NOT_ACCEPTABLE,
+            description: getErrorMessage(e)
+        });
     }
 }
 
@@ -47,16 +65,28 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
         const token = req.cookies?.refreshAccessToken;
 
         if (!token) {
-            res.status(401).json({err: "No refresh token was found"});
+            sendResponse(res, {
+                type: HttpError.NOT_FOUND,
+                description: ErrorMessages.NOT_PROVIDED_TOKEN
+            });
             return;
         }
 
         // TODO: to be tested in front
-        res.status(200)
+        res.status(HttpSuccess.OK.status)
             .clearCookie('refreshAccessToken')
-            .json({msg: "successfully disconnected"})
-    } catch (e) {
-        res.status(400).json(e);
+            .json({
+                contents: {
+                    description: SuccessMessages.DISCONNECT
+                }
+            })
+    } catch
+        (e) {
+        console.error(e)
+        sendResponse(res, {
+            type: HttpError.INTERNAL_SERVER_ERROR,
+            description: getErrorMessage(e)
+        });
     }
 }
 
@@ -64,7 +94,10 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
     const token: string = req.cookies?.refreshAccessToken;
 
     if (!token) {
-        res.status(401).json({err: "No refresh token was found"});
+        sendResponse(res, {
+            type: HttpError.INTERNAL_SERVER_ERROR,
+            description: ErrorMessages.NOT_PROVIDED_TOKEN
+        });
         return;
     }
 
@@ -72,9 +105,12 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
         const {email, password, userType} = jwt.verify(token, REFRESH_TOKEN_SECRET) as UserEssentialData;
         const newAccessToken: string = generateNewAccessToken({email, password, userType});
 
-        res.status(200).json({accessToken: newAccessToken});
+        res.status(HttpSuccess.CREATED.status).json({accessToken: newAccessToken});
     } catch (e) {
         console.error(e);
-        res.status(500).json({err: "pb occurred when refreshing token"});
+        sendResponse(res, {
+            type: HttpError.INTERNAL_SERVER_ERROR,
+            description: ErrorMessages.TOKEN_ERROR
+        });
     }
 }
