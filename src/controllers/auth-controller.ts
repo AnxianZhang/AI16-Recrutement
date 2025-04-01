@@ -2,8 +2,8 @@ import {UserEssentialData} from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import {NextFunction, Request, Response} from "express";
-import * as UserService from "../models/services/user-service";
 import {HttpError, HttpSuccess} from "../helpers/types/http-status";
+import * as AuthService from "../models/services/auth-service";
 import {ErrorMessages, getErrorMessage, SuccessMessages} from "../helpers/types/error-messages";
 import {sendResponse} from "../helpers/send-response";
 
@@ -15,7 +15,7 @@ export const register = async (req: Request, res: Response, next: NextFunction):
     const {email, password, firstName, lastName, phoneNumber} = req.body;
 
     try {
-        await UserService.register(email, password, firstName, lastName, phoneNumber);
+        await AuthService.register(email, password, firstName, lastName, phoneNumber);
         sendResponse(res, {
             type: HttpSuccess.ACCEPTED,
             description: SuccessMessages.REGISTERED,
@@ -33,7 +33,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     const {email, password} = req.body;
 
     try {
-        const {idPerson, userType} = await UserService.login(email, password);
+        const {idPerson, userType} = await AuthService.login(email, password);
         const user: UserEssentialData = {idPerson, email, password, userType};
 
         const accessToken: string = generateNewAccessToken(user);
