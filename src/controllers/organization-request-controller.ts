@@ -7,8 +7,9 @@ import {sendResponse} from "../helpers/send-response";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     const idRecruiter = req.user?.idPerson;
+    const email = req.user?.email;
 
-    if (!idRecruiter) {
+    if (!idRecruiter || !email) {
         sendResponse(res, {
             type: HttpError.NOT_FOUND,
             description: ErrorMessages.NO_ORGANISATION_FOUND
@@ -17,7 +18,7 @@ export const createOrganizationRequest = async (req: AuthenticateTokenRequest, r
     }
 
     try {
-        await OrganizationRequestService.createOrganizationRequest(idRecruiter, req.body);
+        await OrganizationRequestService.createOrganizationRequest(idRecruiter, email, req.body);
 
         sendResponse(res, {
             type: HttpSuccess.CREATED,

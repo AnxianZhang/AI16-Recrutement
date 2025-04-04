@@ -1,7 +1,9 @@
-import {OrganizationRequest} from '../entities/organization-request';
+import { EMAIL_PLATEFORM } from '../../configs/env-constants';
+import { OrganizationRequest } from '../entities/organization-request';
 import * as OrganizationRequestRepository from '../repositories/organization-request-repository';
+import * as EmailService from '../services/email-service';
 
-export const createOrganizationRequest = async (idRecruiter: number, organizationData: {name: string, siren: string, headquarters: string, typeOrganization: string} ) => {
+export const createOrganizationRequest = async (idRecruiter: number, emailRecruiter: string, organizationData: {name: string, siren: string, headquarters: string, typeOrganization: string} ) => {
     const sirens = await OrganizationRequestRepository.getOrganizationRequestsSiren();
     
     if(sirens.includes(organizationData.siren)) {
@@ -13,6 +15,20 @@ export const createOrganizationRequest = async (idRecruiter: number, organizatio
         ...organizationData
     };
 
+    const mailOptions = {
+        to: EMAIL_PLATEFORM,
+        subject: "Organization Request",
+        template: "new-organization-request",
+        context: {
+            requester: emailRecruiter,
+            siren: organizationRequest.siren,
+            name: organizationRequest.name,
+            headquarters: organizationRequest.headquarters,
+            typeOrganization: organizationRequest.typeOrganization
+        }
+    };
+
+    EmailService.sendEmail(mailOptions);
     await OrganizationRequestRepository.insertOrganizationRequest(organizationRequest);
 }
 
