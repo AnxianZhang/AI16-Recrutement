@@ -1,5 +1,5 @@
-import {Router} from "express";
-import {authentication, registration} from "../page-controller";
+import { Router } from "express";
+import { authentication, registration } from "../page-controller";
 
 const route: Router = Router();
 
