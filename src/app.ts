@@ -18,7 +18,7 @@ const app: Express.Express = Express();
 
 configureHandlebars(app);
 
-app.use(express.static('./views/'));
+app.use('/js', express.static(path.join(__dirname, '/views/js')));
 
 app.use(cookieParser()); // possible to sign cookies
 app.use(Express.json());
