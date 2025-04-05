@@ -3,7 +3,7 @@ import * as OrganizationRequestRepository from '../repositories/organization-req
 
 export const createOrganizationRequest = async (idRecruiter: number, organizationData: {name: string, siren: string, headquarters: string, typeOrganization: string} ) => {
     const sirens = await OrganizationRequestRepository.getOrganizationRequestsSiren();
-    
+
     if(sirens.includes(organizationData.siren)) {
         throw Error('Siren already exists');
     }
@@ -14,6 +14,10 @@ export const createOrganizationRequest = async (idRecruiter: number, organizatio
     };
 
     await OrganizationRequestRepository.insertOrganizationRequest(organizationRequest);
+}
+
+export const getAllOrganizationRequests = async () : Promise<(OrganizationRequest & {fullName: string})[]> => {
+    return await OrganizationRequestRepository.getAllOrganizationRequests();
 }
 
 export const getOrganizationRequestById = async(idRequest: number) => {
