@@ -1,15 +1,16 @@
-import Express, {NextFunction, Request, Response} from "express";
 import cookieParser from "cookie-parser";
+import { default as Express, default as express, NextFunction, Request, Response } from "express";
 
+import path from "path";
 import './configs/dotenv';
+import { configureHandlebars } from "./configs/handlebars";
+import authRouter from "./controllers/routes/auth-routes";
+import organizationRequestRouter from "./controllers/routes/organization-request-routes";
 import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
-import authRouter from "./controllers/routes/auth-routes";
-import {configureHandlebars} from "./configs/handlebars";
-import organizationRequestRouter from "./controllers/routes/organization-request-routes";
-import {HttpError} from "./helpers/types/http-status";
-import {ErrorMessages} from "./helpers/types/error-messages";
-import {sendResponse} from "./helpers/send-response";
+import { sendResponse } from "./helpers/send-response";
+import { ErrorMessages } from "./helpers/types/error-messages";
+import { HttpError } from "./helpers/types/http-status";
 
 
 const app: Express.Express = Express();
@@ -21,6 +22,8 @@ app.use(Express.json());
 app.use(Express.urlencoded({
     extended: true, // all composed objects
 }));
+
+app.use('/views', express.static(path.join(__dirname, '/views')));
 
 app.use('/', layoutRoute);
 
