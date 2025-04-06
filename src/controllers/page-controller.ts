@@ -1,13 +1,45 @@
 import {Request, Response} from "express";
+import {UserType} from "../models/entities/user";
+import {OrganizationRequest} from "../models/entities/organization-request";
+import * as OrganisationRequestsService from "../models/services/organization-request-service"
 
-export const authentication = (res: Request, req: Response): void => {
-    req.render('authentication', {
+export const authentication = (req: Request, res: Response): void => {
+    res.render('authentication', {
+        isLogin: true,
         title: 'this is the CONNECTIOOOOOOON page',
     });
 }
 
-export const registration = (res: Request, req: Response): void => {
-    req.render('registration', {
+export const registration = (req: Request, res: Response): void => {
+    res.render('registration', {
+        isLogin: true,
         title: 'register yourself in the app OwO',
     });
+}
+
+export const admin = async (req: Request, res: Response): Promise<void> => {
+    // TODO: get Usertype with token here
+    const notifications: OrganizationRequest [] = await OrganisationRequestsService.getAllOrganizationRequests();
+
+    res.render('candidate', {
+        role: UserType.administrator,
+        titles: [
+            'Gérer les utilisateurs',
+            'Gérer les organisation',
+            'Devenir recruteur'
+        ],
+        notificationsContents: notifications,
+    })
+}
+
+export const candidate = (req: Request, res: Response): void => {
+    // TODO: get Usertype with token here
+    res.render('candidate', {
+        role: UserType.candidate,
+        titles: [
+            'Postuler à une offre',
+            'Mes candidatures',
+            'Devenir recruteur'
+        ],
+    })
 }

@@ -1,6 +1,7 @@
 import {create} from 'express-handlebars';
 import {join} from 'path';
 import {Express} from 'express';
+import {HandlebarsHelpers} from "../helpers/handlebars-helpers";
 
 export const configureHandlebars = (app: Express): void => {
     const viewsPath: string = join(process.cwd(), 'src', 'views');
@@ -9,6 +10,7 @@ export const configureHandlebars = (app: Express): void => {
         // get by default the main.hbs file in ./views/layouts, same for partials
         defaultLayout: 'main',
         extname: '.hbs',
+        helpers: HandlebarsHelpers,
     });
 
     app.engine('hbs', handlebars.engine);

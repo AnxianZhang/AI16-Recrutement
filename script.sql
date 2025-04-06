@@ -196,3 +196,9 @@ VALUES (1, 1, 'published', NOW(),
        (7, 5, 'not published', NOW(), 'Aller peut être un CV juste pour la bonne figure'),
        (8, 6, 'published', NOW(), 'Juste une LM jmen fous de votre parcours scolaire'),
        (9, 7, 'expired', NOW(), 'Je sais plus quoi dire');
+
+INSERT INTO OrganizationRequest
+VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Association');
+
+INSERT INTO OrganizationRequest
+VALUES (2, 3, 'bahAlorsCaStats', 'Soltan corp v56', 'R*+ rue de Pareto', 'Association');

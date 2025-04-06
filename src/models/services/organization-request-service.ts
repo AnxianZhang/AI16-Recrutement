@@ -5,7 +5,7 @@ import * as EmailService from '../services/email-service';
 
 export const createOrganizationRequest = async (idRecruiter: number, emailRecruiter: string, organizationData: {name: string, siren: string, headquarters: string, typeOrganization: string} ) => {
     const sirens = await OrganizationRequestRepository.getOrganizationRequestsSiren();
-    
+
     if(sirens.includes(organizationData.siren)) {
         throw Error('Siren already exists');
     }
@@ -30,6 +30,10 @@ export const createOrganizationRequest = async (idRecruiter: number, emailRecrui
 
     EmailService.sendEmail(mailOptions);
     await OrganizationRequestRepository.insertOrganizationRequest(organizationRequest);
+}
+
+export const getAllOrganizationRequests = async () : Promise<(OrganizationRequest & {fullName: string})[]> => {
+    return await OrganizationRequestRepository.getAllOrganizationRequests();
 }
 
 export const getOrganizationRequestById = async(idRequest: number) => {

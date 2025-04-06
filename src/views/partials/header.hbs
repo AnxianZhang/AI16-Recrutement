@@ -1,3 +1,28 @@
+<script type="module" src="/js/events/header-event.js"></script>
 <header>
-    <h1>LE SITE DE RECRUTEMENT EST FINIS</h1>
+    <nav class="navbar navbar-responsive navbar-custom">
+        <div class="container-fluid collapse navbar-collapse justify-content-between">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">{{titles.[0]}}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">{{titles.[1]}}</a>
+                </li>
+            </ul>
+            <aside class="d-flex align-items-center gap-2">
+                <button class="btn btn-add">{{titles.[2]}}</button>
+                <button class="btn btn-remove">Se déconnecter</button>
+                {{#if (isAdmin role)}}
+                    <button class="btn mx-1" id="notification-button">
+                        <img src="/views/public/images/notif.png" alt="Jobs">
+                    </button>
+                {{/if}}
+                <img class="profile-icon" alt="profile icon" src="/views/public/images/sorbonne_logo.jpg"/>
+            </aside>
+        </div>
+        {{#if (isAdmin role)}}
+            {{>notification-popup notifs=notificationsContents}}
+        {{/if}}
+    </nav>
 </header>
