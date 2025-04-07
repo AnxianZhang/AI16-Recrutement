@@ -1,6 +1,6 @@
 import {Request, Response} from "express";
 import {UserType} from "../models/entities/user";
-import {OrganizationRequest} from "../models/entities/organization-request";
+import {JobOfferCardsData, OrganizationRequest} from "../models/entities/organization";
 import * as OrganisationRequestsService from "../models/services/organization-request-service"
 
 export const authentication = (req: Request, res: Response): void => {
@@ -32,8 +32,12 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
     })
 }
 
-export const candidate = (req: Request, res: Response): void => {
-    // TODO: get Usertype with token here
+export const candidate = async (req: Request, res: Response): Promise<void> => {
+    const organizationOffers: JobOfferCardsData[] = await OrganisationRequestsService.getAllOrganizationOffers()
+    /**
+     * TODO: get Usertype with token here
+     *       make offer with pagination
+     * */
     res.render('candidate', {
         role: UserType.candidate,
         titles: [
@@ -41,5 +45,6 @@ export const candidate = (req: Request, res: Response): void => {
             'Mes candidatures',
             'Devenir recruteur'
         ],
+        organizationOffers: organizationOffers
     })
 }

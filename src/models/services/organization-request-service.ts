@@ -1,5 +1,5 @@
 import { EMAIL_PLATEFORM } from '../../configs/env-constants';
-import { OrganizationRequest } from '../entities/organization-request';
+import {JobOfferCardsData, OrganizationRequest} from '../entities/organization';
 import * as OrganizationRequestRepository from '../repositories/organization-request-repository';
 import * as EmailService from '../services/email-service';
 
@@ -34,6 +34,10 @@ export const createOrganizationRequest = async (idRecruiter: number, emailRecrui
 
 export const getAllOrganizationRequests = async () : Promise<(OrganizationRequest & {fullName: string})[]> => {
     return await OrganizationRequestRepository.getAllOrganizationRequests();
+}
+
+export const getAllOrganizationOffers = async (): Promise<JobOfferCardsData[]> =>{
+    return await OrganizationRequestRepository.getAllOrganizationOffers();
 }
 
 export const getOrganizationRequestById = async(idRequest: number) => {

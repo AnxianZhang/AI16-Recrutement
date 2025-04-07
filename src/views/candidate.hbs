@@ -1,0 +1,23 @@
+<main class="main-content">
+    <article class="job-navigation">
+        <section class="search-container">
+            <aside class="search-box">
+                <img class="search-icon" src="views/public/images/search_icon.png" alt="search.img">
+                <input type="text" class="form-control border-0 bg-transparent" placeholder="Search...">
+            </aside>
+            <button class="btn btn-add d-flex align-items-center justify-content-center gap-2">
+                Filtres
+                <img class="filter-icon" src="views/public/images/filter_icon.png" alt="filter.img">
+            </button>
+            <button class="btn btn-update">Search</button>
+        </section>
+
+        {{#each organizationOffers}}
+            {{>offer-card card=c}}
+        {{/each}}
+    </article>
+    <!-- TODO: job offer details container-->
+    <article class="job-offer-container">
+
+    </article>
+</main>

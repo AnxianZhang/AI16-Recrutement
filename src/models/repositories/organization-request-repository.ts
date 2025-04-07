@@ -1,6 +1,6 @@
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
-import { OrganizationRequest } from "../entities/organization-request";
+import {JobOfferCardsData, OrganizationRequest} from "../entities/organization";
 import {Pool} from "mysql2/promise";
 
 export const insertOrganizationRequest = async (organization: OrganizationRequest) => {
@@ -35,6 +35,31 @@ export const getAllOrganizationRequests = async (): Promise<(OrganizationRequest
              FROM OrganizationRequest O INNER JOIN User U ON O.idRecruiter = U.idPerson
                                         INNER JOIN Person P ON U.idPerson = P.idPerson`
         )
+    } catch (error){
+        console.error(error);
+        throw error;
+    } finally {
+        await disconnectDatabase();
+    }
+
+    return rows;
+}
+
+export const getAllOrganizationOffers = async (): Promise<(JobOfferCardsData)[]>  => {
+    const connection: Pool = await connectDatabase();
+    let rows: (RowDataPacket & JobOfferCardsData)[] = [];
+
+    try {
+        [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(`
+            SELECT J.jobName                            AS jobTitle
+                 , DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince
+                 , ORG.name                             AS organizationName
+                 , ORG.headquarters                     AS organizationLocation
+            FROM Offer O INNER JOIN jobdescription J ON O.jobId = J.id 
+                         INNER JOIN organization ORG ON J.siren = ORG.siren
+            WHERE O.publishedDate IS NOT NULL;
+        `);
+
     } catch (error){
         console.error(error);
         throw error;
