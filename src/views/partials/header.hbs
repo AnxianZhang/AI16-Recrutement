@@ -1,4 +1,4 @@
-<script type="module" src="/views/js/events/header-event.js"></script>
+<script type="module" src="js/events/header-event.js"></script>
 <header>
     <nav class="navbar navbar-responsive navbar-custom">
         <div class="container-fluid collapse navbar-collapse justify-content-between">
@@ -15,10 +15,10 @@
                 <button class="btn btn-remove">Se déconnecter</button>
                 {{#if (isAdmin role)}}
                     <button class="btn mx-1" id="notification-button">
-                        <img src="/views/public/images/notif.png" alt="Jobs">
+                        <img src="images/notif.png" alt="Jobs">
                     </button>
                 {{/if}}
-                <img class="profile-icon" alt="profile icon" src="/views/public/images/sorbonne_logo.jpg"/>
+                <img class="profile-icon" alt="profile icon" src="images/sorbonne_logo.jpg"/>
             </aside>
         </div>
         {{#if (isAdmin role)}}

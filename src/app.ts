@@ -23,7 +23,7 @@ app.use(Express.urlencoded({
     extended: true, // all composed objects
 }));
 
-app.use('/views', express.static(path.join(__dirname, '/views')));
+app.use(express.static(path.join(__dirname, '/views')));
 
 app.use('/', layoutRoute);
 
