@@ -10,10 +10,6 @@
     display: none;
 }
 
-#notification-container.show{
-    display: block;
-}
-
 #notification-container > section{
     padding: 1em;
 }

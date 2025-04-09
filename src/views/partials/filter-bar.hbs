@@ -1,0 +1,52 @@
+<script type="module" src="js/events/filters-events.js"></script>
+<section class="search-container">
+    <aside class="search-box">
+        <img class="search-icon" src="images/search_icon.png" alt="search.img">
+        <input type="text" class="form-control border-0 bg-transparent" placeholder="Search...">
+    </aside>
+    <button class="btn btn-add d-flex align-items-center justify-content-center gap-2 filter-button">
+        Filtres
+        <img class="filter-icon" src="images/filter_icon.png" alt="filter.img">
+    </button>
+    <button class="btn btn-update">Search</button>
+</section>
+
+<section class="modal show modal-dialog modal-content filters" tabindex="-1">
+    <header class="modal-header">
+        <h5 class="modal-title">Filters</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </header>
+    <div class="modal-body">
+        <article class="filter-section">
+            <h5><img src="images/filter.png" alt="Sort"> Sort</h5>
+            <div class="filter-group">
+                <label><input type="checkbox"> date (from newest to oldest)</label>
+                <label><input type="checkbox"> distance</label>
+                <label><input type="checkbox"> adresse</label>
+            </div>
+        </article>
+        <article class="filter-section">
+            <h5><img src="images/job.png" alt="Jobs"> Jobs type</h5>
+            <div class="filter-group">
+                <label><input type="checkbox"> Software engineer</label>
+                <label><input type="checkbox"> R&D Data engineer</label>
+                <label><input type="checkbox"> Cake baker</label>
+                <label><input type="checkbox"> Teacher</label>
+                <label><input type="checkbox"> Phd student</label>
+            </div>
+        </article>
+        <article class="filter-section">
+            <h5><img src="images/salary.png" alt="Salary"> Salary</h5>
+            <div class="filter-group">
+                <label><input type="checkbox"> 500 - 1000</label>
+                <label><input type="checkbox"> 1000 - 1500</label>
+                <label><input type="checkbox"> 1500 - 2000</label>
+            </div>
+        </article>
+    </div>
+    <footer class="modal-footer d-flex justify-content-start">
+        <button type="button" class="btn btn-update">Apply filters</button>
+        <button type="button" class="btn btn-remove" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-reset"><img src="images/reset.png" alt="Sort"> Reset</button>
+    </footer>
+</section>

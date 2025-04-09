@@ -56,3 +56,11 @@ p {
     background-color: #e1b500;
     color: white;
 }
+
+.btn-reset:hover {
+    box-shadow: 5px 5px 8px rgba(175, 152, 152, 0.1);
+}
+
+.show{
+    display: block;
+}
