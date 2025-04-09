@@ -14,6 +14,10 @@
     padding: 1em;
 }
 
+#notification-container.show{
+    display: block;
+}
+
 .notification-card {
     border-block: 1px solid #000;
     padding: 15px;

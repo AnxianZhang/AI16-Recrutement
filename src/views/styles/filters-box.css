@@ -8,6 +8,10 @@
     display: none;
 }
 
+.filters.show{
+    display: flex;
+}
+
 .filters .filter-section {
     padding: 10px 20px;
 }
