@@ -1,3 +1,5 @@
-document.querySelector(".search-container .filter-button").addEventListener('click', () => {
-    document.querySelector(".filters").classList.toggle('show')
-})
+document.querySelectorAll(".open-close-filter").forEach(openCloseObject => {
+    openCloseObject.addEventListener('click', () => {
+        document.querySelector(".filters").classList.toggle('show')
+    })
+}) 

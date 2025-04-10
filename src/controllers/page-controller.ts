@@ -1,7 +1,8 @@
-import {Request, Response} from "express";
-import {UserType} from "../models/entities/user";
-import {JobOfferCardsData, OrganizationRequest} from "../models/entities/organization";
+import { Request, Response } from "express";
+import { UserType } from "../models/entities/user";
+import { JobOfferCardsData, OrganizationRequest } from "../models/entities/organization";
 import * as OrganisationRequestsService from "../models/services/organization-request-service"
+import { CANDIDATE_FILTERS } from "../helpers/types/filters";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -19,7 +20,7 @@ export const registration = (req: Request, res: Response): void => {
 
 export const admin = async (req: Request, res: Response): Promise<void> => {
     // TODO: get Usertype with token here
-    const notifications: OrganizationRequest [] = await OrganisationRequestsService.getAllOrganizationRequests();
+    const notifications: OrganizationRequest[] = await OrganisationRequestsService.getAllOrganizationRequests();
 
     res.render('candidate', {
         role: UserType.administrator,
@@ -45,6 +46,7 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
             'Mes candidatures',
             'Devenir recruteur'
         ],
-        organizationOffers: organizationOffers
+        organizationOffers: organizationOffers,
+        filters: CANDIDATE_FILTERS,
     })
 }
