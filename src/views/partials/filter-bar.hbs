@@ -11,7 +11,7 @@
     <button class="btn btn-update">Rechercher</button>
 </section>
 
-<section class="modal modal-dialog modal-content filters" tabindex="-1">
+<form class="filters-form modal modal-dialog modal-content">
     <header class="modal-header">
         <h5 class="modal-title">Les filtres</h5>
         <button type="button" class="btn-close open-close-filter" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -19,20 +19,20 @@
     </header>
     <div class="modal-body">
         {{#each filters as | f |}}
-            <article class="filter-section">
-                <h5>
-                    {{#if f.imagePath}}
-                        <img src="{{f.imagePath}}" alt="{{f.name}}">
-                    {{/if}}
-                    {{f.name}}
-                </h5>
-                {{>components/toggle-button labels=f.entities name=f.name type=f.type}}
-            </article>
+        <article class="filter-section">
+            <h5>
+                {{#if f.imagePath}}
+                <img src="{{f.imagePath}}" alt="{{f.groupeTitle}}">
+                {{/if}}
+                {{f.groupeTitle}}
+            </h5>
+            {{>components/toggle-button labels=f.entities groupeTitle=f.groupeTitle type=f.type}}
+        </article>
         {{/each}}
     </div>
     <footer class="modal-footer d-flex justify-content-start">
-        <button type="button" class="btn btn-update">Rechercher</button>
+        <button type="submit" class="btn btn-update open-close-filter">Rechercher</button>
         <button type="button" class="btn btn-remove open-close-filter" data-bs-dismiss="modal">Fermer</button>
         <button type="button" class="btn btn-reset"><img src="images/reset.png" alt="Sort"> Annuler</button>
     </footer>
-</section>
+</form>

@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { UserType } from "../models/entities/user";
 import { JobOfferCardsData, OrganizationRequest } from "../models/entities/organization";
 import * as OrganisationRequestsService from "../models/services/organization-request-service"
+import * as OrganisationServices from "../models/services/organization-services"
 import { CANDIDATE_FILTERS } from "../helpers/types/filters";
 
 export const authentication = (req: Request, res: Response): void => {
@@ -34,7 +35,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
 }
 
 export const candidate = async (req: Request, res: Response): Promise<void> => {
-    const organizationOffers: JobOfferCardsData[] = await OrganisationRequestsService.getAllOrganizationOffers()
+    const organizationOffers: JobOfferCardsData[] = await OrganisationServices.getAllOrganizationOffers()
     /**
      * TODO: get Usertype with token here
      *       make offer with pagination
