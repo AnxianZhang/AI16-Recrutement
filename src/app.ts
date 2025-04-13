@@ -12,8 +12,6 @@ import { sendResponse } from "./helpers/send-response";
 import { ErrorMessages } from "./helpers/types/error-messages";
 import { HttpError } from "./helpers/types/http-status";
 
-import express from 'express';
-
 const app: Express.Express = Express();
 
 configureHandlebars(app);
