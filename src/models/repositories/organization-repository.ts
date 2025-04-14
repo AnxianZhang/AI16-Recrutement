@@ -4,20 +4,22 @@ import { JobOfferCardsData } from "../entities/organization";
 import { Pool } from "mysql2/promise";
 import {EN_VERSION_SORT_FILTERS, Filter, FilterGroupRequest, FilterGroupsTitle} from "../../helpers/types/filters";
 
+const SELECT_ALL_OFFERS: string = `
+    SELECT JD.jobName                           AS jobTitle,
+           DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
+           ORG.name                             AS organizationName,
+           ORG.headquarters                     AS organizationLocation
+    FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id
+                 INNER JOIN organization ORG ON JD.siren = ORG.siren
+    WHERE O.publishedDate IS NOT NULL
+`;
+
 export const getAllOrganizationOffers = async (): Promise<(JobOfferCardsData)[]> => {
     const connection: Pool = await connectDatabase();
     let rows: (RowDataPacket & JobOfferCardsData)[] = [];
 
     try {
-        [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(`
-            SELECT J.jobName                            AS jobTitle,
-                   DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
-                   ORG.name                             AS organizationName,
-                   ORG.headquarters                     AS organizationLocation
-            FROM Offer O INNER JOIN jobdescription J ON O.jobId = J.id 
-                         INNER JOIN organization ORG ON J.siren = ORG.siren
-            WHERE O.publishedDate IS NOT NULL;
-        `);
+        [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(SELECT_ALL_OFFERS);
 
     } catch (error) {
         console.error(error);
@@ -65,13 +67,7 @@ export const getAllOrganizationOffersWithFilters = async (filters: FilterGroupRe
 
     try {
         [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(`
-            SELECT JD.jobName                           AS jobTitle,
-                   DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
-                   ORG.name                             AS organizationName,
-                   ORG.headquarters                     AS organizationLocation
-            FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id
-                         INNER JOIN organization ORG ON JD.siren = ORG.siren
-            WHERE O.publishedDate IS NOT NULL ${whereCondition} ${orderByClause};
+            ${SELECT_ALL_OFFERS} ${whereCondition} ${orderByClause}
         `, params);
 
     } catch (error) {
