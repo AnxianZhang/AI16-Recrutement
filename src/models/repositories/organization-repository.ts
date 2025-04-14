@@ -2,8 +2,7 @@ import { RowDataPacket } from "mysql2";
 import { connectDatabase, disconnectDatabase } from "../configs/database";
 import { JobOfferCardsData } from "../entities/organization";
 import { Pool } from "mysql2/promise";
-import { FormRequest } from "../../controllers/types/form-request";
-import { CANDIDATE_FILTERS, Filter, FilterGroupesTitle, FilterTypes } from "../../helpers/types/filters";
+import {EN_VERSION_SORT_FILTERS, Filter, FilterGroupRequest, FilterGroupsTitle} from "../../helpers/types/filters";
 
 export const getAllOrganizationOffers = async (): Promise<(JobOfferCardsData)[]> => {
     const connection: Pool = await connectDatabase();
@@ -30,21 +29,50 @@ export const getAllOrganizationOffers = async (): Promise<(JobOfferCardsData)[]>
     return rows;
 }
 
-export const getAllOrganizationOffersWithFilters = async (filters: { name: Filter }): Promise<(JobOfferCardsData)[]> => {
+export const getAllOrganizationOffersWithFilters = async (filters: FilterGroupRequest): Promise<(JobOfferCardsData)[]> => {
     const connection: Pool = await connectDatabase();
     let rows: (RowDataPacket & JobOfferCardsData)[] = [];
 
-    const sortClause: string = `ORDER BY `
+    let orderByClause: string = '';
+    const orderByFiled: string | undefined = filters[FilterGroupsTitle.SORT]?.entities.pop();
 
-    // const whereClause: string[] = filters.map((filter :FormRequest) => {
-    //     if (filter.name !== FilterGroupesTitle.SORT)
-    //         `${}`
-    // })
+    if (orderByFiled){
+        orderByClause = `ORDER BY ${EN_VERSION_SORT_FILTERS[orderByFiled]}`
+        delete filters[FilterGroupsTitle.SORT];
+    }
+
+    const params: (string | number)[] = [];
+    let whereCondition: string = Object.entries(filters).map(([group, filter]: [string, Filter]): string => {
+        if (group === FilterGroupsTitle.JOB_TYPES) {
+            const placeholders: string = filter.entities.map((): string => '?').join(', ');
+            params.push(...filter.entities);
+            return `(JD.salaryPerPeriod = 'Mois' AND JD.jobType IN (${placeholders}))`;
+        }
+
+        if (group === FilterGroupsTitle.SALARY_BANDS_MONTHS) {
+            const ranges: string [] = filter.entities.map((range: string) => {
+                const [min, max]: number[] = range.split('-').map(num => Number(num.trim()));
+                params.push(min, max);
+                return `(JD.salaryRange BETWEEN ? AND ?)`;
+            });
+            return `(${ranges.join(' OR ')})`;
+        }
+
+        return '';
+    }).filter(Boolean).join(' AND ');
+
+    if (whereCondition) whereCondition = `AND ${whereCondition}`
 
     try {
         [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(`
-            
-            `);
+            SELECT JD.jobName                           AS jobTitle,
+                   DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
+                   ORG.name                             AS organizationName,
+                   ORG.headquarters                     AS organizationLocation
+            FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id
+                         INNER JOIN organization ORG ON JD.siren = ORG.siren
+            WHERE O.publishedDate IS NOT NULL ${whereCondition} ${orderByClause};
+        `, params);
 
     } catch (error) {
         console.error(error);

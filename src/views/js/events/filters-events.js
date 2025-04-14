@@ -24,14 +24,13 @@ document.querySelector('form.filters-form').addEventListener('submit', async e =
         return result;
     }, {});
 
-    console.log(data)
-
-    fetch(`/api/organization/filterOffers`, {
+    const result = await fetch(`/api/organization/filterOffers`, {
         method: 'POST',
         headers: {
             'Accept': 'application/json',
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(data)
-    }).then(filteredOffers => console.log(filteredOffers));
+    });
+    document.querySelector('#organization-offers-container').innerHTML = await result.text();
 })

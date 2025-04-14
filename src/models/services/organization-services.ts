@@ -1,15 +1,13 @@
-import { FormRequest } from "../../controllers/types/form-request";
-import { Filter } from "../../helpers/types/filters";
 import { JobOfferCardsData } from "../entities/organization";
 import * as OrganizationRepository from "../repositories/organization-repository"
+import { FilterGroupRequest } from "../../helpers/types/filters";
 
 export const getAllOrganizationOffers = async (): Promise<JobOfferCardsData[]> => {
     return await OrganizationRepository.getAllOrganizationOffers();
 }
 
-export const getAllOrganizationOffersWithFilters = async (filters: { name: Filter }): Promise<(JobOfferCardsData)[]> => {
-    if (!filters)
-        throw Error('Filters are null')
-
+export const getAllOrganizationOffersWithFilters = async (filters: FilterGroupRequest): Promise<(JobOfferCardsData)[]> => {
+    if (!filters || Object.keys(filters).length === 0)
+        return await getAllOrganizationOffers();
     return await OrganizationRepository.getAllOrganizationOffersWithFilters(filters);
 }

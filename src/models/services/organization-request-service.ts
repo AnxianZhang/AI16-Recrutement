@@ -1,6 +1,5 @@
 import { EMAIL_PLATEFORM } from '../../configs/env-constants';
-import { FormRequest } from '../../controllers/types/form-request';
-import {JobOfferCardsData, OrganizationRequest} from '../entities/organization';
+import { OrganizationRequest } from '../entities/organization';
 import * as OrganizationRequestRepository from '../repositories/organization-request-repository';
 import * as EmailService from '../services/email-service';
 

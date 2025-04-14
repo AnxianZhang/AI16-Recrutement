@@ -19,15 +19,15 @@
     </header>
     <div class="modal-body">
         {{#each filters as | f |}}
-        <article class="filter-section">
-            <h5>
-                {{#if f.imagePath}}
-                <img src="{{f.imagePath}}" alt="{{f.groupeTitle}}">
-                {{/if}}
-                {{f.groupeTitle}}
-            </h5>
-            {{>components/toggle-button labels=f.entities groupeTitle=f.groupeTitle type=f.type}}
-        </article>
+            <article class="filter-section">
+                <h5>
+                    {{#if f.imagePath}}
+                        <img src="{{f.imagePath}}" alt="{{f.groupTitle}}">
+                    {{/if}}
+                    {{f.groupTitle}}
+                </h5>
+                {{>components/toggle-button labels=f.entities groupTitle=f.groupTitle type=f.type}}
+            </article>
         {{/each}}
     </div>
     <footer class="modal-footer d-flex justify-content-start">
