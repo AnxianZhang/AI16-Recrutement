@@ -8,14 +8,63 @@ import { CANDIDATE_FILTERS } from "../helpers/types/filters";
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
         isLogin: true,
-        title: 'this is the CONNECTIOOOOOOON page',
+        title: 'Authentication',
+        changePage: {
+            message: "Pas encore de compte ? ",
+            clickable: "S'inscrire",
+            link: "/registration"
+        },
+        inputs: [
+            {
+                name: "email",
+                type: "email",
+                placeholder: "E-mail",
+            },
+            {
+                name: "password",
+                type: "password",
+                placeholder: "Mot de passe"
+            }
+        ]
     });
 }
 
 export const registration = (req: Request, res: Response): void => {
     res.render('registration', {
         isLogin: true,
-        title: 'register yourself in the app OwO',
+        title: 'Authentication',
+        changePage: {
+            message: "Déjà un compte ? ",
+            clickable: "Se connecter",
+            link: "/"
+        },
+        inputs: [
+            {
+                name: "Nom",
+                type: "text",
+                placeholder: "Nom",
+            },
+            {
+                name: "Prénom",
+                type: "text",
+                placeholder: "Prénom",
+            },
+            {
+                name: "Numéro de téléphone",
+                type: "number",
+                placeholder: "Téléphone",
+            },
+            {
+                name: "email",
+                type: "email",
+                placeholder: "E-mail",
+            },
+            {
+                name: "password",
+                type: "password",
+                placeholder: "Mot de passe"
+            }
+        ]
     });
 }
 
