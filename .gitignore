@@ -2,5 +2,5 @@
 /dist
 /.idea
 /src/.ssl
-/src/.env
+.env
 /inbox/**

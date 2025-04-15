@@ -1,6 +1,6 @@
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
-import { OrganizationRequest } from "../entities/organization-request";
+import { OrganizationRequest} from "../entities/organization";
 import {Pool} from "mysql2/promise";
 
 export const insertOrganizationRequest = async (organization: OrganizationRequest) => {

@@ -87,7 +87,9 @@ CREATE TABLE JobDescription
     idManager        INTEGER     NOT NULL,
     workSchedule     VARCHAR(50),
     jobDescription   TEXT,
-    salaryRange      VARCHAR(50),
+    salaryRange      INTEGER,
+    salaryPerPeriod  ENUM('Année', 'Mois', 'Jour', 'Heure'),
+    salaryUnit       ENUM('Euros', 'Dollars', 'Yuan', 'Yen'),
 
     CONSTRAINT FK_JOB_DESCRIPTION_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren),
     CONSTRAINT FK_JOB_DESCRIPTION_TYPE FOREIGN KEY (jobType) REFERENCES JobType (label),
@@ -101,9 +103,11 @@ CREATE TABLE Offer
     jobId          INTEGER NOT NULL,
     status         ENUM ('not published', 'published', 'expired'),
     validDate      TIMESTAMP,
+    publishedDate  TIMESTAMP,
     additionalInfo TEXT,
 
-    CONSTRAINT FK_OFFER FOREIGN KEY (jobId) REFERENCES JobDescription (id)
+    CONSTRAINT FK_OFFER FOREIGN KEY (jobId) REFERENCES JobDescription (id),
+    CONSTRAINT  CHECK_PUBLISHED_AND_VALIDATE_DATE CHECK ( validDate > publishedDate)
 );
 
 CREATE TABLE JobApplication
@@ -161,41 +165,43 @@ VALUES ('Informatique'),
        ('Statistique'),
        ('Cyber sécurité'),
        ('Intelligence Artificielle');
+
 INSERT INTO EmploymentStatus
 VALUES ('Cadre'),
        ('CDD'),
        ('Temps partiel'),
        ('Stage'),
        ('Alternant');
+
 INSERT INTO JobDescription
 VALUES (1, '000 0000 10000 0000', 'Développeur', 'Informatique', 'CDD', 1, '50h/semaine, 0 jour télétravail',
-        'Un bon travail si vous cherchez de l expérience', '1000€ / mois'),
+        'Un bon travail si vous cherchez de l expérience', 1000, 'Mois', 'Euros'),
        (2, '000 0000 10000 0000', 'Ingénieur informatique', 'Ingénierie', 'Cadre', 1, '75h/semaine, 0 jour télétravail',
-        'Vous voulez beaucoup de money? Cest ICI quil faut venir!!!', '10€ / h'),
+        'Vous voulez beaucoup de money? Cest ICI quil faut venir!!!', 10, 'Heure', 'Euros'),
        (3, '000 0000 10000 0000', 'Consultant', 'Cyber sécurité', 'Stage', 1, '20h/semaine',
-        'Des gens malhonnetes veulent faire couler notre entreprise CYBERSECU VENEZ!!!!', '1234€ / mois'),
+        'Des gens malhonnetes veulent faire couler notre entreprise CYBERSECU VENEZ!!!!', 1234, 'Mois', 'Euros'),
        (4, '000 0110 00000 0000', 'Concepteur développeur', 'Informatique', 'Stage', 2,
-        '45h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', '0€ / mois'),
+        '45h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', 0, 'Mois', 'Euros'),
        (5, '000 0110 00000 0000', 'Architecte', 'Ingénierie', 'Cadre', 2, '80h/semaine, 5 jour télétravail',
-        'Un bon travail si vous cherchez de l expérience', '9999€ / mois'),
+        'Un bon travail si vous cherchez de l expérience', 9999, 'Mois', 'Euros'),
        (6, '000 0110 00000 0000', 'Data Analyste', 'Intelligence Artificielle', 'CDD', 2,
-        '40h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', '4444€ / mois'),
+        '40h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', 4444, 'Mois', 'Euros'),
        (7, '000 0110 00000 0000', 'Concepteur développeur', 'Informatique', 'Alternant', 2,
         '35h/semaine, 3 jour télétravail',
-        'Même si vous gagnez rien au moins vous travaillez des horaires correctes!!!', '0€ / mois');
+        'Même si vous gagnez rien au moins vous travaillez des horaires correctes!!!', 0, 'Mois', 'Euros');
 
-INSERT INTO Offer
-VALUES (1, 1, 'published', NOW(),
-        'CV + LM de préférence + votre passport et votre carnet de santé, aussi votre compte en banque'),
-       (2, 1, 'published', NOW(),
-        'CV + LM de préférence + votre passport et votre carnet de santé, aussi votre compte en banque'),
-       (3, 2, 'not published', NOW(), 'Juste CV cest suffisant'),
-       (4, 3, 'published', NOW(), 'Entretien direct!!!'),
-       (5, 4, 'published', NOW(), 'CV et LM'),
-       (6, 5, 'expired', NOW(), 'Rien parce que je sais que je vais pas lire'),
-       (7, 5, 'not published', NOW(), 'Aller peut être un CV juste pour la bonne figure'),
-       (8, 6, 'published', NOW(), 'Juste une LM jmen fous de votre parcours scolaire'),
-       (9, 7, 'expired', NOW(), 'Je sais plus quoi dire');
+INSERT INTO Offer (num, jobId, status, validDate, publishedDate, additionalInfo)
+VALUES
+    (1, 1, 'published', '2025-04-01 10:00:00', '2025-03-25 09:30:00', 'CV + LM de préférence + votre passeport et votre carnet de santé, aussi votre compte en banque'),
+    (2, 1, 'published', '2025-04-10 14:15:00', '2025-03-30 13:45:00', 'CV + LM de préférence + votre passeport et votre carnet de santé, aussi votre compte en banque'),
+    (3, 2, 'not published', '2025-04-20 16:00:00', NULL, 'Juste CV c’est suffisant'),
+    (4, 3, 'published', '2025-04-03 11:00:00', '2025-03-28 08:00:00', 'Entretien direct!!!'),
+    (5, 4, 'published', '2025-04-08 09:00:00', '2025-03-29 10:45:00', 'CV et LM'),
+    (6, 5, 'expired', '2024-12-01 12:00:00', '2024-11-15 10:00:00', 'Rien parce que je sais que je vais pas lire'),
+    (7, 5, 'not published', '2025-04-15 15:30:00', NULL, 'Aller peut-être un CV juste pour la bonne figure'),
+    (8, 6, 'published', '2025-04-06 17:00:00', '2025-03-31 14:00:00', 'Juste une LM, j’m’en fous de votre parcours scolaire'),
+    (9, 7, 'expired', '2025-01-10 13:00:00', '2024-12-20 09:15:00', 'Je sais plus quoi dire');
+
 
 INSERT INTO OrganizationRequest
 VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Association');

@@ -1,0 +1,73 @@
+.filters-form {
+    position: absolute;
+    width: 100%;
+    height: fit-content;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+.filters-form.show {
+    display: flex;
+}
+
+.filters-form .filter-section {
+    padding: 10px 20px;
+}
+
+.filters-form .filter-section h5 {
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filters-form .filter-section img {
+    width: 20px;
+    height: 20px;
+}
+
+.filters-form .filter-group label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    width: fit-content;
+    user-select: none;
+}
+
+.filters-form .filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 1em;
+    align-items: center;
+}
+
+.filters-form .filter-group label:hover {
+    cursor: pointer;
+}
+
+.filters-form .filter-group label input {
+    margin-right: .5em;
+}
+
+.filters-form>div article {
+    border-top: 1px solid #dee2e6;
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.filters-form>div article:first-of-type {
+    border-top: none;
+    margin-top: 0;
+}
+
+.filters-form>header.modal-header {
+    border-bottom: 1px solid #535353;
+
+}
+
+.filters-form>footer.modal-footer {
+    border-top: 1px solid #535353;
+}

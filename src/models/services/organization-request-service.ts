@@ -1,5 +1,5 @@
 import { EMAIL_PLATEFORM } from '../../configs/env-constants';
-import { OrganizationRequest } from '../entities/organization-request';
+import { OrganizationRequest } from '../entities/organization';
 import * as OrganizationRequestRepository from '../repositories/organization-request-repository';
 import * as EmailService from '../services/email-service';
 

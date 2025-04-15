@@ -13,7 +13,7 @@ p {
 .main-content {
     display: flex;
     margin: auto 4em;
-    height: 58rem;
+    height: 93.5vh;
 }
 
 .job-offer-container, #user-container {
@@ -56,3 +56,8 @@ p {
     background-color: #e1b500;
     color: white;
 }
+
+.btn-reset:hover {
+    box-shadow: 5px 5px 8px rgba(175, 152, 152, 0.1);
+}
+
