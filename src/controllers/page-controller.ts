@@ -8,63 +8,68 @@ import { CANDIDATE_FILTERS } from "../helpers/types/filters";
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
         isLogin: true,
-        title: 'Authentication',
+        title: 'Authentification',
         changePage: {
             message: "Pas encore de compte ? ",
             clickable: "S'inscrire",
             link: "/registration"
         },
+        textButton: "Se connecter",
+        isConnection: true,
         inputs: [
-            {
+            [{
                 name: "email",
                 type: "email",
                 placeholder: "E-mail",
-            },
-            {
+            }],
+            [{
                 name: "password",
                 type: "password",
                 placeholder: "Mot de passe"
-            }
-        ]
+            }]
+        ],
+        scriptOnSubmit: "/js/auth.js",
     });
 }
 
 export const registration = (req: Request, res: Response): void => {
-    res.render('registration', {
+    res.render('authentication', {
         isLogin: true,
-        title: 'Authentication',
+        title: 'Inscription',
         changePage: {
             message: "Déjà un compte ? ",
             clickable: "Se connecter",
             link: "/"
         },
+        textButton: "S'inscrire",
         inputs: [
-            {
-                name: "Nom",
+            [{
+                name: "lastName",
                 type: "text",
                 placeholder: "Nom",
             },
             {
-                name: "Prénom",
+                name: "firstName",
                 type: "text",
                 placeholder: "Prénom",
-            },
-            {
-                name: "Numéro de téléphone",
-                type: "number",
+            }],
+            [{
+                name: "phoneNumber",
+                type: "text",
                 placeholder: "Téléphone",
-            },
-            {
+            }],
+            [{
                 name: "email",
                 type: "email",
                 placeholder: "E-mail",
-            },
-            {
+            }],
+            [{
                 name: "password",
                 type: "password",
                 placeholder: "Mot de passe"
-            }
-        ]
+            }]
+        ],
+        scriptOnSubmit: "/js/register.js",
     });
 }
 

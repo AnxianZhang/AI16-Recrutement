@@ -2,7 +2,9 @@
 
 <main class="authentification-container">
     <div class="content">
-        {{> login-form inputs=inputs title=title changePage=changePage }}
+        <section class="left-panel">
+            {{> auth-form }}
+        </section>
         {{> illustration-panel-form }}
     </div>
 </main>
