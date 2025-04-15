@@ -106,7 +106,8 @@ CREATE TABLE Offer
     publishedDate  TIMESTAMP,
     additionalInfo TEXT,
 
-    CONSTRAINT FK_OFFER FOREIGN KEY (jobId) REFERENCES JobDescription (id)
+    CONSTRAINT FK_OFFER FOREIGN KEY (jobId) REFERENCES JobDescription (id),
+    CONSTRAINT  CHECK_PUBLISHED_AND_VALIDATE_DATE CHECK ( validDate > publishedDate)
 );
 
 CREATE TABLE JobApplication
