@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getAllOrganizationOffersWithFilters } from "../models/services/organization-services";
+import { getAllOffersWithFilters } from "../models/services/offer-services";
 import { sendResponse } from "../helpers/send-response";
 import { HttpError } from "../helpers/types/http-status";
 import { ErrorMessages, getErrorMessage } from "../helpers/types/error-messages";
@@ -10,7 +10,7 @@ export const filterOffers = async (req: Request, res: Response): Promise<void> =
     const filterOptions: FilterGroupRequest = req?.body;
 
     try {
-        const organizationOffers: JobOfferCardsData[] = await getAllOrganizationOffersWithFilters(filterOptions);
+        const organizationOffers: JobOfferCardsData[] = await getAllOffersWithFilters(filterOptions);
 
         res.render('partials/offer-card-list', {layout: false, organizationOffers})
     } catch (e) {

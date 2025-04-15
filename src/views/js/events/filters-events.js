@@ -24,7 +24,7 @@ document.querySelector('form.filters-form').addEventListener('submit', async e =
         return result;
     }, {});
 
-    const result = await fetch(`/api/organization/filterOffers`, {
+    const result = await fetch(`/api/offers/filter`, {
         method: 'POST',
         headers: {
             'Accept': 'application/json',

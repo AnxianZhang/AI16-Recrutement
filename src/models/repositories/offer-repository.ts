@@ -14,7 +14,7 @@ const SELECT_ALL_OFFERS: string = `
     WHERE O.publishedDate IS NOT NULL
 `;
 
-export const getAllOrganizationOffers = async (): Promise<(JobOfferCardsData)[]> => {
+export const getAllOffers = async (): Promise<(JobOfferCardsData)[]> => {
     const connection: Pool = await connectDatabase();
     let rows: (RowDataPacket & JobOfferCardsData)[] = [];
 
@@ -31,7 +31,7 @@ export const getAllOrganizationOffers = async (): Promise<(JobOfferCardsData)[]>
     return rows;
 }
 
-export const getAllOrganizationOffersWithFilters = async (filters: FilterGroupRequest): Promise<(JobOfferCardsData)[]> => {
+export const getAllOffersWithFilters = async (filters: FilterGroupRequest): Promise<(JobOfferCardsData)[]> => {
     const connection: Pool = await connectDatabase();
     let rows: (RowDataPacket & JobOfferCardsData)[] = [];
 

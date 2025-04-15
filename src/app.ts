@@ -8,7 +8,7 @@ import authRouter from "./controllers/routes/auth-routes";
 import organizationRequestRouter from "./controllers/routes/organization-request-routes";
 import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
-import organizationRouter from "./controllers/routes/organization-routes";
+import offersRouter from "./controllers/routes/offers-routes";
 import { sendResponse } from "./helpers/send-response";
 import { ErrorMessages } from "./helpers/types/error-messages";
 import { HttpError } from "./helpers/types/http-status";
@@ -30,7 +30,7 @@ app.use('/', layoutRoute);
 
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
-app.use('/api/organization', organizationRouter);
+app.use('/api/offers', offersRouter);
 app.use('/api/organizationRequest', organizationRequestRouter);
 
 app.use('*', (req: Request, res: Response, next: NextFunction): void => {
