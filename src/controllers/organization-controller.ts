@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import { getAllOffersWithFilters } from "../models/services/offer-services";
 import { sendResponse } from "../helpers/send-response";
-import { HttpError } from "../helpers/types/http-status";
-import { ErrorMessages, getErrorMessage } from "../helpers/types/error-messages";
+import { HttpError } from "../helpers/types/http-response/http-status";
+import { ErrorMessages, getErrorMessage } from "../helpers/types/http-response/error-messages";
 import { FilterGroupRequest } from "../helpers/types/filters";
 import { JobOfferCardsData } from "../models/entities/organization";
 

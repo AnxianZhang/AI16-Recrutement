@@ -3,9 +3,9 @@ import { UserEssentialData } from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import * as AuthService from "../models/services/auth-service";
-import { HttpError, HttpSuccess } from "../helpers/types/http-status";
+import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-status";
 import { sendResponse } from "../helpers/send-response";
-import { SuccessMessages, getErrorMessage, ErrorMessages } from "../helpers/types/error-messages";
+import { SuccessMessages, getErrorMessage, ErrorMessages } from "../helpers/types/http-response/error-messages";
 
 const generateNewAccessToken = (user: UserEssentialData) => {
     return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
