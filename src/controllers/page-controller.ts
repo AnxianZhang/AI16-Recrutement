@@ -1,9 +1,10 @@
 import { Request, Response } from "express";
-import { UserType } from "../models/entities/user";
-import { JobOfferCardsData, OrganizationRequest } from "../models/entities/organization";
-import * as OrganisationRequestsService from "../models/services/organization-request-service"
-import * as OrganisationServices from "../models/services/offer-services"
+import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
 import { CANDIDATE_FILTERS } from "../helpers/types/filters";
+import { JobOfferCardsData, OrganizationRequest } from "../models/entities/organization";
+import { UserType } from "../models/entities/user";
+import * as OrganisationServices from "../models/services/offer-services";
+import * as OrganisationRequestsService from "../models/services/organization-request-service";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -16,18 +17,7 @@ export const authentication = (req: Request, res: Response): void => {
         },
         textButton: "Se connecter",
         isConnection: true,
-        inputs: [
-            [{
-                name: "email",
-                type: "email",
-                placeholder: "E-mail",
-            }],
-            [{
-                name: "password",
-                type: "password",
-                placeholder: "Mot de passe"
-            }]
-        ],
+        inputs: connexionInputs,
         scriptOnSubmit: "/js/auth.js",
     });
 }
@@ -42,33 +32,7 @@ export const registration = (req: Request, res: Response): void => {
             link: "/"
         },
         textButton: "S'inscrire",
-        inputs: [
-            [{
-                name: "lastName",
-                type: "text",
-                placeholder: "Nom",
-            },
-            {
-                name: "firstName",
-                type: "text",
-                placeholder: "Prénom",
-            }],
-            [{
-                name: "phoneNumber",
-                type: "text",
-                placeholder: "Téléphone",
-            }],
-            [{
-                name: "email",
-                type: "email",
-                placeholder: "E-mail",
-            }],
-            [{
-                name: "password",
-                type: "password",
-                placeholder: "Mot de passe"
-            }]
-        ],
+        inputs: registrationInputs,
         scriptOnSubmit: "/js/register.js",
     });
 }
