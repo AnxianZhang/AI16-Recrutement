@@ -5,13 +5,7 @@ window.addEventListener("load", (event) => {
         const form = document.getElementById("authentication-form");
         const formData = new FormData(form);
     
-        const inputData = {
-            "firstName": formData.get("firstName"),
-            "lastName": formData.get("lastName"),
-            "phoneNumber": formData.get("phoneNumber"),
-            "email": formData.get("email"),
-            "password": formData.get("password"),
-        }
+        const inputData = Object.fromEntries(formData.entries());
     
         const response = await fetch("/api/auth/register/", {
             method: "POST",
