@@ -9,6 +9,9 @@ import {ErrorMessages} from "./error-messages";
  *
  *  2. if you assume that is a 400 error and not a 500 one, you need to create
  *     a new instance of this class
+ *
+ *  3. the cached exception in controllers is only deconstructed with the spread operator and
+ *     given to the getError methode
  */
 export class Ai16Exception extends Error {
     constructor(public readonly responseMessage: ResponseMessage) {
