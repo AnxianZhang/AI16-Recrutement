@@ -18,13 +18,16 @@ export enum ErrorMessages {
     IS_NOT_ADMIN = "User is not an administrator",
 
     OFFERS_ERROR = "Error was triggered",
+
+    UNKNOWN_ERROR_TRIGGERED = "An unknown error was triggered",
 }
 
 export enum SuccessMessages {
     REGISTERED = "Account registered",
     DISCONNECT = "Successfully disconnected",
     ORGANISATION_CREATED = "Organisation successfully created",
-    
+    LOGIN = "Successfully logged in",
+
     // Offers
     OFFERS_FILTERED = "Successfully filtered offers",
 }

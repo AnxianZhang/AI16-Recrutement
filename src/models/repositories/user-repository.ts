@@ -19,38 +19,41 @@ export const insert = async (user: User): Promise<void> => {
         );
     } catch (error) {
         console.error(error);
+    } finally {
+        await disconnectDatabase();
     }
-    await disconnectDatabase();
 }
 
 export const getUserEmails = async (): Promise<string[]> => {
     const connection = await connectDatabase();
+    let rows;
 
     try {
-        const [rows] = await connection.execute<(RowDataPacket & { email: string })[]>('SELECT email FROM User');
-        await disconnectDatabase();
-        return rows.map(user => user.email);
+        [rows] = await connection.execute<(RowDataPacket & { email: string })[]>('SELECT email FROM User');
+
     } catch (error) {
-        console.error('Erreur SQL:', error);
-        await disconnectDatabase();
-        throw error;
-    }
-};
-
-export const getUserByEmail = async (email: string): Promise<User | undefined> => {
-    const connection: Pool = await connectDatabase();
-
-    try {
-        const [users] = await connection.execute<(RowDataPacket & User)[]>(
-            'SELECT * FROM User WHERE email = ? LIMIT 1',
-            toSQLValues(email)
-        );
-
-        return users.length > 0 ? users[0] : undefined;
-    } catch (error) {
-        console.error(error);
         throw error;
     } finally {
         await disconnectDatabase();
     }
+
+    return rows.map(user => user.email);
+};
+
+export const getUserByEmail = async (email: string): Promise<User | undefined> => {
+    const connection: Pool = await connectDatabase();
+    let users;
+
+    try {
+        [users] = await connection.execute<(RowDataPacket & User)[]>(
+            'SELECT * FROM User WHERE email = ? LIMIT 1',
+            toSQLValues(email)
+        );
+    } catch (error) {
+        throw error;
+    } finally {
+        await disconnectDatabase();
+    }
+
+    return users.length > 0 ? users[0] : undefined;
 }

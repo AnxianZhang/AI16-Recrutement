@@ -10,8 +10,8 @@ import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
 import offersRouter from "./controllers/routes/offers-routes";
 import { sendResponse } from "./helpers/send-response";
-import { ErrorMessages } from "./helpers/types/error-messages";
-import { HttpError } from "./helpers/types/http-status";
+import { ErrorMessages } from "./helpers/types/http-response/error-messages";
+import { HttpError } from "./helpers/types/http-response/http-status";
 
 const app: Express.Express = Express();
 

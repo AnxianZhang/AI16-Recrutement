@@ -18,7 +18,6 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
             )
         );
     } catch (error) {
-        console.error(error);
         throw error;
     } finally {
         await disconnectDatabase();
@@ -36,7 +35,6 @@ export const getAllOrganizationRequests = async (): Promise<(OrganizationRequest
                                         INNER JOIN Person P ON U.idPerson = P.idPerson`
         )
     } catch (error){
-        console.error(error);
         throw error;
     } finally {
         await disconnectDatabase();
@@ -52,7 +50,6 @@ export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
     try {
         [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganizationRequest');
     } catch (error) {
-        console.error(error);
         throw error;
     } finally {
         await disconnectDatabase();
@@ -71,7 +68,6 @@ export const getOrganizationRequestById = async (idRequest: number): Promise<Org
             toSQLValues(idRequest)
         );
     } catch (error) {
-        console.error(error);
         throw error;
     } finally {
         await disconnectDatabase();

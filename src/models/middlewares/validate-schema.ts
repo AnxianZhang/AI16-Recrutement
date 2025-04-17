@@ -1,8 +1,8 @@
 import {NextFunction, Request, Response} from "express";
 import {Validator, Schema} from "jsonschema";
-import {ErrorMessages} from "../../helpers/types/error-messages";
+import {ErrorMessages} from "../../helpers/types/http-response/error-messages";
 import {sendResponse} from "../../helpers/send-response";
-import {HttpError} from "../../helpers/types/http-status";
+import {HttpError} from "../../helpers/types/http-response/http-status";
 
 export const validateSchema = (schema: Schema) => (req: Request, res: Response, next: NextFunction): void => {
     const validator = new Validator();

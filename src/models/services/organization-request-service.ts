@@ -2,12 +2,17 @@ import { EMAIL_PLATEFORM } from '../../configs/env-constants';
 import { OrganizationRequest } from '../entities/organization';
 import * as OrganizationRequestRepository from '../repositories/organization-request-repository';
 import * as EmailService from '../services/email-service';
+import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
+import {HttpError} from "../../helpers/types/http-response/http-status";
 
 export const createOrganizationRequest = async (idRecruiter: number, emailRecruiter: string, organizationData: {name: string, siren: string, headquarters: string, typeOrganization: string} ) => {
     const sirens = await OrganizationRequestRepository.getOrganizationRequestsSiren();
 
     if(sirens.includes(organizationData.siren)) {
-        throw Error('Siren already exists');
+        throw new Ai16Exception({
+            type: HttpError.CONFLICT,
+            description: 'Siren already exists'
+        });
     }
 
     const organizationRequest: OrganizationRequest = {

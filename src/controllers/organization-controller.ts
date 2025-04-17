@@ -1,10 +1,9 @@
 import { Request, Response } from "express";
 import { getAllOffersWithFilters } from "../models/services/offer-services";
 import { sendResponse } from "../helpers/send-response";
-import { HttpError } from "../helpers/types/http-status";
-import { ErrorMessages, getErrorMessage } from "../helpers/types/error-messages";
 import { FilterGroupRequest } from "../helpers/types/filters";
 import { JobOfferCardsData } from "../models/entities/organization";
+import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 
 export const filterOffers = async (req: Request, res: Response): Promise<void> => {
     const filterOptions: FilterGroupRequest = req?.body;
@@ -12,12 +11,8 @@ export const filterOffers = async (req: Request, res: Response): Promise<void> =
     try {
         const organizationOffers: JobOfferCardsData[] = await getAllOffersWithFilters(filterOptions);
 
-        res.render('partials/offer-card-list', {layout: false, organizationOffers})
+        res.render('partials/offer-card-list', {layout: false, organizationOffers});
     } catch (e) {
-        sendResponse(res, {
-            type: HttpError.INTERNAL_SERVER_ERROR,
-            description: ErrorMessages.OFFERS_ERROR,
-            errors: getErrorMessage(e),
-        });
+        sendResponse(res, {...Ai16Exception.getError(e)});
     }
 }

@@ -4,8 +4,8 @@ import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET} from "../configs/env-constants";
 import {AuthenticateTokenRequest} from "./types/authentificate-token-request";
 import {User} from "../models/entities/user";
-import {HttpError} from "../helpers/types/http-status";
-import {ErrorMessages} from "../helpers/types/error-messages";
+import {HttpError} from "../helpers/types/http-response/http-status";
+import {ErrorMessages} from "../helpers/types/http-response/error-messages";
 import {sendResponse} from "../helpers/send-response";
 
 export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
@@ -22,9 +22,9 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
     }
 
     try {
-
         req.user = jwt.verify(token, ACCESS_TOKEN_SECRET) as User;
         next();
+
     } catch (e) {
         console.log(e);
         sendResponse(res, {
