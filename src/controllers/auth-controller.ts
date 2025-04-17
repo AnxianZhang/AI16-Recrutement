@@ -70,13 +70,12 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
         }
 
         // TODO: to be tested in front
-        res.status(HttpSuccess.OK.status)
-            .clearCookie('refreshAccessToken')
-            .json({
-                contents: {
-                    description: SuccessMessages.DISCONNECT
-                }
-            })
+        res.clearCookie('refreshAccessToken');
+        sendResponse(res, {
+            type: HttpSuccess.OK,
+            description: SuccessMessages.DISCONNECT
+        });
+
     } catch (e) {
         sendResponse(res, {...Ai16Exception.getError(e)});
     }
