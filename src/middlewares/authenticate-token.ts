@@ -22,9 +22,9 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
     }
 
     try {
-
         req.user = jwt.verify(token, ACCESS_TOKEN_SECRET) as User;
         next();
+
     } catch (e) {
         console.log(e);
         sendResponse(res, {

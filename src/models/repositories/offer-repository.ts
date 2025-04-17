@@ -22,7 +22,6 @@ export const getAllOffers = async (): Promise<(JobOfferCardsData)[]> => {
         [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(SELECT_ALL_OFFERS);
 
     } catch (error) {
-        console.error(error);
         throw error;
     } finally {
         await disconnectDatabase();
@@ -71,7 +70,6 @@ export const getAllOffersWithFilters = async (filters: FilterGroupRequest): Prom
         `, params);
 
     } catch (error) {
-        console.error(error);
         throw error;
     } finally {
         await disconnectDatabase();

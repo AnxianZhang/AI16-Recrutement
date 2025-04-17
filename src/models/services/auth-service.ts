@@ -1,6 +1,8 @@
 import { User, UserStatus, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
 import {ErrorMessages} from "../../helpers/types/http-response/error-messages";
+import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
+import {HttpError} from "../../helpers/types/http-response/http-status";
 
 export const register = async (email: string, password: string, firstName?: string, lastName?: string, phoneNumber?: string): Promise<void> => {
     const user: User = {
@@ -14,12 +16,20 @@ export const register = async (email: string, password: string, firstName?: stri
         createdAt: new Date()
     };
 
-    const emails = await UserRepository.getUserEmails();
+    const emails: string[] = await UserRepository.getUserEmails();
+
     if(emails.includes(email)) {
-        throw new Error(ErrorMessages.EMAIL_CONFLICT);
+        throw new Ai16Exception({
+            type: HttpError.CONFLICT,
+            description: ErrorMessages.EMAIL_CONFLICT
+        });
     }
+
     if(!isPasswordValid(password)) {
-        throw new Error(ErrorMessages.NOT_VALID_PASSWORD);
+        throw new Ai16Exception({
+            type: HttpError.NOT_ACCEPTABLE,
+            description: ErrorMessages.NOT_VALID_PASSWORD
+        });
     }
 
     await UserRepository.insert(user);
@@ -29,13 +39,19 @@ export const login = async (email: string, password: string): Promise<User> => {
     const user = await UserRepository.getUserByEmail(email);
 
     if(user === undefined) {
-        throw Error('User not defined');
+        throw new Ai16Exception({
+            type: HttpError.NOT_FOUND,
+            description: 'User not defined'
+        });
     }
 
     if(user.email == email && user.password == password) {
         return user;
     } else {
-        throw Error('Incorrect password');
+        throw new Ai16Exception({
+            type: HttpError.NOT_ACCEPTABLE,
+            description: 'Incorrect password'
+        });
     }
 }
 

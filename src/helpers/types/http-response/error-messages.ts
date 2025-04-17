@@ -26,7 +26,8 @@ export enum SuccessMessages {
     REGISTERED = "Account registered",
     DISCONNECT = "Successfully disconnected",
     ORGANISATION_CREATED = "Organisation successfully created",
-    
+    LOGIN = "Successfully logged in",
+
     // Offers
     OFFERS_FILTERED = "Successfully filtered offers",
 }
