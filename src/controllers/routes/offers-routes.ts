@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { filterOffers } from "../organization-controller";
+import { filterOffers } from "../offer-controller";
 
 const offersRouter: Router = Router();
 
