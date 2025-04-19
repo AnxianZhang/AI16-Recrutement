@@ -1,3 +1,18 @@
+export const login = async (email, password) => {
+    const inputData = {
+        email, password
+    };
+
+    const response = await fetch("/api/auth/login/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(inputData),
+    });
+
+    
+    return await response.json();
+}
+
 window.addEventListener("load", (event) => {
     document.getElementById("authentication-form").addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -14,21 +29,8 @@ window.addEventListener("load", (event) => {
 
         if(result.contents) {
             sessionStorage.setItem('accessToken', result.contents.accessToken);
-        }   
+            // TODO: get api/user/data to get their role and redirect to admin / recruiter / candidate pages when developed
+            window.location.href = '/candidate'; 
+        }
     });
 })
-
-export const login = async (email, password) => {
-    const inputData = {
-        email, password
-    };
-
-    const response = await fetch("/api/auth/login/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(inputData),
-    });
-
-    
-    return await response.json();
-}
