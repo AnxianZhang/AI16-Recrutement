@@ -13,7 +13,7 @@ document.querySelector('.filters-form > footer > button.btn-reset').addEventList
 document.querySelector('form.filters-form').addEventListener('submit', async e => {
     e.preventDefault();
 
-    const data = [...e.target.querySelectorAll('input:checked')].reduce((result, input) => {
+    let data = [...e.target.querySelectorAll('.filters-form input:checked')].reduce((result, input) => {
         const name = input.name;
         const type = input.type;
 
@@ -24,7 +24,10 @@ document.querySelector('form.filters-form').addEventListener('submit', async e =
         return result;
     }, {});
 
-    const result = await fetch(`/api/offers/filter`, {
+    data.page = 1;
+    data.limit = 5;
+
+    const result = await fetch(`/api/offers`, {
         method: 'POST',
         headers: {
             'Accept': 'application/json',

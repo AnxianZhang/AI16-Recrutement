@@ -1,10 +1,11 @@
 import { Request, Response } from "express";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
 import { CANDIDATE_FILTERS } from "../helpers/types/filters";
-import { JobOfferCardsData, OrganizationRequest } from "../models/entities/organization";
+import { OrganizationRequest } from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
-import * as OrganisationServices from "../models/services/offer-services";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
+import {PaginateResponse} from "../middlewares/types/PaginateResponse";
+import {JobOfferCardsData} from "../models/entities/offer";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -53,7 +54,8 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
 }
 
 export const candidate = async (req: Request, res: Response): Promise<void> => {
-    const organizationOffers: JobOfferCardsData[] = await OrganisationServices.getAllOffers()
+    const paginatedData: PaginateResponse<JobOfferCardsData> = res.locals.paginatedData;
+
     /**
      * TODO: get Usertype with token here
      *       make offer with pagination
@@ -65,7 +67,8 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
             'Mes candidatures',
             'Devenir recruteur'
         ],
-        organizationOffers: organizationOffers,
+        organizationOffers: paginatedData.content,
+        pagination: paginatedData.pagination,
         filters: CANDIDATE_FILTERS,
     })
 }

@@ -1,8 +1,4 @@
-import { RowDataPacket } from "mysql2";
-import { connectDatabase, disconnectDatabase } from "../configs/database";
-import { JobOfferCardsData } from "../entities/organization";
-import { Pool } from "mysql2/promise";
-import {EN_VERSION_SORT_FILTERS, Filter, FilterGroupRequest, FilterGroupsTitle} from "../../helpers/types/filters";
+import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
 
 const SELECT_ALL_OFFERS: string = `
     SELECT JD.jobName                           AS jobTitle,
@@ -14,26 +10,7 @@ const SELECT_ALL_OFFERS: string = `
     WHERE O.publishedDate IS NOT NULL
 `;
 
-export const getAllOffers = async (): Promise<(JobOfferCardsData)[]> => {
-    const connection: Pool = await connectDatabase();
-    let rows: (RowDataPacket & JobOfferCardsData)[] = [];
-
-    try {
-        [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(SELECT_ALL_OFFERS);
-
-    } catch (error) {
-        throw error;
-    } finally {
-        await disconnectDatabase();
-    }
-
-    return rows;
-}
-
-export const getAllOffersWithFilters = async (filters: FilterGroupRequest): Promise<(JobOfferCardsData)[]> => {
-    const connection: Pool = await connectDatabase();
-    let rows: (RowDataPacket & JobOfferCardsData)[] = [];
-
+export const getAllOffersWithFiltersQuery = (filters: FilterGroupMapper): { query: string; params: (string | number)[] } => {
     let orderByClause: string = '';
     const orderByFiled: string | undefined = filters[FilterGroupsTitle.SORT]?.entities.pop();
 
@@ -64,16 +41,8 @@ export const getAllOffersWithFilters = async (filters: FilterGroupRequest): Prom
 
     if (whereCondition) whereCondition = `AND ${whereCondition}`
 
-    try {
-        [rows] = await connection.execute<(RowDataPacket & JobOfferCardsData)[]>(`
-            ${SELECT_ALL_OFFERS} ${whereCondition} ${orderByClause}
-        `, params);
-
-    } catch (error) {
-        throw error;
-    } finally {
-        await disconnectDatabase();
+    return {
+        query: `${SELECT_ALL_OFFERS} ${whereCondition} ${orderByClause}`,
+        params
     }
-
-    return rows;
 }
