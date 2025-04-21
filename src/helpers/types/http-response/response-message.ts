@@ -1,9 +1,9 @@
-import {ErrorMessages, SuccessMessages} from "./error-messages";
+import {ErrorMessage, SuccessMessages} from "./error-message";
 import {HttpStatus} from "./http-status";
 
 export interface ResponseMessage {
     type: HttpStatus,
-    description: ErrorMessages | SuccessMessages | string,
+    description: ErrorMessage | SuccessMessages | string,
     errors?: {},
     contents?: {},
 }

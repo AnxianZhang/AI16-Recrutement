@@ -1,6 +1,6 @@
 import { User, UserStatus, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
-import {ErrorMessages} from "../../helpers/types/http-response/error-messages";
+import {ErrorMessage} from "../../helpers/types/http-response/error-message";
 import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
 import {HttpError} from "../../helpers/types/http-response/http-status";
 
@@ -21,14 +21,14 @@ export const register = async (email: string, password: string, firstName?: stri
     if(emails.includes(email)) {
         throw new Ai16Exception({
             type: HttpError.CONFLICT,
-            description: ErrorMessages.EMAIL_CONFLICT
+            description: ErrorMessage.EMAIL_CONFLICT
         });
     }
 
     if(!isPasswordValid(password)) {
         throw new Ai16Exception({
             type: HttpError.NOT_ACCEPTABLE,
-            description: ErrorMessages.NOT_VALID_PASSWORD
+            description: ErrorMessage.NOT_VALID_PASSWORD
         });
     }
 

@@ -5,8 +5,8 @@ import {ACCESS_TOKEN_SECRET} from "../configs/env-constants";
 import {AuthenticateTokenRequest} from "./types/authentificate-token-request";
 import {User} from "../models/entities/user";
 import {HttpError} from "../helpers/types/http-response/http-status";
-import {ErrorMessages} from "../helpers/types/http-response/error-messages";
-import {sendResponse} from "../helpers/send-response";
+import {ErrorMessage} from "../helpers/types/http-response/error-message";
+import {sendJsonResponse} from "../helpers/send-json-response";
 
 export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
     const authHeader = req.headers['authorization'];
@@ -14,9 +14,9 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
     const token = authHeader && authHeader.split(' ')[1];
 
     if (!token) {
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpError.NOT_FOUND,
-            description: ErrorMessages.NOT_PROVIDED_TOKEN
+            description: ErrorMessage.NOT_PROVIDED_TOKEN
         });
         return;
     }
@@ -27,9 +27,9 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
 
     } catch (e) {
         console.log(e);
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpError.NOT_FOUND,
-            description: `${ErrorMessages.TOKEN_ERROR} OR ${ErrorMessages.NOT_PROVIDED_TOKEN}`
+            description: `${ErrorMessage.TOKEN_ERROR} OR ${ErrorMessage.NOT_PROVIDED_TOKEN}`
         });
     }
     return;
