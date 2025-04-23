@@ -1,6 +1,6 @@
 import {Response, Request, NextFunction} from 'express';
 import {Pool} from "mysql2/promise";
-import {connectDatabase, disconnectDatabase, toSQLValues} from "../models/configs/database";
+import {connectDatabase, disconnectDatabase} from "../models/configs/database";
 import {RowDataPacket} from "mysql2";
 import {sendJsonResponse} from "../helpers/send-json-response";
 import {FilterGroupMapper} from "../helpers/types/filters";
