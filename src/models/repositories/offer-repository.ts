@@ -1,10 +1,10 @@
 import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
 
 const SELECT_ALL_OFFERS: string = `
-    SELECT JD.jobName                           AS jobTitle,
+    SELECT JD.jobName                           AS title,
            DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
-           ORG.name                             AS organizationName,
-           ORG.headquarters                     AS organizationLocation
+           ORG.name                             AS name,
+           ORG.headquarters                     AS address
     FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id
                  INNER JOIN organization ORG ON JD.siren = ORG.siren
     WHERE O.publishedDate IS NOT NULL

@@ -6,5 +6,5 @@ export interface PageData {
 
 export interface PaginateResponse<T>{
     pagination: PageData,
-    content: T,
+    content: T[],
 }
