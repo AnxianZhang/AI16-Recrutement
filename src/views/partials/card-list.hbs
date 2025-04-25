@@ -1,0 +1,14 @@
+<section id="organization-offers-container">
+    {{#with cards}}
+        {{#if contents}}
+            {{#each contents}}
+                {{>card this cardType=../type}}
+            {{/each}}
+        {{else}}
+            <blockquote class="blockquote text-center mt-5">
+                <h2>No contents were found</h2>
+                <footer class="blockquote-footer">Please try again</footer>
+            </blockquote>
+        {{/if}}
+    {{/with}}
+</section>

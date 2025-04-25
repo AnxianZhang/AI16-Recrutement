@@ -1,0 +1,24 @@
+<section class="container mt-2">
+    <div class="job-card d-flex">
+        <aside class="d-flex align-items-start flex-grow-1">
+            <div class="organization-logo">
+                <img src="images/sorbonne_logo.jpg" alt="Logo">
+            </div>
+            <div class="job-content ms-3">
+                <p class="job-title">{{title}}</p>
+                <p>{{name}}</p>
+
+                {{#if (isCardOfferType cardType)}}
+                    <p>{{address}}</p>
+                    <p class="text-muted job-published">Publiée il y a {{publishedSince}} jours</p>
+                {{else if (isCardManageUserType cardType)}}
+                    <p>{{email}}</p>
+                    <p>{{userStatus}}</p>
+                {{else if (isCardManageOrganizationType cardType)}}
+                    <p>{{organisationStatus}}</p>
+                {{/if}}
+            </div>
+        </aside>
+        <button class="btn btn-update align-self-end">Candidater</button>
+    </div>
+</section>
