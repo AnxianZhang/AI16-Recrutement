@@ -16,7 +16,7 @@ export const getAllOffersWithFilters = async (filters: FilterGroupRequest): Prom
 
 export const getJobOfferDetails = async (jobId: number): Promise<JobOfferDetails> => {
     const jobDetails = await OrganizationRepository.getJobOfferDetailsById(jobId);
-    if(jobDetails === undefined) { 
+    if(!jobDetails) { 
         throw new Ai16Exception({
             type: HttpError.NOT_FOUND,
             description: 'Job offer does not exist'
