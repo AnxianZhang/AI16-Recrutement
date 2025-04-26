@@ -1,6 +1,6 @@
 import { RowDataPacket } from "mysql2";
-import { connectDatabase, disconnectDatabase } from "../configs/database";
-import { JobOfferCardsData } from "../entities/organization";
+import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
+import { JobOfferCardsData, JobOfferDetails } from "../entities/organization";
 import { Pool } from "mysql2/promise";
 import {EN_VERSION_SORT_FILTERS, Filter, FilterGroupRequest, FilterGroupsTitle} from "../../helpers/types/filters";
 
@@ -8,7 +8,8 @@ const SELECT_ALL_OFFERS: string = `
     SELECT JD.jobName                           AS jobTitle,
            DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
            ORG.name                             AS organizationName,
-           ORG.headquarters                     AS organizationLocation
+           ORG.headquarters                     AS organizationLocation,
+           O.jobId                              AS jobId
     FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id
                  INNER JOIN organization ORG ON JD.siren = ORG.siren
     WHERE O.publishedDate IS NOT NULL
@@ -76,4 +77,39 @@ export const getAllOffersWithFilters = async (filters: FilterGroupRequest): Prom
     }
 
     return rows;
+}
+
+export const getJobOfferDetailsById = async (jobId: number): Promise<JobOfferDetails | undefined> => {
+    const connection: Pool = await connectDatabase();
+    let jobOfferDetails: (RowDataPacket & JobOfferDetails)[] = [];
+
+    try {
+        [jobOfferDetails] = await connection.execute<(RowDataPacket & JobOfferDetails)[]>(
+            `SELECT 
+                j.id, 
+                j.siren, 
+                j.jobName, 
+                j.jobType, 
+                j.employmentStatus, 
+                j.idManager, 
+                j.workSchedule, 
+                j.jobDescription, 
+                j.missions,
+                j.salaryRange, 
+                j.salaryPerPeriod, 
+                j.salaryUnit, 
+                o.name AS 'organizationName', 
+                o.headquarters
+            FROM jobdescription as j
+            INNER JOIN organization AS o on j.siren = o.siren
+            WHERE j.id = ?;`, toSQLValues(jobId)
+        );
+
+    } catch (error) {
+        throw error;
+    } finally {
+        await disconnectDatabase();
+    }
+
+    return jobOfferDetails.length > 0 ? jobOfferDetails[0] : undefined;
 }

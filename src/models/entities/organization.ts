@@ -14,3 +14,20 @@ export interface JobOfferCardsData {
     organizationName: string,
     organizationLocation: string,
 }
+
+export interface JobOfferDetails {
+    jobId: number,
+    siren: string,
+    organizationName: string,
+    headquarters: string,
+    jobName: string,
+    jobType: string,
+    employmentStatus: string,
+    idManager: '',
+    workSchedule: string,
+    jobDescription: string,
+    missions: string,
+    salaryRange: number,
+    salaryPerPeriod: string,
+    salaryUnit: string,
+}
