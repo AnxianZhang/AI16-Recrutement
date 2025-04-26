@@ -1,5 +1,5 @@
 
-.custom-pagination .page-item:not(:first-child):not(:last-child) .page-link {
+.custom-pagination .page-item:not(#prev-page):not(#next-page) .page-link {
     border: none;
     border-radius: 50%;
     width: 40px;
@@ -8,7 +8,7 @@
     margin: 0 5px;
 }
 
-.custom-pagination .page-item:not(:first-child):not(:last-child):not(.active) .page-link {
+.custom-pagination .page-item:not(#prev-page):not(#next-page):not(.active) .page-link {
     color: black;
     background-color: transparent;
 }
@@ -20,8 +20,8 @@
     box-shadow: rgba(0, 0, 0, 0.1) 0 4px 6px -1px, rgba(0, 0, 0, 0.06) 0 2px 4px -1px;
 }
 
-.custom-pagination .page-item:first-child .page-link,
-.custom-pagination .page-item:last-child .page-link {
+.custom-pagination .page-item#prev-page .page-link,
+.custom-pagination .page-item#next-page .page-link {
     color: black;
     border-radius: 20px;
     background-color: white;
