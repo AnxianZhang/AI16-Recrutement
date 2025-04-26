@@ -53,7 +53,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
 }
 
 export const candidate = async (req: Request, res: Response): Promise<void> => {
-    const organizationOffers: JobOfferCardsData[] = await OrganisationServices.getAllOffers()
+    const organizationOffers: JobOfferCardsData[] = await OrganisationServices.getAllOffers();
     /**
      * TODO: get Usertype with token here
      *       make offer with pagination

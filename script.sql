@@ -87,6 +87,7 @@ CREATE TABLE JobDescription
     idManager        INTEGER     NOT NULL,
     workSchedule     VARCHAR(50),
     jobDescription   TEXT,
+    missions         TEXT,
     salaryRange      INTEGER,
     salaryPerPeriod  ENUM('Année', 'Mois', 'Jour', 'Heure'),
     salaryUnit       ENUM('Euros', 'Dollars', 'Yuan', 'Yen'),
@@ -175,20 +176,20 @@ VALUES ('Cadre'),
 
 INSERT INTO JobDescription
 VALUES (1, '000 0000 10000 0000', 'Développeur', 'Informatique', 'CDD', 1, '50h/semaine, 0 jour télétravail',
-        'Un bon travail si vous cherchez de l expérience', 1000, 'Mois', 'Euros'),
+        'Un bon travail si vous cherchez de l expérience', 'Savoir faire du HTML / CSS, JS front / back, React', 1000, 'Mois', 'Euros'),
        (2, '000 0000 10000 0000', 'Ingénieur informatique', 'Ingénierie', 'Cadre', 1, '75h/semaine, 0 jour télétravail',
-        'Vous voulez beaucoup de money? Cest ICI quil faut venir!!!', 10, 'Heure', 'Euros'),
+        'Vous voulez beaucoup de money? Cest ICI quil faut venir!!!', 'Savoir faire du HTML / CSS, JS front / back, React', 10, 'Heure', 'Euros'),
        (3, '000 0000 10000 0000', 'Consultant', 'Cyber sécurité', 'Stage', 1, '20h/semaine',
-        'Des gens malhonnetes veulent faire couler notre entreprise CYBERSECU VENEZ!!!!', 1234, 'Mois', 'Euros'),
+        'Des gens malhonnetes veulent faire couler notre entreprise CYBERSECU VENEZ!!!!', 'Savoir faire du HTML / CSS, JS front / back, React', 1234, 'Mois', 'Euros'),
        (4, '000 0110 00000 0000', 'Concepteur développeur', 'Informatique', 'Stage', 2,
-        '45h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', 0, 'Mois', 'Euros'),
+        '45h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', 'Savoir faire du HTML / CSS, JS front / back, React', 0, 'Mois', 'Euros'),
        (5, '000 0110 00000 0000', 'Architecte', 'Ingénierie', 'Cadre', 2, '80h/semaine, 5 jour télétravail',
-        'Un bon travail si vous cherchez de l expérience', 9999, 'Mois', 'Euros'),
+        'Un bon travail si vous cherchez de l expérience', 'Savoir faire du HTML / CSS, JS front / back, React', 9999, 'Mois', 'Euros'),
        (6, '000 0110 00000 0000', 'Data Analyste', 'Intelligence Artificielle', 'CDD', 2,
-        '40h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', 4444, 'Mois', 'Euros'),
+        '40h/semaine, 3 jour télétravail', 'Un bon travail si vous cherchez de l expérience', 'Savoir faire du HTML / CSS, JS front / back, React', 4444, 'Mois', 'Euros'),
        (7, '000 0110 00000 0000', 'Concepteur développeur', 'Informatique', 'Alternant', 2,
         '35h/semaine, 3 jour télétravail',
-        'Même si vous gagnez rien au moins vous travaillez des horaires correctes!!!', 0, 'Mois', 'Euros');
+        'Même si vous gagnez rien au moins vous travaillez des horaires correctes!!!', 'Savoir faire du HTML / CSS, JS front / back, React', 0, 'Mois', 'Euros');
 
 INSERT INTO Offer (num, jobId, status, validDate, publishedDate, additionalInfo)
 VALUES

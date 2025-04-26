@@ -6,6 +6,7 @@
     align-items: center;
     justify-content: space-between;
     flex-direction: row;
+    cursor: pointer;
 }
 
 .organization-logo {
