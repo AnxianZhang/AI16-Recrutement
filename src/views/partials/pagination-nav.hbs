@@ -1,19 +1,28 @@
-<nav aria-label="Pagination" class="mt-4">
-    <ul class="pagination justify-content-center custom-pagination">
-        <li class="page-item" id="prev">
-            <a class="page-link" href="#" aria-label="Précédent">
-                &laquo; Précédent
-            </a>
-        </li>
-        <li class="page-item"><a class="page-link" href="#">1</a></li>
-        <li class="page-item"><a class="page-link" href="#">2</a></li>
-        <li class="page-item active"><a class="page-link" href="#">3</a></li>
-        <li class="page-item"><a class="page-link" href="#">4</a></li>
-        <li class="page-item"><a class="page-link" href="#">5</a></li>
-        <li class="page-item" id="next">
-            <a class="page-link" href="#" aria-label="Suivant">
-                Suivant &raquo;
-            </a>
-        </li>
-    </ul>
-</nav>
+{{#with pagination}}
+    <nav aria-label="Pagination" class="mt-4">
+        <ul class="pagination justify-content-center custom-pagination">
+            {{#unless (isPaginationStart page)}}
+                <li class="page-item" id="prev-page">
+                    <a class="page-link" href="#" aria-label="Précédent">
+                        &laquo; Précédent
+                    </a>
+                </li>
+            {{/unless}}
+
+            {{#forPag page maxPage limit}}
+                <li class="page-item {{#if isTheSelectedPage}} active {{/if}}">
+                    <a class="page-link" href="#">{{index}}</a>
+                </li>
+            {{/forPag}}
+
+            {{#unless (isPaginationEnd page maxPage)}}
+                <li class="page-item" id="next-page">
+                    <a class="page-link" href="#" aria-label="Suivant">
+                        Suivant &raquo;
+                    </a>
+                </li>
+            {{/unless}}
+
+        </ul>
+    </nav>
+{{/with}}
