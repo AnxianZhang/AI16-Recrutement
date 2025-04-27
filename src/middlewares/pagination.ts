@@ -48,7 +48,7 @@ export const paginateData = <T>(sqlQueryBuilder: SqlQueryBuilder, defaultNumPage
                 pagination: {
                     page: page,
                     limit: limit,
-                    maxPage: Math.ceil(countRows[0].total / limit),
+                    maxPage: Math.ceil(countRows[0].total / limit) || 1,
                 },
                 content: rows,
             };

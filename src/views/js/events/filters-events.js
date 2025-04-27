@@ -1,3 +1,5 @@
+import { getAllEnabeledFilterParamsData } from "../helpers/filter/filter-data.js"
+
 document.querySelectorAll('.open-close-filter').forEach(openCloseObject => {
     openCloseObject.addEventListener('click', () => {
         document.querySelector(".filters-form").classList.toggle('show')
@@ -13,19 +15,7 @@ document.querySelector('.filters-form > footer > button.btn-reset').addEventList
 document.querySelector('form.filters-form').addEventListener('submit', async e => {
     e.preventDefault();
 
-    let data = [...e.target.querySelectorAll('.filters-form input:checked')].reduce((result, input) => {
-        const name = input.name;
-        const type = input.type;
-
-        if (!result[name])
-            result[name] = { name, type, entities: [] };
-
-        result[name].entities.push(input.id);
-        return result;
-    }, {});
-
-    data.page = 1;
-    data.limit = 5;
+    let data = getAllEnabeledFilterParamsData();
 
     const result = await fetch(`/api/offers`, {
         method: 'POST',
@@ -35,5 +25,5 @@ document.querySelector('form.filters-form').addEventListener('submit', async e =
         },
         body: JSON.stringify(data)
     });
-    document.querySelector('#organization-offers-container').innerHTML = await result.text();
+    document.querySelector('#organization-offers-container').outerHTML = await result.text();
 })
