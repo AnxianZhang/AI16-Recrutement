@@ -16,12 +16,15 @@ export type SqlQueryBuilder = (filters: FilterGroupMapper) => { query: string; p
  *  - limit of item in a page : 5
  * 
  * @param sqlQueryBuilder builder that construct the sql request
+ * @param defaultNumPage
+ * @param defaultLimit
+ * 
  * @returns the midledware
  */
-export const paginateData = <T>(sqlQueryBuilder: SqlQueryBuilder) => {
+export const paginateData = <T>(sqlQueryBuilder: SqlQueryBuilder, defaultNumPage: number = 1, defaultLimit: number = 6) => {
     return async (req: Request, res: Response, next: NextFunction) => {
-        const page: number = Number(req.body.page) || 1;
-        const limit: number = Number(req.body.limit) || 5;
+        const page: number = Number(req.body.page) || defaultNumPage;
+        const limit: number = Number(req.body.limit) || defaultLimit;
 
         delete req.body.page;
         delete req.body.limit;
