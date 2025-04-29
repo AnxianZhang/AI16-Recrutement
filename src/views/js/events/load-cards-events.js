@@ -53,10 +53,6 @@ const loadCards = async (data) => {
 
     document.querySelector('#cards-container').outerHTML = await result.text();
     attachDynamicsEvents();
-    document.querySelector('#content-navigation').scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
