@@ -45,7 +45,8 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
 
     res.render('candidate', {
         role: UserType.administrator,
-        titles: [
+        title: 'Gérer les utilisateurs',
+        navTitles: [
             'Gérer les utilisateurs',
             'Gérer les organisation',
             'Devenir recruteur'
@@ -63,7 +64,8 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
      * */
     res.render('candidate', {
         role: UserType.candidate,
-        titles: [
+        title: "Postuler à une offre",
+        navTitles: [
             'Postuler à une offre',
             'Mes candidatures',
             'Devenir recruteur'

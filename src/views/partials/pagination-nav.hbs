@@ -2,25 +2,15 @@
     <nav id="pagination-nav" class="mt-4">
         <ul class="pagination justify-content-center custom-pagination">
             {{#unless (isPaginationStart page)}}
-                <li class="page-item" id="prev-page">
-                    <a class="page-link" href="#" aria-label="Précédent">
-                        &laquo; Précédent
-                    </a>
-                </li>
+                <li class="page-item" id="prev-page">&laquo; Précédent</li>
             {{/unless}}
 
             {{#forPag page maxPage limit}}
-                <li class="page-item {{#if isTheSelectedPage}} active {{/if}}">
-                    <a class="page-link" href="#">{{index}}</a>
-                </li>
+                <li class="page-item {{#if isTheSelectedPage}} active {{/if}}">{{index}}</li>
             {{/forPag}}
 
             {{#unless (isPaginationEnd page maxPage)}}
-                <li class="page-item" id="next-page">
-                    <a class="page-link" href="#" aria-label="Suivant">
-                        Suivant &raquo;
-                    </a>
-                </li>
+                <li class="page-item" id="next-page">Suivant &raquo;</li>
             {{/unless}}
 
         </ul>

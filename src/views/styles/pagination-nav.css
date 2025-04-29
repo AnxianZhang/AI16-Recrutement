@@ -1,4 +1,11 @@
-#pagination-nav .custom-pagination .page-item:not(#prev-page):not(#next-page) .page-link {
+#pagination-nav li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#pagination-nav .custom-pagination .page-item:not(#prev-page):not(#next-page) {
     border: none;
     border-radius: 50%;
     width: 40px;
@@ -7,20 +14,20 @@
     margin: 0 5px;
 }
 
-#pagination-nav .custom-pagination .page-item:not(#prev-page):not(#next-page):not(.active) .page-link {
+#pagination-nav .custom-pagination .page-item:not(#prev-page):not(#next-page):not(.active) {
     color: black;
     background-color: transparent;
 }
 
 
-#pagination-nav .custom-pagination .page-item.active .page-link {
+#pagination-nav .custom-pagination .page-item.active {
     background-color: #8ED1DC;
     color: black;
     box-shadow: rgba(0, 0, 0, 0.1) 0 4px 6px -1px, rgba(0, 0, 0, 0.06) 0 2px 4px -1px;
 }
 
-#pagination-nav .custom-pagination .page-item#prev-page .page-link,
-#pagination-nav .custom-pagination .page-item#next-page .page-link {
+#pagination-nav .custom-pagination .page-item#prev-page,
+#pagination-nav .custom-pagination .page-item#next-page {
     color: black;
     border-radius: 20px;
     background-color: white;
