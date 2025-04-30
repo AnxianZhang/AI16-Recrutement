@@ -1,6 +1,6 @@
-export type FilterGroupRequest = {
+export type FilterGroupMapper = {
     [key in FilterGroupsTitle]?: Filter;
-};
+}
 
 export enum FilterTypes {
     RADIO_BUTTON = 'radio',

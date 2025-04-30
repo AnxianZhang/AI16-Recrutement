@@ -1,6 +1,6 @@
 import {HttpError} from "./http-status";
 import {ResponseMessage} from "./response-message";
-import {ErrorMessages} from "./error-messages";
+import {ErrorMessage} from "./error-message";
 
 /**
  * Use case:
@@ -35,7 +35,7 @@ export class Ai16Exception extends Error {
             };
         return {
             type: HttpError.INTERNAL_SERVER_ERROR,
-            description: ErrorMessages.UNKNOWN_ERROR_TRIGGERED,
+            description: ErrorMessage.UNKNOWN_ERROR_TRIGGERED,
             errors: {error}
         };
     }

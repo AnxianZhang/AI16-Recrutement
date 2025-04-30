@@ -3,10 +3,11 @@ export const getErrorMessage = (error: unknown): string => {
     return String(error)
 }
 
-export enum ErrorMessages {
+export enum ErrorMessage {
     PATH_NOT_FOUND = "The provided URL was not found",
     EMAIL_CONFLICT = "This email already exist",
     NOT_VALID_PASSWORD = "Password is not valid, it should have at least 12 characters, 1 special, 1 number and one upper case",
+    MISSING_PARAMS = "The parameter(s): %s is / are missing",
 
     EXPIRED_TOKEN = "Token has expired",
     NOT_PROVIDED_TOKEN = "Token not provided",

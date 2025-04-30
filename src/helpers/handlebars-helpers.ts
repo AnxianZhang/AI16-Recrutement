@@ -1,13 +1,51 @@
 import { UserType } from "../models/entities/user";
-import { FilterTypes } from "./types/filters";
+import { CardTypes } from "./types/card";
 
-const isAdmin = (role: UserType) => role == UserType.administrator;
+// General
+const equal = (o: any, oo: any): boolean => o === oo;
+const isAdmin = (role: UserType): boolean => role == UserType.administrator;
 
-const getInputName = (type: FilterTypes, groupTitle: string, entityName: string) => (
-    type === FilterTypes.CHECK_BOX ? entityName : groupTitle
-);
+// Card
+const isCardOfferType = (type: CardTypes): boolean => type === CardTypes.OFFER;
+const isCardManageUserType = (type: CardTypes): boolean => type === CardTypes.MANAGE_USER;
+const isCardManageOrganizationType = (type: CardTypes): boolean => type === CardTypes.MANAGE_ORGANIZATION;
+
+// Pagination
+const isPaginationStart = (page: number): boolean => page === 1;
+const isPaginationEnd = (page: number, maxPage: number): boolean => page === maxPage;
+const forPaginationHelper = (page: number, maxPage: number, limit: number, html: any): string => {
+    const half: number = Math.floor(limit / 2);
+    let startPage: number = page - half;
+    let endPage: number = page + half;
+
+    if (startPage < 1) {
+        startPage = 1;
+        endPage = limit;
+    }
+
+    if (endPage > maxPage) {
+        endPage = maxPage;
+        startPage = Math.max(1, endPage - limit + 1);
+    }
+
+    let res: string = '';
+    for (let i: number = startPage; i <= endPage; i++) {
+        res += html.fn({
+            index: i,
+            isTheSelectedPage: i === page,
+        });
+    }
+    return res;
+};
+
 
 export const HandlebarsHelpers = {
     isAdmin,
-    getInputName
+    isCardOfferType,
+    isCardManageUserType,
+    isCardManageOrganizationType,
+    equal,
+    isPaginationStart,
+    isPaginationEnd,
+    forPag: forPaginationHelper,
 }

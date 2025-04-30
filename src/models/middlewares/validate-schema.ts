@@ -1,7 +1,7 @@
 import {NextFunction, Request, Response} from "express";
 import {Validator, Schema} from "jsonschema";
-import {ErrorMessages} from "../../helpers/types/http-response/error-messages";
-import {sendResponse} from "../../helpers/send-response";
+import {ErrorMessage} from "../../helpers/types/http-response/error-message";
+import {sendJsonResponse} from "../../helpers/send-json-response";
 import {HttpError} from "../../helpers/types/http-response/http-status";
 
 export const validateSchema = (schema: Schema) => (req: Request, res: Response, next: NextFunction): void => {
@@ -17,9 +17,9 @@ export const validateSchema = (schema: Schema) => (req: Request, res: Response, 
             };
         });
 
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpError.NOT_ALLOWED,
-            description: ErrorMessages.NOT_VALID_DATA,
+            description: ErrorMessage.NOT_VALID_DATA,
             errors: errors,
         });
 

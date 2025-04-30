@@ -4,8 +4,8 @@ import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import * as AuthService from "../models/services/auth-service";
 import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-status";
-import { sendResponse } from "../helpers/send-response";
-import { SuccessMessages, ErrorMessages } from "../helpers/types/http-response/error-messages";
+import { sendJsonResponse } from "../helpers/send-json-response";
+import { SuccessMessages, ErrorMessage } from "../helpers/types/http-response/error-message";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 
 const generateNewAccessToken = (user: UserEssentialData) => {
@@ -17,13 +17,13 @@ export const register = async (req: Request, res: Response, next: NextFunction):
 
     try {
         await AuthService.register(email, password, firstName, lastName, phoneNumber);
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpSuccess.ACCEPTED,
             description: SuccessMessages.REGISTERED,
         });
 
     } catch (e) {
-        sendResponse(res, {...Ai16Exception.getError(e)});
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -43,7 +43,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
             sameSite: "strict", // prevent from CSRF
             path: "/api/user/auth/refresh", // the cookie will be sent to this path
         });
-        sendResponse(res,{
+        sendJsonResponse(res,{
             type: HttpSuccess.CREATED,
             description: SuccessMessages.LOGIN,
             contents: {
@@ -53,7 +53,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         });
 
     } catch (e) {
-        sendResponse(res, {...Ai16Exception.getError(e)});
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -62,22 +62,22 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
         const token = req.cookies?.refreshAccessToken;
 
         if (!token) {
-            sendResponse(res, {
+            sendJsonResponse(res, {
                 type: HttpError.NOT_FOUND,
-                description: ErrorMessages.NOT_PROVIDED_TOKEN
+                description: ErrorMessage.NOT_PROVIDED_TOKEN
             });
             return;
         }
 
         // TODO: to be tested in front
         res.clearCookie('refreshAccessToken');
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpSuccess.OK,
             description: SuccessMessages.DISCONNECT
         });
 
     } catch (e) {
-        sendResponse(res, {...Ai16Exception.getError(e)});
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -85,9 +85,9 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
     const token: string = req.cookies?.refreshAccessToken;
 
     if (!token) {
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpError.INTERNAL_SERVER_ERROR,
-            description: ErrorMessages.NOT_PROVIDED_TOKEN
+            description: ErrorMessage.NOT_PROVIDED_TOKEN
         });
         return;
     }
@@ -99,6 +99,6 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
         res.status(HttpSuccess.CREATED.status).json({accessToken: newAccessToken});
 
     } catch (e) {
-        sendResponse(res, {...Ai16Exception.getError(e)});
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }

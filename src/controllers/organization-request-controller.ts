@@ -2,8 +2,8 @@ import {Request, Response} from "express";
 import * as OrganizationRequestService from "../models/services/organization-request-service";
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 import {HttpError, HttpSuccess} from "../helpers/types/http-response/http-status";
-import {ErrorMessages, SuccessMessages} from "../helpers/types/http-response/error-messages";
-import {sendResponse} from "../helpers/send-response";
+import {ErrorMessage, SuccessMessages} from "../helpers/types/http-response/error-message";
+import {sendJsonResponse} from "../helpers/send-json-response";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 
 export const createOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
@@ -11,9 +11,9 @@ export const createOrganizationRequest = async (req: AuthenticateTokenRequest, r
     const email = req.user?.email;
 
     if (!idRecruiter || !email) {
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpError.NOT_FOUND,
-            description: ErrorMessages.NO_ORGANISATION_FOUND
+            description: ErrorMessage.NO_ORGANISATION_FOUND
         });
 
         return;
@@ -22,12 +22,12 @@ export const createOrganizationRequest = async (req: AuthenticateTokenRequest, r
     try {
         await OrganizationRequestService.createOrganizationRequest(idRecruiter, email, req.body);
 
-        sendResponse(res, {
+        sendJsonResponse(res, {
             type: HttpSuccess.CREATED,
             description: SuccessMessages.ORGANISATION_CREATED
         });
     } catch (e) {
-        sendResponse(res, {...Ai16Exception.getError(e)});
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -35,7 +35,7 @@ export const getOrganizationRequestById = async (req: Request, res: Response): P
     const idRequest = parseInt(req.params.id);
     const response = await OrganizationRequestService.getOrganizationRequestById(idRequest);
 
-    sendResponse(res, {
+    sendJsonResponse(res, {
         type: HttpSuccess.FOUND,
         description: SuccessMessages.ORGANISATION_CREATED,
         contents: response,

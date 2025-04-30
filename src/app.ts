@@ -9,8 +9,8 @@ import organizationRequestRouter from "./controllers/routes/organization-request
 import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
 import offersRouter from "./controllers/routes/offers-routes";
-import { sendResponse } from "./helpers/send-response";
-import { ErrorMessages } from "./helpers/types/http-response/error-messages";
+import { sendJsonResponse } from "./helpers/send-json-response";
+import { ErrorMessage } from "./helpers/types/http-response/error-message";
 import { HttpError } from "./helpers/types/http-response/http-status";
 
 const app: Express.Express = Express();
@@ -35,9 +35,9 @@ app.use('/api/offers', offersRouter);
 app.use('/api/organizationRequest', organizationRequestRouter);
 
 app.use('*', (req: Request, res: Response, next: NextFunction): void => {
-    sendResponse(res, {
+    sendJsonResponse(res, {
         type: HttpError.NOT_FOUND,
-        description: ErrorMessages.PATH_NOT_FOUND
+        description: ErrorMessage.PATH_NOT_FOUND
     });
 })
 

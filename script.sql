@@ -201,7 +201,30 @@ VALUES
     (6, 5, 'expired', '2024-12-01 12:00:00', '2024-11-15 10:00:00', 'Rien parce que je sais que je vais pas lire'),
     (7, 5, 'not published', '2025-04-15 15:30:00', NULL, 'Aller peut-être un CV juste pour la bonne figure'),
     (8, 6, 'published', '2025-04-06 17:00:00', '2025-03-31 14:00:00', 'Juste une LM, j’m’en fous de votre parcours scolaire'),
-    (9, 7, 'expired', '2025-01-10 13:00:00', '2024-12-20 09:15:00', 'Je sais plus quoi dire');
+    (9, 7, 'expired', '2025-01-10 13:00:00', '2024-12-20 09:15:00', 'Pas de document demandé pour cet entretien.'),
+    (10, 1, 'expired', '2025-01-12 13:00:00', '2024-12-22 10:00:00', 'Juste votre envie de travailler suffit ici.'),
+    (11, 2, 'published', '2025-01-14 15:00:00', '2024-12-24 11:00:00', 'Pas besoin de diplôme, motivation exigée.'),
+    (12, 3, 'published', '2025-01-16 14:30:00', '2024-12-26 13:30:00', 'On recherche avant tout des personnes enthousiastes.'),
+    (13, 4, 'expired', '2025-01-18 16:00:00', '2024-12-28 12:00:00', 'Venez comme vous êtes, pas de formalisme nécessaire.'),
+    (14, 5, 'published', '2025-01-20 12:00:00', '2024-12-30 09:00:00', 'Envoyez juste un email de présentation.'),
+    (15, 6, 'not published', '2025-01-22 10:30:00', '2025-01-01 08:00:00', 'Entretien rapide, pas de dossier requis.'),
+    (16, 7, 'not published', '2025-01-24 11:15:00', '2025-01-03 09:45:00', 'Un sourire et de la bonne humeur suffisent.'),
+    (17, 1, 'published', '2025-01-26 14:00:00', '2025-01-05 11:30:00', 'Préparez-vous à parler de vos expériences.'),
+    (18, 2, 'expired', '2025-01-28 13:30:00', '2025-01-07 12:15:00', 'Juste votre présence est requise.'),
+    (19, 3, 'published', '2025-01-30 15:00:00', '2025-01-09 14:00:00', 'Aucune préparation écrite demandée.'),
+    (20, 4, 'expired', '2025-02-01 14:45:00', '2025-01-11 15:30:00', 'Simple entretien, aucune paperasse nécessaire.'),
+    (21, 5, 'not published', '2025-02-03 16:00:00', '2025-01-13 16:00:00', 'Rencontre informelle autour d\'un café.'),
+    (22, 6, 'published', '2025-02-05 17:00:00', '2025-01-15 17:15:00', 'Échange convivial sans formalité.'),
+    (23, 7, 'published', '2025-02-07 15:30:00', '2025-01-17 18:30:00', 'Focus sur vos compétences humaines.'),
+    (24, 1, 'not published', '2025-02-09 14:15:00', '2025-01-19 19:00:00', 'Pas de CV exigé, soyez juste sincère.'),
+    (25, 2, 'not published', '2025-02-11 13:00:00', '2025-01-21 20:00:00', 'Envie de bosser ? C\'est le seul prérequis.'),
+    (26, 3, 'published', '2025-02-13 15:30:00', '2025-01-23 21:00:00', 'Dossier minimaliste accepté.'),
+    (27, 4, 'published', '2025-02-15 16:45:00', '2025-01-25 22:00:00', 'Nous valorisons l\'authenticité.'),
+    (28, 5, 'expired', '2025-02-17 14:30:00', '2025-01-27 23:00:00', 'Soyez vous-même, c\'est le meilleur CV.'),
+    (29, 6, 'published', '2025-02-19 13:15:00', '2025-01-29 07:00:00', 'Entretien humain, pas de sélection sur papier.'),
+    (30, 7, 'not published', '2025-02-21 15:00:00', '2025-01-31 08:00:00', 'Montrez-nous votre passion.'),
+    (31, 1, 'expired', '2025-02-23 14:00:00', '2025-02-02 09:00:00', 'Pas de formulaire, juste votre personnalité.');
+
 
 
 INSERT INTO OrganizationRequest

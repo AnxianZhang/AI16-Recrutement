@@ -7,14 +7,6 @@ export interface OrganizationRequest {
     typeOrganization: string,
 }
 
-export interface JobOfferCardsData {
-    jobId: number,
-    jobTitle: string,
-    publishedSince: number
-    organizationName: string,
-    organizationLocation: string,
-}
-
 export interface JobOfferDetails {
     jobId: number,
     siren: string,
