@@ -9,17 +9,17 @@ import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 export type SqlQueryBuilder = (filters: FilterGroupMapper) => { query: string; params: (string | number)[] };
 
 /**
- * Generic function used to retrive in res.locals.pagination all infos
+ * Generic function used to retrieve in res.locals.pagination all infos
  * about the paginated data. 
  * The default value for the:
  *  - current page            : 1
- *  - limit of item in a page : 5
+ *  - limit of item in a page : 6
  * 
  * @param sqlQueryBuilder builder that construct the sql request
  * @param defaultNumPage
  * @param defaultLimit
  * 
- * @returns the midledware
+ * @returns the middleware
  */
 export const paginateData = <T>(sqlQueryBuilder: SqlQueryBuilder, defaultNumPage: number = 1, defaultLimit: number = 6) => {
     return async (req: Request, res: Response, next: NextFunction) => {
