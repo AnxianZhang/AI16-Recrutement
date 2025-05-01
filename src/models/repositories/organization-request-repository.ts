@@ -1,6 +1,6 @@
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
-import { OrganizationRequest} from "../entities/organization";
+import { OrganizationRequest, OrganizationRequestStatus} from "../entities/organization";
 import {Pool} from "mysql2/promise";
 
 export const insertOrganizationRequest = async (organization: OrganizationRequest) => {
@@ -8,13 +8,14 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
 
     try {
         await connection.execute<ResultSetHeader>(
-            'INSERT INTO OrganizationRequest (idRecruiter, siren, name, headquarters, typeOrganization) VALUES (?, ?, ?, ?, ?)',
+            'INSERT INTO OrganizationRequest (idRecruiter, siren, name, headquarters, typeOrganization, status) VALUES (?, ?, ?, ?, ?, ?)',
             toSQLValues(
                 organization.idRecruiter,
                 organization.siren,
                 organization.name,
                 organization.headquarters,
-                organization.typeOrganization
+                organization.typeOrganization,
+                OrganizationRequestStatus.PENDING,
             )
         );
     } catch (error) {
@@ -58,13 +59,38 @@ export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
     return rows.map(organizationRequest => organizationRequest.siren);
 }
 
-export const getOrganizationRequestById = async (idRequest: number): Promise<OrganizationRequest | undefined> => {
+export const getOrganizationRequestBySiren = async (siren: string): Promise<OrganizationRequest[] | undefined> => {
     const connection = await connectDatabase();
     let rows: (RowDataPacket & OrganizationRequest)[] = [];
 
     try {
         [rows] = await connection.execute<(RowDataPacket & OrganizationRequest)[]>(
-            'SELECT * FROM OrganizationRequest WHERE idRequest = ?',
+            'SELECT * FROM OrganizationRequest WHERE siren = ?',
+            toSQLValues(siren)
+        );
+    } catch (error) {
+        throw error;
+    } finally {
+        await disconnectDatabase();
+    }
+
+    return rows.length > 0 ? rows : undefined;
+}
+
+export const getOrganizationRequestById = async (idRequest: number): Promise<OrganizationRequest | undefined> => {
+    const connection = await connectDatabase();
+    let rows: (RowDataPacket & OrganizationRequest)[] = [];
+
+    try {
+        [rows] = await connection.query<(RowDataPacket & OrganizationRequest)[]>(
+            `SELECT idRequest,
+                idRecruiter,
+                siren,
+                name,
+                headquarters,
+                typeOrganization,
+                status
+            FROM OrganizationRequest WHERE idRequest = ?`,
             toSQLValues(idRequest)
         );
     } catch (error) {
@@ -73,5 +99,23 @@ export const getOrganizationRequestById = async (idRequest: number): Promise<Org
         await disconnectDatabase();
     }
 
-    return rows.length == 0 ? undefined : rows[0];
+    return rows.length === 0 ? undefined : rows[0];
+}
+
+export const updateOrganizationRequestStatusById = async (idRequest: number, status: OrganizationRequestStatus): Promise<void> => {
+    const connection = await connectDatabase();
+
+    try {
+        await connection.execute<(RowDataPacket)[]>(`
+            UPDATE OrganizationRequest
+            SET status = ?
+            WHERE idRequest = ?
+            `,
+            toSQLValues(status, idRequest)
+        );
+    } catch (error) {
+        throw error;
+    } finally {
+        await disconnectDatabase();
+    }
 }

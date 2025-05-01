@@ -21,8 +21,8 @@ export const connectDatabase = async () => {
 
 export const disconnectDatabase = async () => {
     if (pool) {
-        await pool.end();
-        pool = null;
+        // await pool.end();
+        // pool = null;
     }
 };
 

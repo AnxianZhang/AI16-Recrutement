@@ -33,11 +33,48 @@ export const createOrganizationRequest = async (req: AuthenticateTokenRequest, r
 
 export const getOrganizationRequestById = async (req: Request, res: Response): Promise<void> => {
     const idRequest = parseInt(req.params.id);
-    const response = await OrganizationRequestService.getOrganizationRequestById(idRequest);
+    
+    try {
+        const response = await OrganizationRequestService.getOrganizationRequestById(idRequest);
+        
+        sendJsonResponse(res, {
+            type: HttpSuccess.FOUND,
+            description: SuccessMessages.ORGANISATION_CREATED,
+            contents: response,
+        });
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+}
 
-    sendJsonResponse(res, {
-        type: HttpSuccess.FOUND,
-        description: SuccessMessages.ORGANISATION_CREATED,
-        contents: response,
-    });
+export const acceptOrganizationRequest = async (req: Request, res: Response): Promise<void> => {
+    const idRequest = parseInt(req.params.id);
+    
+    try {
+        await OrganizationRequestService.acceptOrganizationRequest(idRequest);
+        
+        sendJsonResponse(res, {
+            type: HttpSuccess.NO_CONTENT,
+            description: SuccessMessages.ORGANISATION_CREATED,
+            contents: {},
+        });
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+}
+
+export const rejectOrganizationRequest = async (req: Request, res: Response): Promise<void> => {
+    const idRequest = parseInt(req.params.id);
+    
+    try {
+        await OrganizationRequestService.refuseOrganizationRequest(idRequest);
+        
+        sendJsonResponse(res, {
+            type: HttpSuccess.NO_CONTENT,
+            description: SuccessMessages.ORGANISATION_REJECTED,
+            contents: {},
+        });
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
 }

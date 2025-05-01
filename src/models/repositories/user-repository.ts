@@ -57,3 +57,23 @@ export const getUserByEmail = async (email: string): Promise<User | undefined> =
 
     return users.length > 0 ? users[0] : undefined;
 }
+
+export const getUserById = async (idUser: number): Promise<User | undefined> => {
+    const connection: Pool = await connectDatabase();
+    let users;
+
+    try {
+        [users] = await connection.execute<(RowDataPacket & User)[]>(
+            `SELECT * FROM User AS U
+            LEFT JOIN Person AS P ON P.idPerson = U.idPerson
+            WHERE U.idPerson = ? LIMIT 1`,
+            toSQLValues(idUser)
+        );
+    } catch (error) {
+        throw error;
+    } finally {
+        await disconnectDatabase();
+    }
+
+    return users.length > 0 ? users[0] : undefined;
+}

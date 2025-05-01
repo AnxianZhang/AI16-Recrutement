@@ -1,6 +1,7 @@
 import { Ai16Exception } from '../../helpers/types/http-response/ai16-Exception';
+import { ErrorMessage } from '../../helpers/types/http-response/error-message';
 import { HttpError } from '../../helpers/types/http-response/http-status';
-import { UserType } from '../entities/user';
+import { User, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
 
 export const checkIsUserRecruiterInOrganization = async (email: string, siren: string): Promise<void> => {
@@ -13,4 +14,16 @@ export const checkIsUserRecruiterInOrganization = async (email: string, siren: s
             description: 'User is not recruiter in the organization',
         });
     }
+}
+
+export const getUserById = async (idUser: number): Promise<User> => {
+    const user = await UserRepository.getUserById(idUser);
+    if(!user) {
+        throw new Ai16Exception({
+            type: HttpError.UNAUTHORISED,
+            description: ErrorMessage.USER_NOT_FOUND,
+        });
+    }
+
+    return user;
 }

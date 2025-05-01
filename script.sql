@@ -55,6 +55,7 @@ CREATE TABLE OrganizationRequest
     name         VARCHAR(50),
     headquarters VARCHAR(100),
     typeOrganization VARCHAR(30),
+    status          ENUM('REJECTED', 'PENDING', 'ACCEPTED')
 
     CONSTRAINT FK_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson),
     CONSTRAINT FK_ORGANIZATION_REQUEST_ORGANIZATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)

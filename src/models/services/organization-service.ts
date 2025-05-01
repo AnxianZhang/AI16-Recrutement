@@ -31,6 +31,10 @@ export const getAllOrganizations = async (): Promise<Organization[]> => {
     return organizations;
 }
 
+export const createOrganization = async (name: string, siren: string, headquarters: string, typeOrganization: string): Promise<void> => {
+    
+}
+
 export const updateOrganizationBySiren = async (
     email: string, 
     siren: string, 
@@ -59,7 +63,7 @@ export const updateOrganizationBySiren = async (
 export const deleteOrganizationBySiren = async (email: string, siren: string): Promise<void> => {
     const organization = await getOrganizationOrThrow(siren);
     await checkIsUserRecruiterInOrganization(email, siren);
-    
+
     await OrganizationRepository.deleteOrganizationBySiren(organization.siren);
     return;
 }
