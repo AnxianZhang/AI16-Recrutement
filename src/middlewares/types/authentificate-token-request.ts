@@ -1,6 +1,6 @@
-import {Request} from 'express';
+import { Request } from 'express';
 
-import {User} from "../../models/entities/user";
+import { User } from "../../models/entities/user";
 
 export interface AuthenticateTokenRequest extends Request {
     user?: User

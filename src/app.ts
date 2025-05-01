@@ -12,6 +12,7 @@ import offersRouter from "./controllers/routes/offers-routes";
 import { sendJsonResponse } from "./helpers/send-json-response";
 import { ErrorMessage } from "./helpers/types/http-response/error-message";
 import { HttpError } from "./helpers/types/http-response/http-status";
+import organizationRouter from "./controllers/routes/organization-routes";
 
 const app: Express.Express = Express();
 
@@ -33,6 +34,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
 app.use('/api/offers', offersRouter);
 app.use('/api/organizationRequest', organizationRequestRouter);
+app.use('/api/organization', organizationRouter);
 
 app.use('*', (req: Request, res: Response, next: NextFunction): void => {
     sendJsonResponse(res, {

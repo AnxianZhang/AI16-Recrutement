@@ -1,4 +1,4 @@
-import {NextFunction, Response} from "express";
+import { NextFunction, Response } from "express";
 import jwt from "jsonwebtoken";
 
 import {ACCESS_TOKEN_SECRET} from "../configs/env-constants";
@@ -23,6 +23,8 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
 
     try {
         req.user = jwt.verify(token, ACCESS_TOKEN_SECRET) as User;
+        const decoded = jwt.verify(token, ACCESS_TOKEN_SECRET) as User;
+        (req as AuthenticateTokenRequest).user = decoded;
         next();
 
     } catch (e) {
