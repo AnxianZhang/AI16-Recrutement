@@ -48,7 +48,7 @@ const loadCards = async (data) => {
     if (pageTitleToApiUrl.has(document.title))
         apiToCall = pageTitleToApiUrl.get(document.title);
 
-    const result = await APICall.postApiCall(apiToCall, data);
+    const result = await APICall.post(apiToCall, data);
 
     document.querySelector('#cards-container').outerHTML = await result.text();
     attachDynamicsEvents();
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const cardId = card.dataset.cardId;
         try {
-            const response = await APICall.getApiCall(`/api/card/offer/details/${cardId}`)
+            const response = await APICall.get(`/api/card/offer/details/${cardId}`)
 
             document.querySelector('#content-detail-container').innerHTML = await response.text();
         } catch (error) {

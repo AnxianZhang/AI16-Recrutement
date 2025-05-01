@@ -1,5 +1,5 @@
 export class APICall {
-    static getApiCall = async function (URL) {
+    static get = async function (URL) {
         return fetch(URL, {
             method: 'GET',
             headers: {
@@ -9,7 +9,7 @@ export class APICall {
         });
     }
 
-    static postApiCall = async function (URL, data) {
+    static post = async function (URL, data) {
         return fetch(URL, {
             method: 'POST',
             headers: {
