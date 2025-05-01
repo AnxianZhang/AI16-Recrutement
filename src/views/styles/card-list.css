@@ -3,7 +3,7 @@
     scrollbar-width: thin;
 }
 
-.job-card {
+.app-card {
     background-color: #f1f1f1;
     border-radius: 10px;
     padding: 20px;
@@ -30,11 +30,11 @@
     max-height: 100%;
 }
 
-.job-content {
+.card-content {
     flex-grow: 1;
 }
 
-.job-title {
+.card-title {
     color: #1a237e;
     font-size: 20px;
     font-weight: bold;

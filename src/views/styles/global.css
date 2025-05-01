@@ -16,10 +16,10 @@ p {
     height: 93.5vh;
 }
 
-#job-offer-container, #user-container {
+#content-detail-container, #user-container {
     width: 100%;
     margin: 0 auto;
-    padding: 20px;
+    padding: 3.5em;
     background: white;
     border-radius: 0 20px 0 0;
 }

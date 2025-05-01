@@ -9,7 +9,7 @@ const SELECT_ALL_OFFERS: string = `
            DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
            ORG.name                             AS name,
            ORG.headquarters                     AS address,
-           O.jobId                              AS jobId
+           O.jobId                              AS cardId
     FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id
                  INNER JOIN organization ORG ON JD.siren = ORG.siren
     WHERE O.publishedDate IS NOT NULL

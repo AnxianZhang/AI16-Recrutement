@@ -29,6 +29,7 @@ interface CardButton {
 }
 
 export interface Card {
+    cardId: number,
     title: string,
     name: string,
     buttons: CardButton[],

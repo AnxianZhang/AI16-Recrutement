@@ -4,7 +4,7 @@ body {
     overflow: hidden;
 }
 
-#authentification-container {
+#authentication-container {
     height: 100vh;
     width: 100vw;
     display: flex;
@@ -12,7 +12,7 @@ body {
     align-items: center;
 }
 
-#authentification-container > div > section > form > div{
+#authentication-container > div > section > form > div{
     display: flex;
     gap: 1em;
 }
@@ -73,7 +73,7 @@ body {
     text-align: center;
 }
 
-#authentification-containe .form-control {
+#authentication-container .form-control {
     margin-bottom: 15px;
 }
 

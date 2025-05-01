@@ -1,8 +1,11 @@
 import { Request, Response } from "express";
-import { renderPartialResponse } from "../helpers/send-json-response";
+import {renderPartialResponse, sendJsonResponse } from "../helpers/send-json-response";
 import { PaginateResponse } from "../middlewares/types/PaginateResponse";
 import { OfferCard } from "../helpers/types/card";
 import {buildOfferCard} from "../helpers/card-builder";
+import { JobOfferDetails } from "../models/entities/organization";
+import { getJobOfferDetails } from "../models/services/offer-services";
+import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
 
 export const filterOffers = async (req: Request, res: Response): Promise<void> => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals?.paginatedData;
@@ -10,4 +13,15 @@ export const filterOffers = async (req: Request, res: Response): Promise<void> =
         cards: buildOfferCard(content),
         pagination
     });
+}
+
+export const detailsOffer = async (req: Request, res: Response): Promise<void> => {
+    const cardId: number = parseInt(req.params.id);
+
+    try {
+        const offerDetails: JobOfferDetails = await getJobOfferDetails(cardId);
+        renderPartialResponse(res, 'card-details-container', {...offerDetails})
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
 }

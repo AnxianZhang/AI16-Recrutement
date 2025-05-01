@@ -1,8 +1,3 @@
-export const getErrorMessage = (error: unknown): string => {
-    if (error instanceof Error) return error.message
-    return String(error)
-}
-
 export enum ErrorMessage {
     PATH_NOT_FOUND = "The provided URL was not found",
     EMAIL_CONFLICT = "This email already exist",

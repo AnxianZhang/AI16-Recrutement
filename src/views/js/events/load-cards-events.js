@@ -58,6 +58,7 @@ const loadCards = async (data) => {
 document.addEventListener('DOMContentLoaded', () => {
     attachDynamicsEvents();
 
+    // ===== Filters =====
     document.querySelectorAll('.open-close-filter').forEach(openCloseObject => {
         openCloseObject.addEventListener('click', () => {
             document.querySelector(".filters-form").classList.toggle('show')
@@ -74,4 +75,24 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         await loadCards(getAllEnabledFilterParamsData());
     })
+
+    // ===== Card details =====
+    document.addEventListener('click', async function (event) {
+        const card = event.target.closest('.app-card > aside');
+        if (!card) return;
+
+        const cardId = card.dataset.cardId;
+        try {
+            const response = await fetch(`/api/offers/details/${cardId}`, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+            });
+            document.querySelector('#content-detail-container').innerHTML = await response.text();
+        } catch (error) {
+            console.error('Erreur pour charger les détails :', error);
+        }
+    });
 })

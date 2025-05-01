@@ -2,7 +2,7 @@ import { Router } from "express";
 import {paginateData} from "../../middlewares/pagination";
 import {getAllOffersWithFiltersQuery} from "../../models/services/offer-services";
 import {OfferCard} from "../../helpers/types/card";
-import { detailsOffer, filterOffers } from "../organization-controller";
+import {detailsOffer, filterOffers} from "../offer-controller";
 
 const offersRouter: Router = Router();
 
