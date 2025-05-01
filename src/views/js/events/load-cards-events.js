@@ -5,6 +5,10 @@ const pageTitleToApiUrl = new Map([
     ['Gérer les organisation', 'TO_BE_SPECIFY'],
 ])
 
+const clearCurrentCardDetails = () => {
+    document.querySelector('#content-detail-container').innerHTML = '';
+}
+
 const getAllEnabledFilterParamsData = () => {
     return [...document.querySelectorAll('.filters-form input:checked')].reduce((result, input) => {
         const name = input.name;
@@ -53,6 +57,7 @@ const loadCards = async (data) => {
 
     document.querySelector('#cards-container').outerHTML = await result.text();
     attachDynamicsEvents();
+    clearCurrentCardDetails();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
