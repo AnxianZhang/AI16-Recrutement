@@ -1,7 +1,7 @@
 import { RowDataPacket } from "mysql2";
 import { Pool } from "mysql2/promise";
-import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
-import { Organization } from "../entities/organization-2";
+import { connectDatabase, toSQLValues } from "../configs/database";
+import { Organization } from "../entities/organization";
 
 export const getOrganizationBySiren = async (siren: string): Promise<Organization | undefined> => {
     const connection: Pool = await connectDatabase();
@@ -9,15 +9,13 @@ export const getOrganizationBySiren = async (siren: string): Promise<Organizatio
 
     try {
         [rows] = await connection.execute<(RowDataPacket & Organization)[]>(`
-            SELECT siren, name, headquarters, typeOrganization as "typeOrganization"
+            SELECT siren, name, headquarters, typeOrganization as typeOrganization
             FROM Organization
             WHERE siren = ?
         `, toSQLValues(siren));
 
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return rows.length > 0 ? rows[0] : undefined;
@@ -29,14 +27,12 @@ export const getOrganizations = async (): Promise<Organization[] | undefined> =>
 
     try {
         [rows] = await connection.execute<(RowDataPacket & Organization)[]>(`
-            SELECT siren, name, headquarters, typeOrganization as "typeOrganization"
+            SELECT siren, name, headquarters, typeOrganization as typeOrganization
             FROM Organization
         `);
 
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return rows.length > 0 ? rows : undefined;

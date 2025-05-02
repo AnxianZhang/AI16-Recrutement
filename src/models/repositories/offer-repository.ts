@@ -1,8 +1,8 @@
 import { RowDataPacket } from "mysql2";
-import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
-import { JobOfferDetails } from "../entities/organization";
 import { Pool } from "mysql2/promise";
-import {EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle} from "../../helpers/types/filters";
+import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
+import { connectDatabase, toSQLValues } from "../configs/database";
+import { JobOfferDetails } from "../entities/organization";
 
 const SELECT_ALL_OFFERS: string = `
     SELECT JD.jobName                           AS title,
@@ -80,8 +80,6 @@ export const getJobOfferDetailsById = async (jobId: number): Promise<JobOfferDet
 
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return jobOfferDetails.length > 0 ? jobOfferDetails[0] : undefined;

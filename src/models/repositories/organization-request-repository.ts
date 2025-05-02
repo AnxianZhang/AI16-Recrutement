@@ -1,7 +1,7 @@
 import { ResultSetHeader, RowDataPacket } from "mysql2";
-import { connectDatabase, disconnectDatabase, toSQLValues } from "../configs/database";
-import { OrganizationRequest, OrganizationRequestStatus} from "../entities/organization";
-import {Pool} from "mysql2/promise";
+import { Pool } from "mysql2/promise";
+import { connectDatabase, toSQLValues } from "../configs/database";
+import { OrganizationRequest, OrganizationRequestStatus } from "../entities/organization";
 
 export const insertOrganizationRequest = async (organization: OrganizationRequest) => {
     const connection = await connectDatabase();
@@ -20,8 +20,6 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
         );
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 }
 
@@ -37,8 +35,6 @@ export const getAllOrganizationRequests = async (): Promise<(OrganizationRequest
         )
     } catch (error){
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return rows;
@@ -52,8 +48,6 @@ export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
         [rows] = await connection.execute<(RowDataPacket & { siren: string })[]>('SELECT siren FROM OrganizationRequest');
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return rows.map(organizationRequest => organizationRequest.siren);
@@ -70,8 +64,6 @@ export const getOrganizationRequestBySiren = async (siren: string): Promise<Orga
         );
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return rows.length > 0 ? rows : undefined;
@@ -95,8 +87,6 @@ export const getOrganizationRequestById = async (idRequest: number): Promise<Org
         );
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return rows.length === 0 ? undefined : rows[0];
@@ -115,7 +105,5 @@ export const updateOrganizationRequestStatusById = async (idRequest: number, sta
         );
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 }
