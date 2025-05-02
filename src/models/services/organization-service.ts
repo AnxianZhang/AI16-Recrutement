@@ -1,8 +1,8 @@
 import { Ai16Exception } from "../../helpers/types/http-response/ai16-Exception";
 import { HttpError } from "../../helpers/types/http-response/http-status";
-import { Organization } from "../entities/organization-2";
+import { Organization } from "../entities/organization";
 import * as OrganizationRepository from "../repositories/organization-repository";
-import { checkIsUserRecruiterInOrganization } from "./user-service";
+import { checkIsUserRecruiterInOrganizationOrThrow } from "./user-service";
 
 const getOrganizationOrThrow = async (siren: string): Promise<Organization> => {
     const organization = await OrganizationRepository.getOrganizationBySiren(siren);
@@ -43,7 +43,7 @@ export const updateOrganizationBySiren = async (
     typeOrganization: string
 ): Promise<Organization> => {
     const organization = await getOrganizationOrThrow(siren);
-    await checkIsUserRecruiterInOrganization(email, siren);
+    await checkIsUserRecruiterInOrganizationOrThrow(email, siren);
 
     organization.name = name;
     organization.headquarters = headquarters;
@@ -62,7 +62,7 @@ export const updateOrganizationBySiren = async (
 
 export const deleteOrganizationBySiren = async (email: string, siren: string): Promise<void> => {
     const organization = await getOrganizationOrThrow(siren);
-    await checkIsUserRecruiterInOrganization(email, siren);
+    await checkIsUserRecruiterInOrganizationOrThrow(email, siren);
 
     await OrganizationRepository.deleteOrganizationBySiren(organization.siren);
     return;

@@ -4,7 +4,7 @@ import { HttpError } from '../../helpers/types/http-response/http-status';
 import { User, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
 
-export const checkIsUserRecruiterInOrganization = async (email: string, siren: string): Promise<void> => {
+export const checkIsUserRecruiterInOrganizationOrThrow = async (email: string, siren: string): Promise<void> => {
     const user = await UserRepository.getUserByEmail(email);
     if(user?.userType === UserType.administrator) { return; }
     

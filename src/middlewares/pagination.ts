@@ -1,10 +1,10 @@
-import {Response, Request, NextFunction} from 'express';
-import {Pool} from "mysql2/promise";
-import {connectDatabase, disconnectDatabase} from "../models/configs/database";
-import {RowDataPacket} from "mysql2";
-import {sendJsonResponse} from "../helpers/send-json-response";
-import {FilterGroupMapper} from "../helpers/types/filters";
-import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
+import { NextFunction, Request, Response } from 'express';
+import { RowDataPacket } from "mysql2";
+import { Pool } from "mysql2/promise";
+import { sendJsonResponse } from "../helpers/send-json-response";
+import { FilterGroupMapper } from "../helpers/types/filters";
+import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
+import { connectDatabase } from "../models/configs/database";
 
 export type SqlQueryBuilder = (filters: FilterGroupMapper) => { query: string; params: (string | number)[] };
 
@@ -55,8 +55,6 @@ export const paginateData = <T>(sqlQueryBuilder: SqlQueryBuilder, defaultNumPage
             next();
         } catch (e) {
             sendJsonResponse(res, {...Ai16Exception.getError(e)});
-        } finally {
-            await disconnectDatabase();
         }
     }
 }

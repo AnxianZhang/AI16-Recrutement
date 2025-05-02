@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { authenticateToken } from "../../middlewares/authenticate-token";
-import { deleteOrganizationById, getOrganizationById, updateOrganizationById } from "../organization-controller-2";
+import { deleteOrganizationById, getOrganizationById, updateOrganizationById } from "../organization-controller";
 import { validateSchema } from "../../models/middlewares/validate-schema";
 import { organizationSchema } from "../../models/entities/schemas/organization-schema";
 import { checkUserIsRecruiterOrAdmin } from "../../models/middlewares/check-user-authorities";

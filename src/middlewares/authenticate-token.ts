@@ -23,8 +23,6 @@ export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, 
 
     try {
         req.user = jwt.verify(token, ACCESS_TOKEN_SECRET) as User;
-        const decoded = jwt.verify(token, ACCESS_TOKEN_SECRET) as User;
-        (req as AuthenticateTokenRequest).user = decoded;
         next();
 
     } catch (e) {

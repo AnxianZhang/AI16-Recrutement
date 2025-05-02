@@ -14,6 +14,13 @@ export enum OrganizationRequestStatus {
     PENDING = 'PENDING'
 }
 
+export interface Organization {
+    siren: string;
+    name: string;
+    headquarters: string;
+    typeOrganization: string;
+};
+
 export interface JobOfferDetails {
     jobId: number,
     siren: string,
