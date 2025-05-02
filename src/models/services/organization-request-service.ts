@@ -68,6 +68,7 @@ export const acceptOrganizationRequest = async (idRequest: number) => {
     
     const recruiter = await UserService.getUserById(organizationRequest.idRecruiter);
 
+    // Update Organization request, can throw an exception if not exists
     await OrganizationRequestRepository.updateOrganizationRequestStatusById(idRequest, OrganizationRequestStatus.ACCEPTED);
     await OrganizationService.createOrganization(
         organizationRequest.name,
@@ -95,5 +96,6 @@ export const refuseOrganizationRequest = async (idRequest: number) => {
         throw Error("The organization request does not exists");
     }
     
+    // Update Organization request, can throw an exception if not exists
     await OrganizationRequestRepository.updateOrganizationRequestStatusById(idRequest, OrganizationRequestStatus.REJECTED);
 }

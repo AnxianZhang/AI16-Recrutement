@@ -62,7 +62,6 @@ export const updateOrganizationBySiren = async (
 
         return rows.length > 0 ? rows[0] : undefined;
     } catch (error) {
-        console.error('Erreur lors de la mise à jour de l\'organisation :', error);
         return undefined;
     }
 };
@@ -79,7 +78,6 @@ export const deleteOrganizationBySiren = async (siren: string): Promise<void> =>
         );
         return;
     } catch (error) {
-        console.error('Erreur lors de la mise à jour de l\'organisation :', error);
         return undefined;
     }
 };
