@@ -19,8 +19,8 @@ export enum CardTypes {
 
 export interface Card {
     cardId: number,
-    title: string,
     name: string,
+    subName: string,
 }
 
 export interface OfferCard extends Card {

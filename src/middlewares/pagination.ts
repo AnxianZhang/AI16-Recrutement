@@ -1,27 +1,25 @@
-import { NextFunction, Request, Response } from 'express';
-import { RowDataPacket } from "mysql2";
-import { Pool } from "mysql2/promise";
-import { sendJsonResponse } from "../helpers/send-json-response";
-import { FilterGroupMapper } from "../helpers/types/filters";
-import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
-import { connectDatabase } from "../models/configs/database";
-
-export type SqlQueryBuilder = (filters: FilterGroupMapper) => { query: string; params: (string | number)[] };
+import {Response, Request, NextFunction} from 'express';
+import {Pool} from "mysql2/promise";
+import {connectDatabase} from "../models/configs/database";
+import {RowDataPacket} from "mysql2";
+import {sendJsonResponse} from "../helpers/send-json-response";
+import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
+import {FilterBuilderConstructor} from "../models/repositories/type/filter-builder";
 
 /**
  * Generic function used to retrieve in res.locals.pagination all infos
- * about the paginated data. 
+ * about the paginated data.
  * The default value for the:
  *  - current page            : 1
  *  - limit of item in a page : 6
- * 
- * @param sqlQueryBuilder builder that construct the sql request
+ *
+ * @param FilterBuilder
  * @param defaultNumPage
  * @param defaultLimit
- * 
+ *
  * @returns the middleware
  */
-export const paginateData = <T>(sqlQueryBuilder: SqlQueryBuilder, defaultNumPage: number = 1, defaultLimit: number = 6) => {
+export const paginateData = <Card>(FilterBuilder: FilterBuilderConstructor,defaultNumPage: number = 1, defaultLimit: number = 6) => {
     return async (req: Request, res: Response, next: NextFunction) => {
         const page: number = Number(req.body.page) || defaultNumPage;
         const limit: number = Number(req.body.limit) || defaultLimit;
@@ -31,11 +29,11 @@ export const paginateData = <T>(sqlQueryBuilder: SqlQueryBuilder, defaultNumPage
 
         const connection: Pool = await connectDatabase();
         let offSet: number = (page - 1) * limit
-        let rows: T[] = [];
+        let rows: Card[] = [];
 
         try {
-            const {query, params}: { query: string; params: (string | number)[] } = sqlQueryBuilder(req.body);
-            [rows] = await connection.query<(RowDataPacket & T)[]>(
+            const {query, params}: { query: string; params: (string | number)[] } = new FilterBuilder(req.body).buildSqlStatement();
+            [rows] = await connection.query<(RowDataPacket & Card)[]>(
                 `${query} LIMIT ? OFFSET ?`, [...(params || []), limit, offSet]
             );
 

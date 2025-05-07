@@ -30,7 +30,7 @@ CREATE TABLE User
     email     VARCHAR(50) NOT NULL UNIQUE,
     password  VARCHAR(50) NOT NULL,
     createdAt TIMESTAMP   NOT NULL,
-    status    ENUM ('active', 'inactive'),
+    status    ENUM ('actif', 'inactif'),
     userType  ENUM ('candidate', 'recruiter', 'administrator') NOT NULL,
     siren     VARCHAR(30),
 
@@ -144,10 +144,10 @@ VALUES (1, 'Anxian', 'Zhang'),
        (4, 'Ahmad', 'El Hajj');
 
 INSERT INTO User
-VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactive', 'administrator', NULL),
-       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'active', 'administrator', NULL),
-       (3, 'soltan@gmail.com', 'L0iNorma|SY02', NOW(), 'active', 'recruiter', '000 1100 10000 0000'),
-       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'active', 'candidate', NULL);
+VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactif', 'administrator', NULL),
+       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'actif', 'administrator', NULL),
+       (3, 'soltan@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'recruiter', '000 1100 10000 0000'),
+       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'candidate', NULL);
 
 INSERT INTO Admin
 VALUES (1),

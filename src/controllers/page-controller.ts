@@ -1,18 +1,17 @@
 import { Request, Response } from "express";
 import { buildOfferCard } from "../helpers/card-builder";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
-import { OfferCard } from "../helpers/types/card";
 import { CANDIDATE_FILTERS } from "../helpers/types/filters";
-import { PaginateResponse } from "../middlewares/types/PaginateResponse";
 import { OrganizationRequest } from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
-import * as OrganizationService from '../models/services/organization-service';
+import {PaginateResponse} from "../middlewares/types/PaginateResponse";
+import {OfferCard} from "../helpers/types/card";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
         isLogin: true,
-        title: 'Authentification',
+        pageTitle: 'Authentification',
         changePage: {
             message: "Pas encore de compte ? ",
             clickable: "S'inscrire",
@@ -28,7 +27,7 @@ export const authentication = (req: Request, res: Response): void => {
 export const registration = (req: Request, res: Response): void => {
     res.render('authentication', {
         isLogin: true,
-        title: 'Inscription',
+        pageTitle: 'Inscription',
         changePage: {
             message: "Déjà un compte ? ",
             clickable: "Se connecter",
@@ -42,17 +41,21 @@ export const registration = (req: Request, res: Response): void => {
 
 export const admin = async (req: Request, res: Response): Promise<void> => {
     // TODO: get Usertype with token here
+    const {content, pagination}: PaginateResponse<ManageUserCard> = res.locals.paginatedData;
     const notifications: OrganizationRequest[] = await OrganisationRequestsService.getAllOrganizationRequests();
 
-    res.render('candidate', {
+    res.render('users', {
         role: UserType.administrator,
-        title: 'Gérer les utilisateurs',
+        pageTitle: 'Gérer les utilisateurs',
         navTitles: [
             'Gérer les utilisateurs',
             'Gérer les organisation',
             'Devenir recruteur'
         ],
+        cards: buildManageUserCard(content),
+        pagination: pagination,
         notificationsContents: notifications,
+        filters: MANAGE_USER_FILTERS,
     })
 }
 
@@ -64,9 +67,9 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
      * TODO: get Usertype with token here
      *       make offer with pagination
      * */
-    res.render('candidate', {
+    res.render('users', {
         role: UserType.candidate,
-        title: "Postuler à une offre",
+        pageTitle: "Postuler à une offre",
         navTitles: [
             'Postuler à une offre',
             'Mes candidatures',

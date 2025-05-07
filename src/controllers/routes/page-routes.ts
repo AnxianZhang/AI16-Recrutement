@@ -1,14 +1,14 @@
 import { Router } from "express";
 import { admin, authentication, candidate, registration } from "../page-controller";
 import {paginateData} from "../../middlewares/pagination";
-import {getAllOffersWithFiltersQuery} from "../../models/repositories/offer-repository";
-import {OfferCard} from "../../helpers/types/card";
+import {ManageUserCard, OfferCard} from "../../helpers/types/card";
+import {OfferFilterBuilder, ManageUserFilterBuilder} from "../../models/repositories/type/filter-builder";
 
 const route: Router = Router();
 
 route.get('/', authentication);
 route.get('/registration', registration);
-route.get('/candidate', paginateData<OfferCard>(getAllOffersWithFiltersQuery), candidate)
-route.get('/admin', admin)
+route.get('/candidate', paginateData<OfferCard>(OfferFilterBuilder), candidate)
+route.get('/admin', paginateData<ManageUserCard>(ManageUserFilterBuilder), admin)
 
 export default route;

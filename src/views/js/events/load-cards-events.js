@@ -1,7 +1,7 @@
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/offers'],
     ['Mes candidatures', 'TO_BE_SPECIFY'],
-    ['Gérer les utilisateurs', 'TO_BE_SPECIFY'],
+    ['Gérer les utilisateurs', '/api/user'],
     ['Gérer les organisation', 'TO_BE_SPECIFY'],
 ])
 

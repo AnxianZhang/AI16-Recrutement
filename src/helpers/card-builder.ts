@@ -17,7 +17,7 @@ interface CardResponse {
     buttons: CardButton[]
 }
 
-export const buildOfferCard = (content: OfferCard[]): CardResponse => ({
+export const buildOfferCard = (content: Card[]): CardResponse => ({
     type: CardTypes.OFFER,
     contents: content,
     buttons: [
@@ -28,12 +28,18 @@ export const buildOfferCard = (content: OfferCard[]): CardResponse => ({
     ],
 })
 
-export const buildManageUserCard = (content: OfferCard[]) => ({
+export const buildManageUserCard = (content: Card[]) => ({
     type: CardTypes.MANAGE_USER,
     contents: content,
+    buttons: [
+        {
+            name: 'Mettre à jour',
+            cssClass: CardButtonColor.YELLOW,
+        }
+    ]
 })
 
-export const buildManageOrganizationCard = (content: OfferCard[]) => ({
+export const buildManageOrganizationCard = (content: Card[]) => ({
     type: CardTypes.MANAGE_ORGANIZATION,
     contents: content,
 })

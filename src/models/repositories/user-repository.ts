@@ -1,7 +1,8 @@
-import { ResultSetHeader, RowDataPacket } from 'mysql2';
-import { Pool } from "mysql2/promise";
-import { connectDatabase, toSQLValues } from "../configs/database";
-import { User } from "../entities/user";
+import {ResultSetHeader, RowDataPacket} from 'mysql2';
+import {connectDatabase, toSQLValues} from "../configs/database";
+import {User} from "../entities/user";
+import {Pool} from "mysql2/promise";
+import {EN_VERSION_SORT_FILTERS, FilterGroupMapper, FilterGroupsTitle} from "../../helpers/types/filters";
 
 export const insert = async (user: User): Promise<void> => {
     const connection = await connectDatabase();
@@ -68,4 +69,19 @@ export const getUserById = async (idUser: number): Promise<User | undefined> => 
     }
 
     return users.length > 0 ? users[0] : undefined;
+}
+
+export const getAllUsersWithFiltersQuery = (filters: FilterGroupMapper): string => {
+    let orderByClause: string = '';
+    const orderByFiled: string | undefined = filters[FilterGroupsTitle.SORT]?.entities.pop();
+
+    if (orderByFiled){
+        orderByClause = `ORDER BY ${EN_VERSION_SORT_FILTERS[orderByFiled]}`
+        delete filters[FilterGroupsTitle.SORT];
+    }
+
+    const params: (string | number)[] = [];
+
+
+    return ``;
 }
