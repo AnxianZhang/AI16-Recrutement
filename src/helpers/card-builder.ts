@@ -1,8 +1,31 @@
-import {CardTypes, OfferCard} from "./types/card";
+import {Card, CardTypes, OfferCard} from "./types/card";
 
-export const buildOfferCard = (content: OfferCard[]) => ({
+enum CardButtonColor {
+    CYAN = "btn-add",
+    RED = "btn-remove",
+    YELLOW = "btn-update",
+}
+
+interface CardButton {
+    name: string,
+    cssClass: CardButtonColor,
+}
+
+interface CardResponse {
+    type: CardTypes,
+    contents: Card[],
+    buttons: CardButton[]
+}
+
+export const buildOfferCard = (content: OfferCard[]): CardResponse => ({
     type: CardTypes.OFFER,
-    contents: content
+    contents: content,
+    buttons: [
+        {
+            name: "Candidater",
+            cssClass: CardButtonColor.YELLOW,
+        }
+    ],
 })
 
 export const buildManageUserCard = (content: OfferCard[]) => ({

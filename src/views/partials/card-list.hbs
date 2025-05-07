@@ -3,7 +3,7 @@
     {{#with cards}}
         {{#if contents}}
             {{#each contents}}
-                {{>card this cardType=../type}}
+                {{>card this cardType=../type cardButtons=../buttons}}
             {{/each}}
         {{else}}
             <blockquote class="blockquote text-center mt-5">
