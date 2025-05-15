@@ -9,6 +9,6 @@ const authRouter: Router = Router();
 authRouter.post('/register', validateSchema(registerSchema), register);
 authRouter.post('/login', validateSchema(loginSchema), login);
 authRouter.delete('/logout', logout);
-authRouter.post('/token', refreshAccessToken);
+authRouter.get('/refresh', refreshAccessToken);
 
 export default authRouter;

@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import {CookieOptions, NextFunction, Request, Response} from "express";
 import { UserEssentialData } from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
@@ -8,8 +8,15 @@ import { sendJsonResponse } from "../helpers/send-json-response";
 import { SuccessMessages, ErrorMessage } from "../helpers/types/http-response/error-message";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 
+const cookieOptions: CookieOptions = {
+    httpOnly: true,  // protect to XSS
+    sameSite: 'strict', // prevent from CSRF
+    //secure: true,    // use HTTPS, and only accessible in HTTPS
+    //path: '/api/user/auth/refresh', // the cookie will be sent to this path
+};
+
 const generateNewAccessToken = (user: UserEssentialData) => {
-    return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
+    return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '5s'});
 }
 
 export const register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -28,7 +35,7 @@ export const register = async (req: Request, res: Response, next: NextFunction):
 }
 
 export const login = async (req: Request, res: Response): Promise<void> => {
-    const { email, password } = req.body;
+    const {email, password} = req.body;
 
     try {
         const {idPerson, userType} = await AuthService.login(email, password);
@@ -37,19 +44,12 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         const accessToken: string = generateNewAccessToken(user);
         const refreshToken: string = jwt.sign(user, REFRESH_TOKEN_SECRET); // is manually handled
 
-        res.cookie('refreshAccessToken', refreshToken, {
-            httpOnly: true,  // protect to XSS
-            //secure: true,    // use HTTPS, and only accessible in HTTPS
-            sameSite: "strict", // prevent from CSRF
-            path: "/api/user/auth/refresh", // the cookie will be sent to this path
-        });
-        sendJsonResponse(res,{
+        res.cookie('accessToken', accessToken, cookieOptions)
+            .cookie('refreshToken', refreshToken, cookieOptions);
+
+        sendJsonResponse(res, {
             type: HttpSuccess.CREATED,
-            description: SuccessMessages.LOGIN,
-            contents: {
-                accessToken: accessToken,
-                refreshToken: refreshToken
-            }
+            description: SuccessMessages.LOGIN
         });
 
     } catch (e) {
@@ -59,9 +59,10 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
 export const logout = async (req: Request, res: Response): Promise<void> => {
     try {
-        const token = req.cookies?.refreshAccessToken;
+        const refreshToken = req.cookies?.refreshToken;
+        const accessToken = req.cookies?.accessToken;
 
-        if (!token) {
+        if (!accessToken && !refreshToken) {
             sendJsonResponse(res, {
                 type: HttpError.NOT_FOUND,
                 description: ErrorMessage.NOT_PROVIDED_TOKEN
@@ -70,7 +71,7 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
         }
 
         // TODO: to be tested in front
-        res.clearCookie('refreshAccessToken');
+        res.clearCookie('accessToken').clearCookie('refreshToken');
         sendJsonResponse(res, {
             type: HttpSuccess.OK,
             description: SuccessMessages.DISCONNECT
@@ -82,9 +83,9 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
 }
 
 export const refreshAccessToken = async (req: Request, res: Response): Promise<void> => {
-    const token: string = req.cookies?.refreshAccessToken;
+    const refreshToken = req.cookies?.refreshToken;
 
-    if (!token) {
+    if (!refreshToken) {
         sendJsonResponse(res, {
             type: HttpError.INTERNAL_SERVER_ERROR,
             description: ErrorMessage.NOT_PROVIDED_TOKEN
@@ -93,11 +94,16 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
     }
 
     try {
-        const { email, password, userType } = jwt.verify(token, REFRESH_TOKEN_SECRET) as UserEssentialData;
-        const newAccessToken: string = generateNewAccessToken({ email, password, userType });
+        const {email, password, userType} = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET) as UserEssentialData;
+        const newAccessToken: string = generateNewAccessToken({email, password, userType});
 
-        res.status(HttpSuccess.CREATED.status).json({accessToken: newAccessToken});
+        res.cookie('accessToken', newAccessToken, cookieOptions)
+            .cookie('refreshToken', refreshToken, cookieOptions);
 
+        sendJsonResponse(res, {
+            type: HttpSuccess.CREATED,
+            description: SuccessMessages.TOKEN_REFRESH
+        });
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
