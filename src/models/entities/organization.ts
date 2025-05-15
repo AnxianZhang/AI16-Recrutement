@@ -5,7 +5,21 @@ export interface OrganizationRequest {
     siren: string,
     headquarters: string,
     typeOrganization: string,
+    status: OrganizationRequestStatus,
 }
+
+export enum OrganizationRequestStatus {
+    ACCEPTED = 'ACCEPTED',
+    REJECTED = 'REJECTED',
+    PENDING = 'PENDING'
+}
+
+export interface Organization {
+    siren: string;
+    name: string;
+    headquarters: string;
+    typeOrganization: string;
+};
 
 export interface JobOfferDetails {
     jobId: number,

@@ -1,4 +1,4 @@
-import {NextFunction, Response} from "express";
+import { NextFunction, Response } from "express";
 import jwt from "jsonwebtoken";
 
 import {ACCESS_TOKEN_SECRET} from "../configs/env-constants";

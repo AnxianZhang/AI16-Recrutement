@@ -8,10 +8,12 @@ export enum ErrorMessage {
     NOT_PROVIDED_TOKEN = "Token not provided",
     TOKEN_ERROR = "Problem occurred when refreshing token",
     NO_ORGANISATION_FOUND = "Organisation not found ",
+    NO_ORGANISATION_REQUEST_FOUND = "Organisation request not found",
 
     NOT_VALID_DATA = "'Invalid input data",
     IS_NOT_RECRUITER = "User is not a recruiter",
     IS_NOT_ADMIN = "User is not an administrator",
+    USER_NOT_FOUND = "User not found",
 
     OFFERS_ERROR = "Error was triggered",
 
@@ -22,6 +24,7 @@ export enum SuccessMessages {
     REGISTERED = "Account registered",
     DISCONNECT = "Successfully disconnected",
     ORGANISATION_CREATED = "Organisation successfully created",
+    ORGANISATION_REJECTED = "Organisation successfully rejected",
     LOGIN = "Successfully logged in",
 
     // Offers

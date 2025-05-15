@@ -1,7 +1,7 @@
-import {ResultSetHeader, RowDataPacket} from 'mysql2';
-import {connectDatabase, disconnectDatabase, toSQLValues} from "../configs/database";
-import {User} from "../entities/user";
-import {Pool} from "mysql2/promise";
+import { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { Pool } from "mysql2/promise";
+import { connectDatabase, toSQLValues } from "../configs/database";
+import { User } from "../entities/user";
 
 export const insert = async (user: User): Promise<void> => {
     const connection = await connectDatabase();
@@ -19,8 +19,6 @@ export const insert = async (user: User): Promise<void> => {
         );
     } catch (error) {
         console.error(error);
-    } finally {
-        await disconnectDatabase();
     }
 }
 
@@ -33,8 +31,6 @@ export const getUserEmails = async (): Promise<string[]> => {
 
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
     }
 
     return rows.map(user => user.email);
@@ -51,8 +47,24 @@ export const getUserByEmail = async (email: string): Promise<User | undefined> =
         );
     } catch (error) {
         throw error;
-    } finally {
-        await disconnectDatabase();
+    }
+
+    return users.length > 0 ? users[0] : undefined;
+}
+
+export const getUserById = async (idUser: number): Promise<User | undefined> => {
+    const connection: Pool = await connectDatabase();
+    let users;
+
+    try {
+        [users] = await connection.execute<(RowDataPacket & User)[]>(
+            `SELECT * FROM User AS U
+            LEFT JOIN Person AS P ON P.idPerson = U.idPerson
+            WHERE U.idPerson = ? LIMIT 1`,
+            toSQLValues(idUser)
+        );
+    } catch (error) {
+        throw error;
     }
 
     return users.length > 0 ? users[0] : undefined;
