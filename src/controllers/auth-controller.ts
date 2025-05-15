@@ -16,7 +16,7 @@ const cookieOptions: CookieOptions = {
 };
 
 const generateNewAccessToken = (user: UserEssentialData) => {
-    return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '5s'});
+    return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
 }
 
 export const register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
