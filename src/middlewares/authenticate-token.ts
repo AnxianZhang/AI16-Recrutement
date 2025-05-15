@@ -11,7 +11,7 @@ import {sendJsonResponse} from "../helpers/send-json-response";
 export const authenticateToken = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
     const authHeader = req.headers['authorization'];
     // get token from : "Bearer <token>"
-    const token = authHeader && authHeader.split(' ')[1];
+    const token = authHeader && authHeader.split(' ')[1] || req.cookies.accessToken;
 
     if (!token) {
         sendJsonResponse(res, {

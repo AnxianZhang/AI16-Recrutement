@@ -26,6 +26,7 @@ export enum SuccessMessages {
     ORGANISATION_CREATED = "Organisation successfully created",
     ORGANISATION_REJECTED = "Organisation successfully rejected",
     LOGIN = "Successfully logged in",
+    TOKEN_REFRESH = "Token is now refreshed",
 
     // Offers
     OFFERS_FILTERED = "Successfully filtered offers",
