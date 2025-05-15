@@ -1,15 +1,7 @@
-DROP TABLE IF EXISTS Attachment;
-DROP TABLE IF EXISTS JobApplication;
-DROP TABLE IF EXISTS Offer;
-DROP TABLE IF EXISTS JobDescription;
-DROP TABLE IF EXISTS EmploymentStatus;
-DROP TABLE IF EXISTS JobType;
-DROP TABLE IF EXISTS Admin;
-DROP TABLE IF EXISTS OrganizationRequest;
-DROP TABLE IF EXISTS User;
-DROP TABLE IF EXISTS Person;
-DROP TABLE IF EXISTS Organization;
-DROP TABLE IF EXISTS OrganizationType;
+USE recrutementweb;
+DROP DATABASE recrutementweb;
+CREATE DATABASE recrutementweb;
+USE recrutementweb;
 
 CREATE TABLE OrganizationType
 (
@@ -55,7 +47,7 @@ CREATE TABLE OrganizationRequest
     name         VARCHAR(50),
     headquarters VARCHAR(100),
     typeOrganization VARCHAR(30),
-    status          ENUM('REJECTED', 'PENDING', 'ACCEPTED')
+    status          ENUM('REJECTED', 'PENDING', 'ACCEPTED'),
 
     CONSTRAINT FK_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson),
     CONSTRAINT FK_ORGANIZATION_REQUEST_ORGANIZATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
@@ -229,7 +221,7 @@ VALUES
 
 
 INSERT INTO OrganizationRequest
-VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Association');
+VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Association', 'PENDING');
 
 INSERT INTO OrganizationRequest
-VALUES (2, 3, 'bahAlorsCaStats', 'Soltan corp v56', 'R*+ rue de Pareto', 'Association');
+VALUES (2, 3, 'bahAlorsCaStats', 'Soltan corp v56', 'R*+ rue de Pareto', 'Association', 'PENDING');
