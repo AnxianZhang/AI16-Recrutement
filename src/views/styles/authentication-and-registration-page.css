@@ -85,3 +85,7 @@ body {
 .right-panel img {
     max-width: 80%;
 }
+
+#error-message {
+    color: red;
+}
