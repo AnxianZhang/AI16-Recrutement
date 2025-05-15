@@ -1,4 +1,5 @@
 <script type="module" src="js/events/header-event.js"></script>
+<script type="module" src="js/events/organization-request-events.js"></script>
 <header>
     <nav class="navbar navbar-responsive navbar-custom">
         <div class="container-fluid collapse navbar-collapse justify-content-between">
@@ -11,7 +12,7 @@
                 </li>
             </ul>
             <aside class="d-flex align-items-center gap-2">
-                <button class="btn btn-add">{{navTitles.[2]}}</button>
+                <button class="btn btn-add" data-open-modal="organization">{{navTitles.[2]}}</button>
                 <button class="btn btn-remove">Se déconnecter</button>
                 {{#if (isAdmin role)}}
                     <button class="btn mx-1" id="notification-button">
