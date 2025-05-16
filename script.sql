@@ -104,6 +104,14 @@ CREATE TABLE Offer
     CONSTRAINT  CHECK_PUBLISHED_AND_VALIDATE_DATE CHECK ( validDate > publishedDate)
 );
 
+CREATE TABLE DocumentRequired (
+    id             INTEGER PRIMARY KEY AUTO_INCREMENT,
+    jobId          INTEGER,
+    documentName ENUM('CV', 'Lettre de motivation', 'Pièce d''identité') NOT NULL,
+
+    CONSTRAINT FK_OFFER_NUM FOREIGN KEY (jobId) REFERENCES JobDescription (id)
+);
+
 CREATE TABLE JobApplication
 (
     dateApplication TIMESTAMP,
@@ -218,7 +226,45 @@ VALUES
     (30, 7, 'not published', '2025-02-21 15:00:00', '2025-01-31 08:00:00', 'Montrez-nous votre passion.'),
     (31, 1, 'expired', '2025-02-23 14:00:00', '2025-02-02 09:00:00', 'Pas de formulaire, juste votre personnalité.');
 
-
+INSERT INTO DocumentRequired (offerNum, documentName) VALUES
+	(1, 'CV'),
+	(1, 'Lettre de motivation'),
+	(2, 'CV'),
+	(2, 'Pièce d''identité'),
+	(3, 'Lettre de motivation'),
+	(4, 'CV'),
+	(4, 'Lettre de motivation'),
+	(4, 'Pièce d''identité'),
+	(5, 'CV'),
+	(6, 'Lettre de motivation'),
+	(7, 'CV'),
+	(7, 'Lettre de motivation'),
+	(8, 'CV'),
+	(9, 'CV'),
+	(10, 'CV'),
+	(10, 'Lettre de motivation'),
+	(11, 'CV'),
+	(12, 'Lettre de motivation'),
+	(13, 'CV'),
+	(14, 'Pièce d''identité'),
+	(15, 'CV'),
+	(16, 'Lettre de motivation'),
+	(17, 'CV'),
+	(18, 'Lettre de motivation'),
+	(19, 'Pièce d''identité'),
+	(20, 'CV'),
+	(21, 'CV'),
+	(21, 'Lettre de motivation'),
+	(22, 'CV'),
+	(23, 'Pièce d''identité'),
+	(24, 'CV'),
+	(25, 'Lettre de motivation'),
+	(26, 'CV'),
+	(27, 'Lettre de motivation'),
+	(28, 'Pièce d''identité'),
+	(29, 'CV'),
+	(30, 'Lettre de motivation'),
+	(31, 'CV');
 
 INSERT INTO OrganizationRequest
 VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Association', 'PENDING');
