@@ -3,43 +3,43 @@
 <div class="modal-overlay" id="organization-modal">
     <section class="modal-content">
         <form id="organization-form">
-            <div class="modal-header">
+            <header class="modal-header">
                 <p id="modal-title">Rejoindre une organisation</p>
                 <button type="button" class="modal-close" aria-label="Close"></button>
-            </div>
+            </header>
 
             <hr>
 
-            <div class="action-selector">
+            <article class="action-selector">
                 <label>
                     <input type="radio" name="organization-action" value="join" checked>
                     Rejoindre
                 </label>
                 <label>
                     <input type="radio" name="organization-action" value="create">
-                    Ajouter
+                    Ajouter 
                 </label>
-            </div>
+            </article>
 
-            <div class="action-join" id="join-section">
+            <article class="action-join" id="join-section">
                 <select name="organization-select" class="dropdown">
                     {{#each organizationNames}}
                         <option value="{{this}}">{{this}}</option>
                     {{/each}}
                 </select>
-            </div>
+            </article>
 
-            <div class="action-create" id="create-section" style="display: none;">
+            <article class="action-create" id="create-section" style="display: none;">
                 {{>components/large-input type="text" name="Siren" placeholder="SIREN"}}
                 {{>components/large-input type="text" name="Name" placeholder="Organization Name"}}
                 {{>components/large-input type="text" name="Address" placeholder="Headquarters"}}
                 {{>components/large-input type="text" name="Type" placeholder="Association, private company, ..."}}
-            </div>
+            </article>
 
-            <div class="modal-footer">
+            <footer class="modal-footer">
                 <button type="submit" class="btn btn-update">Submit</button>
                 <button type="button" class="btn btn-add btn-cancel">Cancel</button>
-            </div>
+            </footer>
         </form>
     </section>
 </div>
