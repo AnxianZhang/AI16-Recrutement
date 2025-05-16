@@ -17,6 +17,9 @@
                     <p>{{userStatus}}</p>
                 {{else if (isCardManageOrganizationType cardType)}}
                     <p>{{organisationStatus}}</p>
+                {{else if (isOrganizationOfferCard cardType)}}
+                    <p>status: <u>{{offerStatus}}</u></p>
+                    <p class="text-muted job-published">Publiée il y a {{publishedSince}} jours</p>
                 {{/if}}
             </div>
         </aside>

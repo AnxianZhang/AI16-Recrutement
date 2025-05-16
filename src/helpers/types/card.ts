@@ -8,13 +8,20 @@ enum ManageOrganisationCardStatus {
     ACCEPTED = "accepter",
 }
 
+export enum OfferStatus {
+    PUBLISHED = "publiée",
+    NOT_PUBLISHED = "non publiée",
+    EXPIRED = "expirée",
+}
+
 /**
  * To be specified when sending data to front
  */
 export enum CardTypes {
     OFFER = "offer",
     MANAGE_USER = "manageUser",
-    MANAGE_ORGANIZATION = "manageOrganisation"
+    MANAGE_ORGANIZATION = "manageOrganisation",
+    ORGANIZATION_OFFER_CARD = "organizationOfferCard"
 }
 
 export interface Card {
@@ -26,6 +33,10 @@ export interface Card {
 export interface OfferCard extends Card {
     address: string,
     publishedSince: string,
+}
+
+export interface OrganizationOfferCard extends OfferCard {
+    offerStatus: OfferStatus,
 }
 
 export interface ManageUserCard extends Card {

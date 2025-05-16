@@ -1,13 +1,14 @@
 import {EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle} from "../../../helpers/types/filters";
 
 import {PaginateQuery} from "./paginate-query";
+import {UserEssentialData} from "../../entities/user";
 
-export type FilterBuilderConstructor = new (filterGroupMapper: FilterGroupMapper) => FilterBuilder;
+export type FilterBuilderConstructor = new (filterGroupMapper: FilterGroupMapper, user?: UserEssentialData) => FilterBuilder;
 
 export abstract class FilterBuilder {
     protected sqlQueryParams: (string | number)[];
 
-    constructor(protected filterGroupMapper: FilterGroupMapper) {
+    constructor(protected filterGroupMapper: FilterGroupMapper, protected user?: UserEssentialData) {
         this.sqlQueryParams = [];
     }
 
@@ -92,4 +93,69 @@ export class ManageUserFilterBuilder extends FilterBuilder {
         return '';
     }
 
+}
+
+// TODO
+export class ManageOrganizationFilterBuilder extends FilterBuilder {
+    protected override constructWhereClause(group: string, filter: Filter): string {
+        return '';
+    }
+
+    protected override defaultQuery(): string {
+        return `
+            SELECT JD.jobName                           AS name,
+                   DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
+                   O.jobId                              AS cardId
+            FROM Offer O
+                     INNER JOIN jobdescription JD ON O.jobId = JD.id
+                     INNER JOIN organization ORG ON JD.siren = ORG.siren
+            WHERE O.publishedDate IS NOT NULL
+        `;
+    }
+}
+
+export class OrganizationFilterBuilder extends OfferFilterBuilder {
+    protected override defaultQuery(): string {
+        return `
+            SELECT JD.jobName                           AS name,
+                   DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
+                   ORG.name                             AS subName,
+                   ORG.headquarters                     AS address,
+                   O.jobId                              AS cardId,
+                   O.status                             AS offerStatus
+            FROM Offer O,
+                 jobdescription JD,
+                 organization ORG,
+                 user U
+            WHERE O.jobId = JD.id
+              AND JD.siren = ORG.siren
+              AND ORG.siren = U.siren
+              AND O.publishedDate IS NOT NULL
+              AND U.idPerson = ?
+        `;
+    }
+
+    protected override constructWhereClause(group: string, filter: Filter): string {
+        const offerWhereClause : string = super.constructWhereClause(group, filter);
+
+        if (group === FilterGroupsTitle.OFFER_STATUS) {
+            const placeholders: string = filter.entities.map((): string => '?').join(', ');
+            this.sqlQueryParams.push(...filter.entities);
+            return `(O.status IN (${placeholders}))`;
+        }
+
+        if (offerWhereClause)
+            return offerWhereClause;
+
+        return '';
+    }
+
+    override buildSqlStatement(): PaginateQuery {
+        const data: PaginateQuery = super.buildSqlStatement();
+
+        if (this.user?.idPerson)
+            data.params.unshift(this.user.idPerson);
+
+        return data;
+    }
 }

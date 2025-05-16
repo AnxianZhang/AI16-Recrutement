@@ -1,3 +1,5 @@
+import {OfferStatus} from "./card";
+
 export type Mapper = {}
 
 export type FilterGroupMapper = {
@@ -18,6 +20,9 @@ export enum FilterGroupsTitle {
     // ManageUser groups
     USER_STATUS = 'status',
     //USER_CREATION = 'createdAt',
+
+    // Organization offers
+    OFFER_STATUS = "Status de l'offre"
 }
 
 export interface Filter {
@@ -83,4 +88,14 @@ export const MANAGE_USER_FILTERS: Filter[] = [
         imagePath: 'images/job.png',
         entities: ['actif', 'inactif'],
     },
-]
+];
+
+export const MANAGE_OFFER_FILTERS: Filter[] = [
+    ...CANDIDATE_FILTERS,
+    {
+        type: FilterTypes.CHECK_BOX,
+        groupTitle: FilterGroupsTitle.OFFER_STATUS,
+        imagePath: 'images/job.png',
+        entities: [...Object.values(OfferStatus)]
+    }
+];

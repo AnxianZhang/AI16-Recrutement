@@ -5,6 +5,7 @@ import {RowDataPacket} from "mysql2";
 import {sendJsonResponse} from "../helpers/send-json-response";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 import {FilterBuilderConstructor} from "../models/repositories/type/filter-builder";
+import {AuthenticateTokenRequest} from "./types/authentificate-token-request";
 
 /**
  * Generic function used to retrieve in res.locals.pagination all infos
@@ -20,7 +21,7 @@ import {FilterBuilderConstructor} from "../models/repositories/type/filter-build
  * @returns the middleware
  */
 export const paginateData = <Card>(FilterBuilder: FilterBuilderConstructor,defaultNumPage: number = 1, defaultLimit: number = 6) => {
-    return async (req: Request, res: Response, next: NextFunction) => {
+    return async (req: AuthenticateTokenRequest, res: Response, next: NextFunction) => {
         const page: number = Number(req.body.page) || defaultNumPage;
         const limit: number = Number(req.body.limit) || defaultLimit;
 
@@ -32,7 +33,7 @@ export const paginateData = <Card>(FilterBuilder: FilterBuilderConstructor,defau
         let rows: Card[] = [];
 
         try {
-            const {query, params}: { query: string; params: (string | number)[] } = new FilterBuilder(req.body).buildSqlStatement();
+            const {query, params}: { query: string; params: (string | number)[] } = new FilterBuilder(req.body, req.user).buildSqlStatement();
             [rows] = await connection.query<(RowDataPacket & Card)[]>(
                 `${query} LIMIT ? OFFSET ?`, [...(params || []), limit, offSet]
             );

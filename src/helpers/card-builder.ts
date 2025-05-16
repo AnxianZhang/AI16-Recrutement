@@ -28,6 +28,17 @@ export const buildOfferCard = (content: Card[]): CardResponse => ({
     ],
 })
 
+export const buildOrganizationOfferCard = (content: Card[]): CardResponse => ({
+    type: CardTypes.ORGANIZATION_OFFER_CARD,
+    contents: content,
+    buttons: [
+        {
+            name: "Modifier",
+            cssClass: CardButtonColor.YELLOW,
+        }
+    ],
+})
+
 export const buildManageUserCard = (content: Card[]) => ({
     type: CardTypes.MANAGE_USER,
     contents: content,
