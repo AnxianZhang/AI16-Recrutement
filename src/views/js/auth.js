@@ -1,23 +1,21 @@
+import { login } from '/js/login.js';
+
 window.addEventListener("load", (event) => {
     document.getElementById("authentication-form").addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const form = document.getElementById("authentication-form");
         const formData = new FormData(form);
-    
-        const inputData = {
-            "email": formData.get("email"),
-            "password": formData.get("password"),
+
+        const result = await login(formData.get("email"), formData.get("password"));
+
+        if (result.type && result.type.status >= 400) {
+            const errorMessage = document.getElementById("error-message");
+            errorMessage.innerHTML = result.description;
         }
-    
-        const response = await fetch("/api/auth/login/", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(inputData),
-        });
-    
-        const result = await response.json();
-        console.log(result);
-        document.getElementById("response").innerText = result.message || "Réponse reçue !";
+
+        if (result.type.status === 201) {
+            window.location.href = "/candidate";
+        }
     });
-})
+});
