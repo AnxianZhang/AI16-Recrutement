@@ -1,12 +1,13 @@
 import { Request, Response } from "express";
-import { buildOfferCard } from "../helpers/card-builder";
+import {buildManageUserCard, buildOfferCard} from "../helpers/card-builder";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
-import { CANDIDATE_FILTERS } from "../helpers/types/filters";
+import {CANDIDATE_FILTERS, MANAGE_USER_FILTERS} from "../helpers/types/filters";
 import { OrganizationRequest } from "../models/entities/organization";
+import * as OrganizationService from "../models/services/organization-service";
 import { UserType } from "../models/entities/user";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
 import {PaginateResponse} from "../middlewares/types/PaginateResponse";
-import {OfferCard} from "../helpers/types/card";
+import {ManageUserCard, OfferCard} from "../helpers/types/card";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
