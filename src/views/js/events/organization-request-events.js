@@ -22,11 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateFormView() {
         if (radioCreate.checked) {
-            title.textContent = "Create an Organization";
+            title.textContent = "Ajouter une organisation";
             createSection.style.display = "block";
             joinSection.style.display = "none";
         } else {
-            title.textContent = "Join an Organization";
+            title.textContent = "Rejoindre une organisation";
             createSection.style.display = "none";
             joinSection.style.display = "block";
         }
