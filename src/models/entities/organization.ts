@@ -23,7 +23,6 @@ export interface Organization {
 
 export interface JobOfferDetails {
     jobId: number,
-    offerNum: number,
     siren: string,
     organizationName: string,
     headquarters: string,
@@ -37,9 +36,4 @@ export interface JobOfferDetails {
     salaryRange: number,
     salaryPerPeriod: string,
     salaryUnit: string,
-    documentsRequired: DocumentRequired[],
-}
-
-export enum DocumentRequired {
-    'CV', 'Lettre de motivation', 'Carte d\'identité'
 }
