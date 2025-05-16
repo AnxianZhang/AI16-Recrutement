@@ -1,12 +1,13 @@
 import { Request, Response } from "express";
+import { buildOfferCard } from "../helpers/card-builder";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
+import { OfferCard } from "../helpers/types/card";
 import { CANDIDATE_FILTERS } from "../helpers/types/filters";
+import { PaginateResponse } from "../middlewares/types/PaginateResponse";
 import { OrganizationRequest } from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
-import {PaginateResponse} from "../middlewares/types/PaginateResponse";
-import {OfferCard} from "../helpers/types/card";
-import {buildOfferCard} from "../helpers/card-builder";
+import * as OrganizationService from '../models/services/organization-service';
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -57,6 +58,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
 
 export const candidate = async (req: Request, res: Response): Promise<void> => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals.paginatedData;
+    const organizationNames = await OrganizationService.getAllOrganizations();
 
     /**
      * TODO: get Usertype with token here
@@ -73,5 +75,6 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
         cards: buildOfferCard(content),
         pagination: pagination,
         filters: CANDIDATE_FILTERS,
+        organizationNames: organizationNames.map(organization => organization.name),
     })
 }
