@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("organization-modal");
+    const organizationForm = document.getElementById('organization-form');
     const closeBtn = modal.querySelector(".modal-close");
     const cancelBtn = modal.querySelector(".btn-cancel");
     const form = document.getElementById("organization-form");
@@ -32,12 +33,27 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    const submitOrganizationRequestForm = async (e) => {
+        e.preventDefault();
+        const selectedRadio = modal.querySelector('input[name="organization-action"]:checked');
+
+        if(selectedRadio.value === 'join') {
+
+        } else if(selectedRadio.value === 'create') {
+            const res = await fetch("/api/organizationRequest/", {
+                method: 'POST',
+                body: {
+                    
+                }
+            });
+        }
+    }
+
     closeBtn.addEventListener("click", () => showModal(false));
     cancelBtn.addEventListener("click", () => showModal(false));
     radioJoin.addEventListener("change", updateFormView);
     radioCreate.addEventListener("change", updateFormView);
-
-    // TODO: API call to organization request
+    organizationForm.addEventListener('submit', submitOrganizationRequestForm);
 
     updateFormView();
 });
