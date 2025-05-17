@@ -1,3 +1,5 @@
+<script type="module" src="js/events/create-application-events.js"></script>
+
 <section class="container mt-2">
     <div class="app-card d-flex">
         <aside class="d-flex align-items-start flex-grow-1" data-card-id="{{cardId}}">
@@ -25,7 +27,7 @@
         </aside>
         <aside id="card-button">
             {{#each cardButtons}}
-                <button class="btn {{cssClass}} align-self-end">{{name}}</button>
+                <button class="btn {{cssClass}} align-self-end" data-card-id="{{cardId}}" data-open-modal='create-application'>{{name}}</button>
             {{/each}}
         </aside>
     </div>

@@ -8,7 +8,7 @@
 </article>
 <h3 class="fw-bold card-title">{{jobName}} ({{employmentStatus}})</h3>
 <p class="text-muted">{{headquarters}}</p>
-<button class="btn btn-update mt-3 mb-3">Candidater</button>
+<button class="btn btn-update mt-3 mb-3" data-card-id="{{id}}" data-open-modal='create-application'>Candidater</button>
 <hr>
 <h5 class="fw-bold">Description de l'offre d'emploi</h5>
 <p>{{jobDescription}}</p>
@@ -16,9 +16,9 @@
 <p>{{missions}}</p>
 <h6 class="fw-bold">Liste des pièces demandées:</h6>
 <ul>
-    <li>Landit hendrerit era</li>
-    <li>Artera turpis lec</li>F
-    <li>Is neque tortor</li>
+    {{#each documentsRequired}}
+        <li>{{this}}</li>
+    {{/each}}
 </ul>
 <p><strong>Rythme:</strong> {{workSchedule}}</p>
 <p><strong>Salaire:</strong> {{salaryRange}} {{salaryUnit}} / {{salaryPerPeriod}}</p>

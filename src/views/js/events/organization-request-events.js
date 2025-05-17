@@ -16,11 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", () => showModal(true))
     );
 
-    function showModal(show = true) {
+    const showModal = (show = true) => {
         modal.style.display = show ? "flex" : "none";
     }
 
-    function updateFormView() {
+    const updateFormView = () => {
         if (radioCreate.checked) {
             title.textContent = "Ajouter une organisation";
             createSection.style.display = "block";
