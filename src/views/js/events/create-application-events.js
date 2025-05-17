@@ -16,7 +16,7 @@ document.addEventListener("click", async (event) => {
 const openApplicationModal = async (openModalBtn) => {
     const modalContainer = document.getElementById("job-application-modal");
     if (!openModalBtn || !modalContainer) return;
-
+    
     const offerId = openModalBtn.dataset.cardId;
     try {
         const html = await fetchModalContent(offerId);
