@@ -9,6 +9,37 @@ Livrable du TD 1:
 
 ___
 # How to run project
+## .env file
+This file should be at the root of the project, and you need to specify the data bellow:
+```dotenv
+###############################################
+# THIS FILE IN PRD SHOUNDN'T BE ON GIT        #
+###############################################
+
+# Server infos
+PORT=3000
+
+# Datebase info
+DATABASE_USER=
+DATABASE_PASSWORD=
+DATABASE_HOST=
+DATABASE_NAME=
+
+# JWT secret tokens
+ACCESS_TOKEN_SECRET=
+REFRESH_TOKEN_SECRET=
+
+# Mail sending service
+EMAIL_SERVICE=
+EMAIL_USER=
+EMAIL_PASSWORD=
+
+EMAIL_PLATEFORM=
+
+# Directory where files uploaded by candidates will be stored
+INBOX_DIRECTORY=
+```
+
 ## Set up
 1. Install nodeJS, then download this repository
 2. run this command to install package:
