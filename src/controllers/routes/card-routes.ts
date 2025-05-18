@@ -1,8 +1,8 @@
 import { Router } from "express";
 import {paginateData} from "../../middlewares/pagination";
 import {OfferCard} from "../../helpers/types/card";
-import {detailsOffer, filterOffers} from "../offer-controller";
 import {OfferFilterBuilder} from "../../models/repositories/type/filter-builder";
+import {detailsOffer, filterOffers} from "../card-controller";
 
 const offersRouter: Router = Router();
 
