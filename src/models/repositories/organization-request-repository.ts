@@ -7,6 +7,18 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
     const connection = await connectDatabase();
 
     try {
+        const [rows] = await connection.execute<RowDataPacket[]>(
+            'SELECT label FROM OrganizationType WHERE label = ?',
+            toSQLValues(organization.typeOrganization.toUpperCase())
+        );
+
+        if(rows.length === 0) {
+            await connection.execute<ResultSetHeader>(
+                `INSERT INTO OrganizationType VALUES (?);`,
+                toSQLValues(organization.typeOrganization.toUpperCase())
+            );
+        }
+
         await connection.execute<ResultSetHeader>(
             'INSERT INTO OrganizationRequest (idRecruiter, siren, name, headquarters, typeOrganization, status) VALUES (?, ?, ?, ?, ?, ?)',
             toSQLValues(
@@ -14,7 +26,7 @@ export const insertOrganizationRequest = async (organization: OrganizationReques
                 organization.siren,
                 organization.name,
                 organization.headquarters,
-                organization.typeOrganization,
+                organization.typeOrganization.toUpperCase(),
                 OrganizationRequestStatus.PENDING,
             )
         );

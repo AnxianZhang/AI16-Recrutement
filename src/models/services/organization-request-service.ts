@@ -39,8 +39,8 @@ export const createOrganizationRequest = async (idRecruiter: number, emailRecrui
         }
     };
 
-    EmailService.sendEmail(mailOptions);
     await OrganizationRequestRepository.insertOrganizationRequest(organizationRequest);
+    // EmailService.sendEmail(mailOptions);
 }
 
 export const getAllOrganizationRequests = async () : Promise<(OrganizationRequest & {fullName: string})[]> => {

@@ -79,7 +79,7 @@ export const recruiter = (req: Request, res: Response)=> {
 
 export const candidate = async (req: Request, res: Response): Promise<void> => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals.paginatedData;
-    const organizationNames = await OrganizationService.getAllOrganizations();
+    const organizations = await OrganizationService.getAllOrganizations();
 
     /**
      * TODO: get Usertype with token here
@@ -96,6 +96,9 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
         cards: buildOfferCard(content),
         pagination: pagination,
         filters: CANDIDATE_FILTERS,
-        organizationNames: organizationNames.map(organization => organization.name),
+        organizationDetails: organizations.map(organization => ({
+            name: organization.name,
+            siren: organization.name
+        })),
     })
 }
