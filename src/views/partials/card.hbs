@@ -5,8 +5,8 @@
                 <img src="images/sorbonne_logo.jpg" alt="Logo">
             </div>
             <div class="card-content ms-3">
-                <p class="card-title">{{title}}</p>
-                <p>{{name}}</p>
+                <p class="card-title">{{name}}</p>
+                <p>{{subName}}</p>
 
                 <!--  In f(cardType) provided in cards content -->
                 {{#if (isCardOfferType cardType)}}
@@ -17,9 +17,16 @@
                     <p>{{userStatus}}</p>
                 {{else if (isCardManageOrganizationType cardType)}}
                     <p>{{organisationStatus}}</p>
+                {{else if (isOrganizationOfferCard cardType)}}
+                    <p>status: <u>{{offerStatus}}</u></p>
+                    <p class="text-muted job-published">Publiée il y a {{publishedSince}} jours</p>
                 {{/if}}
             </div>
         </aside>
-        <button class="btn btn-update align-self-end">Candidater</button>
+        <aside id="card-button">
+            {{#each cardButtons}}
+                <button class="btn {{cssClass}} align-self-end">{{name}}</button>
+            {{/each}}
+        </aside>
     </div>
 </section>

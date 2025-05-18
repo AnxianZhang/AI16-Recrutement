@@ -1,10 +1,13 @@
 import { Request, Response } from "express";
-import { sendJsonResponse } from "../helpers/send-json-response";
+import {renderPartialResponse, sendJsonResponse} from "../helpers/send-json-response";
 import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
 import { ErrorMessage, SuccessMessages } from "../helpers/types/http-response/error-message";
 import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-status";
 import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
 import * as OrganizationService from "../models/services/organization-service";
+import {PaginateResponse} from "../middlewares/types/PaginateResponse";
+import {OrganizationOfferCard} from "../helpers/types/card";
+import {buildOrganizationOfferCard} from "../helpers/card-builder";
 
 export const getOrganizationById = async (req: Request, res: Response): Promise<void> => {
     const siren = req.params.siren;
@@ -20,6 +23,14 @@ export const getOrganizationById = async (req: Request, res: Response): Promise<
     } catch (e) {
         sendJsonResponse(res, { ...Ai16Exception.getError(e) });
     }
+}
+
+export const filterOrganizationSpecificOffers = async (req: Request, res: Response): Promise<void> => {
+    const {content, pagination}: PaginateResponse<OrganizationOfferCard> = res.locals?.paginatedData;
+    renderPartialResponse(res, 'card-list', {
+        cards: buildOrganizationOfferCard(content),
+        pagination
+    });
 }
 
 export const getOrganizations = async (req: Request, res: Response): Promise<void> => {

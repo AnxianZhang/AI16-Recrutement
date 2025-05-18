@@ -1,9 +1,3 @@
-enum CardButtonColor {
-    CYAN = ".btn-add",
-    RED = ".btn-remove",
-    YELLOW = ".btn-update",
-}
-
 enum UserCardStatus {
     ACTIVE = "actif",
     INACTIVE = "inactif",
@@ -14,30 +8,35 @@ enum ManageOrganisationCardStatus {
     ACCEPTED = "accepter",
 }
 
+export enum OfferStatus {
+    PUBLISHED = "publiée",
+    NOT_PUBLISHED = "non publiée",
+    EXPIRED = "expirée",
+}
+
 /**
  * To be specified when sending data to front
  */
 export enum CardTypes {
     OFFER = "offer",
     MANAGE_USER = "manageUser",
-    MANAGE_ORGANIZATION = "manageOrganisation"
-}
-
-interface CardButton {
-    name: string,
-    cssClass: CardButtonColor,
+    MANAGE_ORGANIZATION = "manageOrganisation",
+    ORGANIZATION_OFFER_CARD = "organizationOfferCard"
 }
 
 export interface Card {
     cardId: number,
-    title: string,
     name: string,
-    buttons: CardButton[],
+    subName: string,
 }
 
 export interface OfferCard extends Card {
     address: string,
     publishedSince: string,
+}
+
+export interface OrganizationOfferCard extends OfferCard {
+    offerStatus: OfferStatus,
 }
 
 export interface ManageUserCard extends Card {

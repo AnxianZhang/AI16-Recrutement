@@ -3,8 +3,9 @@ import {ApiCall} from "./api-call.js";
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
     ['Mes candidatures', 'TO_BE_SPECIFY'],
-    ['Gérer les utilisateurs', 'TO_BE_SPECIFY'],
+    ['Gérer les utilisateurs', '/api/user'],
     ['Gérer les organisation', 'TO_BE_SPECIFY'],
+    ['Gérer les offres', '/api/organization/offers'],
 ])
 
 const clearCurrentCardDetails = () => {

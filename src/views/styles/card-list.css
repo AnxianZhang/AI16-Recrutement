@@ -47,3 +47,9 @@
 .right-job-card {
     align-self: flex-start;
 }
+
+#cards-container #card-button {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}

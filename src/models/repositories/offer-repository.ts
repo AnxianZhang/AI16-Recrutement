@@ -5,9 +5,9 @@ import { connectDatabase, toSQLValues } from "../configs/database";
 import { JobOfferDetails } from "../entities/organization";
 
 const SELECT_ALL_OFFERS: string = `
-    SELECT JD.jobName                           AS title,
+    SELECT JD.jobName                           AS name,
            DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
-           ORG.name                             AS name,
+           ORG.name                             AS subName,
            ORG.headquarters                     AS address,
            O.jobId                              AS cardId
     FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id

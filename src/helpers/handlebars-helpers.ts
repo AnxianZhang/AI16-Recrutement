@@ -9,6 +9,7 @@ const isAdmin = (role: UserType): boolean => role == UserType.administrator;
 const isCardOfferType = (type: CardTypes): boolean => type === CardTypes.OFFER;
 const isCardManageUserType = (type: CardTypes): boolean => type === CardTypes.MANAGE_USER;
 const isCardManageOrganizationType = (type: CardTypes): boolean => type === CardTypes.MANAGE_ORGANIZATION;
+const isOrganizationOfferCard = (type: CardTypes): boolean => type === CardTypes.ORGANIZATION_OFFER_CARD;
 
 // Pagination
 const isPaginationStart = (page: number): boolean => page === 1;
@@ -44,6 +45,7 @@ export const HandlebarsHelpers = {
     isCardOfferType,
     isCardManageUserType,
     isCardManageOrganizationType,
+    isOrganizationOfferCard,
     equal,
     isPaginationStart,
     isPaginationEnd,
