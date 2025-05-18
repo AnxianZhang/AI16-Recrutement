@@ -39,7 +39,7 @@ export const buildOrganizationOfferCard = (content: Card[]): CardResponse => ({
     ],
 })
 
-export const buildManageUserCard = (content: Card[]) => ({
+export const buildManageUserCard = (content: Card[]): CardResponse => ({
     type: CardTypes.MANAGE_USER,
     contents: content,
     buttons: [
@@ -50,7 +50,8 @@ export const buildManageUserCard = (content: Card[]) => ({
     ]
 })
 
-export const buildManageOrganizationCard = (content: Card[]) => ({
-    type: CardTypes.MANAGE_ORGANIZATION,
-    contents: content,
-})
+// TODO
+// export const buildManageOrganizationCard = (content: Card[]): CardResponse => ({
+//     type: CardTypes.MANAGE_ORGANIZATION,
+//     contents: content,
+// })

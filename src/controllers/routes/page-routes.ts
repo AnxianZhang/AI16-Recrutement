@@ -10,7 +10,7 @@ const route: Router = Router();
 route.get('/', authentication);
 route.get('/registration', registration);
 route.get('/candidate', paginateData<OfferCard>(OfferFilterBuilder), candidate);
-route.get('/manageCandidates', paginateData<ManageUserCard>(ManageUserFilterBuilder), admin);
+route.get('/admin', paginateData<ManageUserCard>(ManageUserFilterBuilder), admin);
 route.get('/recruiter', authenticateToken, paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), recruiter);
 
 export default route;
