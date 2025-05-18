@@ -1,4 +1,4 @@
-export class APICall {
+export class ApiCall {
     static get = async function (URL) {
         return fetch(URL, {
             method: 'GET',
