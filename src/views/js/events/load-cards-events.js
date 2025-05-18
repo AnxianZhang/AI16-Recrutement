@@ -1,9 +1,15 @@
+import {ApiCall} from "./api-call.js";
+
 const pageTitleToApiUrl = new Map([
-    ['Postuler à une offre', '/api/offers'],
+    ['Postuler à une offre', '/api/card/offer'],
     ['Mes candidatures', 'TO_BE_SPECIFY'],
     ['Gérer les utilisateurs', 'TO_BE_SPECIFY'],
     ['Gérer les organisation', 'TO_BE_SPECIFY'],
 ])
+
+const clearCurrentCardDetails = () => {
+    document.querySelector('#content-detail-container').innerHTML = '';
+}
 
 const getAllEnabledFilterParamsData = () => {
     return [...document.querySelectorAll('.filters-form input:checked')].reduce((result, input) => {
@@ -42,17 +48,11 @@ const loadCards = async (data) => {
     if (pageTitleToApiUrl.has(document.title))
         apiToCall = pageTitleToApiUrl.get(document.title);
 
-    const result = await fetch(apiToCall, {
-        method: 'POST',
-        headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-    });
+    const result = await ApiCall.post(apiToCall, data);
 
     document.querySelector('#cards-container').outerHTML = await result.text();
     attachDynamicsEvents();
+    clearCurrentCardDetails();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -83,13 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const cardId = card.dataset.cardId;
         try {
-            const response = await fetch(`/api/offers/details/${cardId}`, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-            });
+            const response = await ApiCall.get(`/api/card/offer/details/${cardId}`)
+
             document.querySelector('#content-detail-container').innerHTML = await response.text();
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
