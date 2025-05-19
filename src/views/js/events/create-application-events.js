@@ -37,7 +37,7 @@ const closeModal = (cancelBtn) => {
 }
 
 const fetchModalContent = async (offerId) => {
-    const response = await ApiCall.get(`/api/card/details/${offerId}/documents`);
+    const response = await ApiCall.get(`/api/card/offer/details/${offerId}/documents`);
     if (!response.ok) throw new Error("Erreur réseau");
     return await response.text();
 }

@@ -80,11 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== Card details =====
     document.addEventListener('click', async function (event) {
         const card = event.target.closest('.app-card > aside');
-        if (!card) return;
+        if (!card || !card.dataset.cardId) return;
 
         const cardId = card.dataset.cardId;
         try {
-            const response = await ApiCall.get(`/api/card/details/${cardId}`)
+            const response = await ApiCall.get(`/api/card/offer/details/${cardId}`)
 
             document.querySelector('#content-detail-container').innerHTML = await response.text();
         } catch (error) {
