@@ -4,6 +4,7 @@ import { ErrorMessage } from '../../helpers/types/http-response/error-message';
 import { HttpError } from "../../helpers/types/http-response/http-status";
 import { OrganizationRequest, OrganizationRequestStatus } from '../entities/organization';
 import * as OrganizationRepository from '../repositories/organization-repository';
+import * as UserRepository from '../repositories/user-repository';
 import * as OrganizationRequestRepository from '../repositories/organization-request-repository';
 import * as EmailService from '../services/email-service';
 import * as OrganizationService from '../services/organization-service';
@@ -76,6 +77,7 @@ export const acceptOrganizationRequest = async (idRequest: number) => {
         organizationRequest.headquarters,
         organizationRequest.typeOrganization,
     );
+    await UserRepository.updateUserToRecruiterByIdPerson(recruiter.idPerson!, organizationRequest.siren)
 
     const mailOptions = {
         to: "ouistitive@gmail.com", // TODO: change to put recruiter's email

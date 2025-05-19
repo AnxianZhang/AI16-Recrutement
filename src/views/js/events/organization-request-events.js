@@ -1,3 +1,5 @@
+import { ApiCall } from "./api-call.js";
+
 document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("organization-modal");
     const organizationForm = document.getElementById('organization-form');
@@ -48,13 +50,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const submitOrganizationRequestForm = async (e) => {
         e.preventDefault();
         const selectedRadio = modal.querySelector('input[name="organization-action"]:checked');
+        const formData = new FormData(organizationForm);
+        const errorMessage = modal.querySelector('#error-message');
+        let response = null;
 
         if (selectedRadio.value === 'join') {
-            const formData = new FormData(organizationForm);
-        } else if (selectedRadio.value === 'create') {
-            const formData = new FormData(organizationForm);
-            const errorMessage = modal.querySelector('#error-message');
+            const select = organizationForm.querySelector('select[name="organization-select"]');
+            const selectedOption = select.options[select.selectedIndex];
+            const siren = selectedOption.dataset.organizationSiren;
 
+            response = await ApiCall.post("/api/joinOrganizationRequest/", { siren });
+        } else if (selectedRadio.value === 'create') {
             const body = {
                 siren: formData.get("Siren"),
                 name: formData.get("Name"),
@@ -68,21 +74,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const response = await fetch("/api/organizationRequest/", {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(body)
-            });
+            response = await ApiCall.post("/api/organizationRequest/", body);
+        }
 
-            if (response.status === 201) {
-                alert("Votre demande a été enregistrée, un email vous sera envoyé une fois validée.");
-                window.location.reload();
-            } else {
-                const result = await response.json();
-                errorMessage.innerHTML = result.description;
-            }
+        if (response.status === 201) {
+            alert("Votre demande a été enregistrée, un email vous sera envoyé une fois validée.");
+            window.location.reload();
+        } else {
+            const result = await response.json();
+            errorMessage.innerHTML = result.description;
         }
     }
 

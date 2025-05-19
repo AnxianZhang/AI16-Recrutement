@@ -98,7 +98,7 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
         filters: CANDIDATE_FILTERS,
         organizationDetails: organizations.map(organization => ({
             name: organization.name,
-            siren: organization.name
+            siren: organization.siren
         })),
     })
 }
