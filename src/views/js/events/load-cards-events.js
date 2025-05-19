@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const cardId = card.dataset.cardId;
         try {
-            const response = await ApiCall.get(`/api/card/offer/details/${cardId}`)
+            const response = await ApiCall.get(`/api/card/details/${cardId}`)
 
             document.querySelector('#content-detail-container').innerHTML = await response.text();
         } catch (error) {

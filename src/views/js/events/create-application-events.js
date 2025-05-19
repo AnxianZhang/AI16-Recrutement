@@ -1,3 +1,5 @@
+import { ApiCall } from "./api-call.js";
+
 document.addEventListener("click", async (event) => {
     const openModalBtn = event.target.closest("[data-open-modal='create-application']");
     const cancelBtn = event.target.closest(".btn-cancel");
@@ -35,7 +37,7 @@ const closeModal = (cancelBtn) => {
 }
 
 const fetchModalContent = async (offerId) => {
-    const response = await fetch(`/api/offers/details/${offerId}/documents`);
+    const response = await ApiCall.get(`/api/card/details/${offerId}/documents`);
     if (!response.ok) throw new Error("Erreur réseau");
     return await response.text();
 }
