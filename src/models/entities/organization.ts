@@ -37,9 +37,9 @@ export interface JobOfferDetails {
     salaryRange: number,
     salaryPerPeriod: string,
     salaryUnit: string,
-    documentsRequired: DocumentRequired[], 
+    requiredDocuments: RequiredDocument[], 
 }
 
-export enum DocumentRequired {
+export enum RequiredDocument {
     'CV', 'Lettre de motivation', 'Carte d\'identité'
 }

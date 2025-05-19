@@ -115,6 +115,14 @@ CREATE TABLE JobApplication
     CONSTRAINT FK_JOB_APPLICATION_PERSON_ID FOREIGN KEY (idPerson) REFERENCES User (idPerson)
 );
 
+CREATE TABLE RequiredDocument (
+    id             INTEGER PRIMARY KEY AUTO_INCREMENT,
+    jobId          INTEGER,
+    documentName   ENUM('CV', 'Lettre de motivation', 'Pièce d''identité') NOT NULL,
+
+    CONSTRAINT FK_OFFER_NUM FOREIGN KEY (jobId) REFERENCES JobDescription (id)
+);
+
 CREATE TABLE Attachment
 (
     attachedFilePath VARCHAR(100),
@@ -227,3 +235,18 @@ VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Associ
 
 INSERT INTO OrganizationRequest
 VALUES (2, 3, 'bahAlorsCaStats', 'Soltan corp v56', 'R*+ rue de Pareto', 'Association', 'PENDING');
+
+INSERT INTO RequiredDocument (jobId, documentName) 
+VALUES
+    (1, 'CV'),
+    (1, 'Lettre de motivation'),
+    (2, 'CV'),
+    (2, 'Pièce d''identité'),
+    (3, 'Lettre de motivation'),
+    (4, 'CV'),
+    (4, 'Lettre de motivation'),
+    (4, 'Pièce d''identité'),
+    (5, 'CV'),
+    (6, 'Lettre de motivation'),
+    (7, 'CV'),
+    (7, 'Lettre de motivation');

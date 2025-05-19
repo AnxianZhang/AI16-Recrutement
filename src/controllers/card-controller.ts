@@ -31,7 +31,7 @@ export const requiredDocumentsOffer = async (req: Request, res: Response): Promi
 
     try {
         const offerDetails: JobOfferDetails = await getJobOfferDetails(cardId);
-        renderPartialResponse(res, 'create-application-modal', { documentsRequired: offerDetails.documentsRequired })
+        renderPartialResponse(res, 'create-application-modal', { requiredDocuments: offerDetails.requiredDocuments })
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
