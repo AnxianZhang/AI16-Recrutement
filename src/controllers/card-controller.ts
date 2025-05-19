@@ -25,3 +25,14 @@ export const detailsOffer = async (req: Request, res: Response): Promise<void> =
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
+
+export const requiredDocumentsOffer = async (req: Request, res: Response): Promise<void> => {
+    const cardId: number = parseInt(req.params.id);
+
+    try {
+        const offerDetails: JobOfferDetails = await getJobOfferDetails(cardId);
+        renderPartialResponse(res, 'create-application-modal', { requiredDocuments: offerDetails.requiredDocuments })
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+}

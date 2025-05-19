@@ -1,0 +1,27 @@
+<script type="module" src="js/events/create-application-events.js"></script>
+
+<div id="create-application-modal">
+    <section class="modal-content">
+        <form id="create-application-form">
+            <header class="modal-header">
+                <p id="modal-title">Ma candidature</p>
+            </header>
+
+            <hr />
+
+            <article class="inputs-modal">
+                {{#each requiredDocuments}}
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div style="min-width: 180px;"><strong>{{this}}</strong></div>
+                        <input type="file" name="{{this}}" />
+                    </div>
+                {{/each}}
+            </article>
+
+            <footer class="modal-footer">
+                <button type="submit" class="btn btn-update">Envoyer ma candidature</button>
+                <button type="button" class="btn btn-add btn-cancel">Annuler</button>
+            </footer>
+        </form>
+    </section>
+</div>

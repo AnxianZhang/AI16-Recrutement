@@ -2,7 +2,7 @@ import { RowDataPacket } from "mysql2";
 import { Pool } from "mysql2/promise";
 import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
 import { connectDatabase, toSQLValues } from "../configs/database";
-import { JobOfferDetails } from "../entities/organization";
+import { RequiredDocument, JobOfferDetails } from "../entities/organization";
 
 const SELECT_ALL_OFFERS: string = `
     SELECT JD.jobName                           AS name,
@@ -77,6 +77,16 @@ export const getJobOfferDetailsById = async (jobId: number): Promise<JobOfferDet
             INNER JOIN organization AS o on j.siren = o.siren
             WHERE j.id = ?;`, toSQLValues(jobId)
         );
+
+        const [documents] = await connection.execute<(RowDataPacket & RequiredDocument)[]>(
+            `
+            SELECT d.documentName
+            FROM jobdescription as j
+            INNER JOIN RequiredDocument AS d ON d.jobId = j.id
+            WHERE d.jobId = ?
+            `, toSQLValues(jobOfferDetails[0].id)
+        );
+        jobOfferDetails[0].requiredDocuments = documents.map(document => document.documentName);
 
     } catch (error) {
         throw error;

@@ -16,7 +16,7 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-.modal-header {
+#organization-modal .modal-content .modal-header, #create-application-modal .modal-content .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -54,7 +54,7 @@
     margin: 20px 0;
 }
 
-.modal-footer {
+.modal-content .modal-footer {
     display: flex;
     justify-content: center;
     gap: 20px;
