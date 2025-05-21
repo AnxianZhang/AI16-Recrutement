@@ -7,20 +7,28 @@ import {sendJsonResponse} from "../helpers/send-json-response";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 
 export const createJoinOrganizationRequest = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
-    const idRecruiter = req.user?.idPerson;
-    const email = req.user?.email;
-
-    if (!idRecruiter || !email) {
+    if(!req.user) {
         sendJsonResponse(res, {
             type: HttpError.NOT_FOUND,
-            description: ErrorMessage.NO_ORGANISATION_FOUND
+            description: ErrorMessage.USER_NOT_FOUND
+        });
+
+        return;
+    }
+
+    const {idPerson, email} = req.user;
+
+    if (!idPerson || !email) {
+        sendJsonResponse(res, {
+            type: HttpError.NOT_FOUND,
+            description: ErrorMessage.USER_NOT_FOUND
         });
 
         return;
     }
 
     try {
-        await JoinOrganizationRequestService.createJoinOrganizationRequest(idRecruiter, email, req.body.siren);
+        await JoinOrganizationRequestService.createJoinOrganizationRequest(idPerson, email, req.body.siren);
 
         sendJsonResponse(res, {
             type: HttpSuccess.CREATED,
