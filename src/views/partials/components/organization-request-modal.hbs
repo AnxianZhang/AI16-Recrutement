@@ -23,18 +23,20 @@
 
             <article class="action-join" id="join-section">
                 <select name="organization-select" class="dropdown">
-                    {{#each organizationNames}}
-                        <option value="{{this}}">{{this}}</option>
+                    {{#each organizationDetails}}
+                        <option data-organization-siren="{{this.siren}}" value="{{this.name}}">{{this.name}}</option>
                     {{/each}}
                 </select>
             </article>
 
             <article class="action-create" id="create-section" style="display: none;">
                 {{>components/large-input type="text" name="Siren" placeholder="SIREN"}}
-                {{>components/large-input type="text" name="Name" placeholder="Organization Name"}}
-                {{>components/large-input type="text" name="Address" placeholder="Headquarters"}}
-                {{>components/large-input type="text" name="Type" placeholder="Association, private company, ..."}}
+                {{>components/large-input type="text" name="Name" placeholder="Nom de l'organisation"}}
+                {{>components/large-input type="text" name="Address" placeholder="Quartier général"}}
+                {{>components/large-input type="text" name="Type" placeholder="Association, SARL, SASU, ..."}}
             </article>
+
+            <div id="error-message" class="mb-3"></div>
 
             <footer class="modal-footer">
                 <button type="submit" class="btn btn-update">Submit</button>

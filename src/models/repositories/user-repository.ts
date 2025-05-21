@@ -1,8 +1,8 @@
-import {ResultSetHeader, RowDataPacket} from 'mysql2';
-import {connectDatabase, toSQLValues} from "../configs/database";
-import {User} from "../entities/user";
-import {Pool} from "mysql2/promise";
-import {EN_VERSION_SORT_FILTERS, FilterGroupMapper, FilterGroupsTitle} from "../../helpers/types/filters";
+import { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { connectDatabase, toSQLValues } from "../configs/database";
+import { User, UserType } from "../entities/user";
+import { Pool } from "mysql2/promise";
+import { EN_VERSION_SORT_FILTERS, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
 
 export const insert = async (user: User): Promise<void> => {
     const connection = await connectDatabase();
@@ -75,7 +75,7 @@ export const getAllUsersWithFiltersQuery = (filters: FilterGroupMapper): string 
     let orderByClause: string = '';
     const orderByFiled: string | undefined = filters[FilterGroupsTitle.SORT]?.entities.pop();
 
-    if (orderByFiled){
+    if (orderByFiled) {
         orderByClause = `ORDER BY ${EN_VERSION_SORT_FILTERS[orderByFiled]}`
         delete filters[FilterGroupsTitle.SORT];
     }
@@ -84,4 +84,17 @@ export const getAllUsersWithFiltersQuery = (filters: FilterGroupMapper): string 
 
 
     return ``;
+}
+
+export const updateUserToRecruiterByIdPerson = async (idPerson: number, siren: string): Promise<void> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.execute<ResultSetHeader>(
+            `UPDATE User SET userType = ?, siren = ? WHERE idPerso = ?`,
+            toSQLValues(UserType.recruiter, siren, idPerson)
+        );
+    } catch (error) {
+        throw error;
+    }
 }
