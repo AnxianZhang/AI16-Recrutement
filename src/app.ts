@@ -13,11 +13,14 @@ import { sendJsonResponse } from "./helpers/send-json-response";
 import { ErrorMessage } from "./helpers/types/http-response/error-message";
 import { HttpError } from "./helpers/types/http-response/http-status";
 import organizationRouter from "./controllers/routes/organization-routes";
+import {configureMorgan} from "./configs/morgan-logger";
 
 const app: Express.Express = Express();
 
 configureHandlebars(app);
+configureMorgan(app);
 
+app.use(express.static(path.join(__dirname, '/views')));
 app.use('/js', express.static(path.join(__dirname, '/views/js')));
 
 app.use(cookieParser()); // possible to sign cookies
@@ -25,8 +28,6 @@ app.use(Express.json());
 app.use(Express.urlencoded({
     extended: true, // all composed objects
 }));
-
-app.use(express.static(path.join(__dirname, '/views')));
 
 app.use('/', layoutRoute);
 
