@@ -1,9 +1,8 @@
-import { UserType } from "../models/entities/user";
 import { CardTypes } from "./types/card";
+import {isAdmin} from "./role-utils";
 
 // General
 const equal = (o: any, oo: any): boolean => o === oo;
-const isAdmin = (role: UserType): boolean => role == UserType.administrator;
 
 // Card
 const isCardOfferType = (type: CardTypes): boolean => type === CardTypes.OFFER;
