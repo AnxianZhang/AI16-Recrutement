@@ -5,20 +5,23 @@ import path from "path";
 import './configs/dotenv';
 import { configureHandlebars } from "./configs/handlebars";
 import authRouter from "./controllers/routes/auth-routes";
-import offersRouter from "./controllers/routes/card-routes";
 import joinOrganizationRequestRouter from "./controllers/routes/join-organization-request-routes";
 import organizationRequestRouter from "./controllers/routes/organization-request-routes";
-import organizationRouter from "./controllers/routes/organization-routes";
 import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
 import { sendJsonResponse } from "./helpers/send-json-response";
 import { ErrorMessage } from "./helpers/types/http-response/error-message";
 import { HttpError } from "./helpers/types/http-response/http-status";
+import organizationRouter from "./controllers/routes/organization-routes";
+import {configureMorgan} from "./configs/morgan-logger";
+import offersRouter from "./controllers/routes/card-routes";
 
 const app: Express.Express = Express();
 
 configureHandlebars(app);
+configureMorgan(app);
 
+app.use(express.static(path.join(__dirname, '/views')));
 app.use('/js', express.static(path.join(__dirname, '/views/js')));
 
 app.use(cookieParser()); // possible to sign cookies
