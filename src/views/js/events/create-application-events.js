@@ -12,7 +12,26 @@ document.addEventListener("click", async (event) => {
         closeModal(cancelBtn);
     }
 
-    // TODO: create job application submit 
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('create-application-form');
+
+        form?.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+            for (const [key, value] of formData.entries()) {
+                console.log(`Fichier pour ${key} :`, value);
+            }
+
+            try {
+                await ApiCall.post('/api/applications', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+                console.log("Formulaire soumis avec succès");
+            } catch (error) {
+                console.error("Erreur lors de l'envoi :", error);
+            }
+        });
+    });
+
 });
 
 const openApplicationModal = async (openModalBtn) => {

@@ -15,6 +15,7 @@ import { HttpError } from "./helpers/types/http-response/http-status";
 import organizationRouter from "./controllers/routes/organization-routes";
 import {configureMorgan} from "./configs/morgan-logger";
 import offersRouter from "./controllers/routes/card-routes";
+import jobApplicationRouter from "./controllers/routes/job-application-routes";
 
 const app: Express.Express = Express();
 
@@ -40,6 +41,7 @@ app.use('/api/card/offer', offersRouter);
 app.use('/api/organizationRequest', organizationRequestRouter);
 app.use('/api/organization', organizationRouter);
 app.use('/api/joinOrganizationRequest', joinOrganizationRequestRouter);
+app.use('/api/jobApplication', jobApplicationRouter);
 
 app.use('*', (req: Request, res: Response, next: NextFunction): void => {
     sendJsonResponse(res, {

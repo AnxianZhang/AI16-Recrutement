@@ -43,3 +43,7 @@ export interface JobOfferDetails {
 export enum RequiredDocument {
     'CV', 'Lettre de motivation', 'Carte d\'identité'
 }
+
+export interface Attachment {
+    
+}
