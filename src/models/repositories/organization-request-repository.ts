@@ -52,6 +52,25 @@ export const getAllOrganizationRequests = async (): Promise<(OrganizationRequest
     return rows;
 }
 
+export const getAllOrganizationRequestsByStatus = async (status: OrganizationRequestStatus): Promise<(OrganizationRequest & {fullName: string})[]>  => {
+    const connection: Pool = await connectDatabase();
+    let rows: (RowDataPacket & OrganizationRequest & {fullName: string} )[] = [];
+
+    try {
+        [rows] = await connection.execute<(RowDataPacket & OrganizationRequest & {fullName: string})[]>(
+            `SELECT O.*, CONCAT(P.firstName, ' ', P.lastName) AS fullName
+             FROM OrganizationRequest O INNER JOIN User U ON O.idRecruiter = U.idPerson
+                                        INNER JOIN Person P ON U.idPerson = P.idPerson
+            WHERE O.status = ?`,
+            toSQLValues(status)
+        )
+    } catch (error){
+        throw error;
+    }
+
+    return rows;
+}
+
 export const getOrganizationRequestsSiren = async (): Promise<string[]> => {
     const connection = await connectDatabase();
     let rows: (RowDataPacket & { siren: string })[] = [];

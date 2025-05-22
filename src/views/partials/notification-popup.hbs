@@ -1,16 +1,28 @@
+<script type="module" src="js/events/notification-popup-events.js"></script>
+
 <div id="notification-container" class="container mt-4 shadow">
     <section class="flex-column">
         <h5 class="fw-bold fst-italic">Notifications</h5>
         {{#each notifs}}
-            <div class="notification-card">
+            <div data-request-id="{{idRequest}}" class="notification-card">
                 <p class="fst-italic mt-2">Le recruteur <strong>{{idRecruiter}}: {{fullName}}</strong> veut ajouter
                     l'organisation
                     <strong>{{name}}</strong> avec pour siren <strong>{{siren}}</strong> à l'adresse:
                     <strong>{{headquarters}}</strong>.
                 </p>
                 <footer class="modal-footer gap-2">
-                    <button class="btn btn-add">Accepter</button>
-                    <button class="btn btn-remove">Refuser</button>
+                    {{#if (isOrganizationRequestStatusPending status)}}
+                        <button class="btn btn-add">Accepter</button>
+                        <button class="btn btn-remove">Refuser</button>
+                    {{else}}
+                        <span class="fst-italic">
+                            {{#if (isOrganizationRequestStatusAccepted status)}}
+                                <p class="text-success">Demande acceptée</p>
+                            {{else}}
+                                <p class="text-danger">Demande refusée</p>
+                            {{/if}}
+                        </span>
+                    {{/if}}
                 </footer>
             </div>
         {{/each}}
