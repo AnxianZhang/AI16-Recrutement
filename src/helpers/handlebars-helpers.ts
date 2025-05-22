@@ -1,10 +1,8 @@
-import { OrganizationRequest, OrganizationRequestStatus } from "../models/entities/organization";
-import { UserType } from "../models/entities/user";
+import { OrganizationRequestStatus } from "../models/entities/organization";
 import { CardTypes } from "./types/card";
 
 // General
 const equal = (o: any, oo: any): boolean => o === oo;
-const isAdmin = (role: UserType): boolean => role == UserType.administrator;
 
 // Card
 const isCardOfferType = (type: CardTypes): boolean => type === CardTypes.OFFER;
@@ -47,7 +45,6 @@ const forPaginationHelper = (page: number, maxPage: number, limit: number, html:
 
 
 export const HandlebarsHelpers = {
-    isAdmin,
     isCardOfferType,
     isCardManageUserType,
     isCardManageOrganizationType,

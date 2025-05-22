@@ -1,12 +1,14 @@
 import {CookieOptions, NextFunction, Request, Response} from "express";
-import { UserEssentialData } from "../models/entities/user";
+import {UserEssentialData, UserType} from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import * as AuthService from "../models/services/auth-service";
 import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-status";
-import { sendJsonResponse } from "../helpers/send-json-response";
+import {sendJsonResponse} from "../helpers/send-json-response";
 import { SuccessMessages, ErrorMessage } from "../helpers/types/http-response/error-message";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
+import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
+import {getUrlByRole} from "../helpers/url-by-role";
 
 const cookieOptions: CookieOptions = {
     httpOnly: true,  // protect to XSS
@@ -49,15 +51,17 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
         sendJsonResponse(res, {
             type: HttpSuccess.CREATED,
-            description: SuccessMessages.LOGIN
+            description: SuccessMessages.LOGIN,
+            contents: {
+                url: getUrlByRole(userType),
+            }
         });
-
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
-export const logout = async (req: Request, res: Response): Promise<void> => {
+export const logout = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     try {
         const refreshToken = req.cookies?.refreshToken;
         const accessToken = req.cookies?.accessToken;
@@ -71,10 +75,14 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
         }
 
         // TODO: to be tested in front
-        res.clearCookie('accessToken').clearCookie('refreshToken');
+        res.clearCookie('accessToken').clearCookie('refreshToken')
+
         sendJsonResponse(res, {
             type: HttpSuccess.OK,
-            description: SuccessMessages.DISCONNECT
+            description: SuccessMessages.LOGIN,
+            contents: {
+                url: `/`,
+            }
         });
 
     } catch (e) {

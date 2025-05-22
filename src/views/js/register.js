@@ -27,7 +27,7 @@ window.addEventListener("load", (event) => {
             const loginResult = await login(formData.get("email"), formData.get("password"));
 
             if (loginResult.type.status === 201) {
-                window.location.href = '/candidate';
+                window.location.href = loginResult.contents.url;
             }
         }
     });

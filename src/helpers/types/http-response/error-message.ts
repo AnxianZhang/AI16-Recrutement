@@ -14,6 +14,7 @@ export enum ErrorMessage {
     IS_NOT_RECRUITER = "User is not a recruiter",
     IS_NOT_ADMIN = "User is not an administrator",
     USER_NOT_FOUND = "User not found",
+    INCORRECT_ROLE = "You don't have the permission to access to this end-point",
 
     OFFERS_ERROR = "Error was triggered",
 

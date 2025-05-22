@@ -5,8 +5,8 @@ export enum UserType {
 }
 
 export enum UserStatus {
-    active = 'active',
-    inactive = 'inactive'
+    active = 'actif',
+    inactive = 'inactif'
 }
 
 export interface UserEssentialData {
