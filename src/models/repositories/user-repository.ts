@@ -14,10 +14,11 @@ export const insert = async (user: User): Promise<void> => {
         );
         const personId = personResult.insertId;
 
-        await connection.execute<ResultSetHeader>(
+        const t = await connection.execute<ResultSetHeader>(
             'INSERT INTO User (idPerson, email, password, createdAt, status, userType, siren) VALUES (?, ?, ?, ?, ?, ?, ?)',
             toSQLValues(personId, user.email, user.password, user.createdAt, user.status, user.userType, user.siren)
         );
+        t;
     } catch (error) {
         console.error(error);
     }
@@ -91,7 +92,7 @@ export const updateUserToRecruiterByIdPerson = async (idPerson: number, siren: s
 
     try {
         await connection.execute<ResultSetHeader>(
-            `UPDATE User SET userType = ?, siren = ? WHERE idPerso = ?`,
+            `UPDATE User SET userType = ?, siren = ? WHERE idPerson = ?`,
             toSQLValues(UserType.recruiter, siren, idPerson)
         );
     } catch (error) {

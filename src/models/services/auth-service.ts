@@ -57,6 +57,6 @@ export const login = async (email: string, password: string): Promise<User> => {
 
 const isPasswordValid = (password: string): boolean => {
     // Check if password contains upper and lowercase characters, number and special character
-    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/;
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/;
     return regex.test(password) && password.length >= 12;
 }
