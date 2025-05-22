@@ -20,5 +20,14 @@ export class ApiCall {
         });
     }
 
+    static delete = async function (URL) {
+        return fetch(URL, {
+            method: 'DELETE',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+        });
+    }
 }
 
