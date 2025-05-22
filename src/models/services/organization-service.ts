@@ -32,7 +32,15 @@ export const getAllOrganizations = async (): Promise<Organization[]> => {
 }
 
 export const createOrganization = async (name: string, siren: string, headquarters: string, typeOrganization: string): Promise<void> => {
+    const organization = await OrganizationRepository.getOrganizationBySiren(siren);
+    if (organization) {
+        throw new Ai16Exception({
+            type: HttpError.NOT_FOUND,
+            description: 'SIREN already exists'
+        });
+    }
     
+    await OrganizationRepository.createOrganization(name, siren, headquarters, typeOrganization);
 }
 
 export const updateOrganizationBySiren = async (

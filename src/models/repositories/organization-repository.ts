@@ -81,3 +81,18 @@ export const deleteOrganizationBySiren = async (siren: string): Promise<void> =>
         return undefined;
     }
 };
+
+export const createOrganization = async (name: string, siren: string, headquarters: string, typeOrganization: string) => {
+    try {
+        const connection: Pool = await connectDatabase();
+        await connection.execute(
+            `
+            INSERT INTO Organization(name, siren, headquarters, typeOrganization) VALUES (?, ?, ?, ?);
+            `,
+            toSQLValues(name, siren, headquarters, typeOrganization)
+        );
+        return;
+    } catch (error) {
+        console.error(error);
+    }
+}

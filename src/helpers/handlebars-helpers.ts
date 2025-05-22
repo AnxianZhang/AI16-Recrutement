@@ -1,3 +1,4 @@
+import { OrganizationRequest, OrganizationRequestStatus } from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
 import { CardTypes } from "./types/card";
 
@@ -10,6 +11,11 @@ const isCardOfferType = (type: CardTypes): boolean => type === CardTypes.OFFER;
 const isCardManageUserType = (type: CardTypes): boolean => type === CardTypes.MANAGE_USER;
 const isCardManageOrganizationType = (type: CardTypes): boolean => type === CardTypes.MANAGE_ORGANIZATION;
 const isOrganizationOfferCard = (type: CardTypes): boolean => type === CardTypes.ORGANIZATION_OFFER_CARD;
+
+// Organization Request
+const isOrganizationRequestStatusPending = (or: OrganizationRequestStatus): boolean => or === OrganizationRequestStatus.PENDING;
+const isOrganizationRequestStatusAccepted = (or: OrganizationRequestStatus): boolean => or === OrganizationRequestStatus.ACCEPTED;
+const isOrganizationRequestStatusRejected = (or: OrganizationRequestStatus): boolean => or === OrganizationRequestStatus.REJECTED;
 
 // Pagination
 const isPaginationStart = (page: number): boolean => page === 1;
@@ -45,6 +51,9 @@ export const HandlebarsHelpers = {
     isCardOfferType,
     isCardManageUserType,
     isCardManageOrganizationType,
+    isOrganizationRequestStatusPending,
+    isOrganizationRequestStatusAccepted,
+    isOrganizationRequestStatusRejected,
     isOrganizationOfferCard,
     equal,
     isPaginationStart,

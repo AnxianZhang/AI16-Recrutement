@@ -48,6 +48,10 @@ export const getAllOrganizationRequests = async () : Promise<(OrganizationReques
     return await OrganizationRequestRepository.getAllOrganizationRequests();
 }
 
+export const getAllPendingOrganizationRequests = async () : Promise<(OrganizationRequest & {fullName: string})[]> => {
+    return await OrganizationRequestRepository.getAllOrganizationRequestsByStatus(OrganizationRequestStatus.PENDING);
+}
+
 export const getOrganizationRequestById = async(idRequest: number) => {
     const organizationRequest = await OrganizationRequestRepository.getOrganizationRequestById(idRequest);
     if(!organizationRequest) {

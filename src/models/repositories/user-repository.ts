@@ -91,7 +91,7 @@ export const updateUserToRecruiterByIdPerson = async (idPerson: number, siren: s
 
     try {
         await connection.execute<ResultSetHeader>(
-            `UPDATE User SET userType = ?, siren = ? WHERE idPerso = ?`,
+            `UPDATE User SET userType = ?, siren = ? WHERE idPerson = ?`,
             toSQLValues(UserType.recruiter, siren, idPerson)
         );
     } catch (error) {
