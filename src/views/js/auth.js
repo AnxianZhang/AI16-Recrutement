@@ -15,7 +15,7 @@ window.addEventListener("load", (event) => {
         }
 
         if (result.type.status === 201) {
-            window.location.href = "/candidate";
+            window.location.href = result.contents.url;
         }
     });
 });

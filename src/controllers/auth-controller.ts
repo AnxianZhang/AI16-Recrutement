@@ -1,5 +1,5 @@
 import {CookieOptions, NextFunction, Request, Response} from "express";
-import { UserEssentialData } from "../models/entities/user";
+import {UserEssentialData, UserType} from "../models/entities/user";
 import jwt from "jsonwebtoken";
 import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
 import * as AuthService from "../models/services/auth-service";
@@ -7,6 +7,7 @@ import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-stat
 import { sendJsonResponse } from "../helpers/send-json-response";
 import { SuccessMessages, ErrorMessage } from "../helpers/types/http-response/error-message";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
+import {isAdmin, isCandidate, isRecruiter} from "../helpers/role-utils";
 
 const cookieOptions: CookieOptions = {
     httpOnly: true,  // protect to XSS
@@ -14,6 +15,14 @@ const cookieOptions: CookieOptions = {
     //secure: true,    // use HTTPS, and only accessible in HTTPS
     //path: '/api/user/auth/refresh', // the cookie will be sent to this path
 };
+
+const getUrlByRole = (userType: UserType): string => {
+    if (isAdmin(userType))
+        return '/admin';
+    else if (isRecruiter(userType))
+        return '/recruiter';
+    return '/candidate';
+}
 
 const generateNewAccessToken = (user: UserEssentialData) => {
     return jwt.sign(user, ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
@@ -49,9 +58,11 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
         sendJsonResponse(res, {
             type: HttpSuccess.CREATED,
-            description: SuccessMessages.LOGIN
+            description: SuccessMessages.LOGIN,
+            contents: {
+                url: getUrlByRole(userType),
+            }
         });
-
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }

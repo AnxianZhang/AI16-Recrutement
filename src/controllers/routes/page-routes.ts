@@ -1,16 +1,22 @@
-import { Router } from "express";
+import {Router} from "express";
 import {admin, authentication, candidate, recruiter, registration} from "../page-controller";
 import {paginateData} from "../../middlewares/pagination";
 import {ManageUserCard, OfferCard, OrganizationOfferCard} from "../../helpers/types/card";
-import {OfferFilterBuilder, ManageUserFilterBuilder, OrganizationFilterBuilder} from "../../models/repositories/type/filter-builder";
+import {
+    ManageUserFilterBuilder,
+    OfferFilterBuilder,
+    OrganizationFilterBuilder
+} from "../../models/repositories/type/filter-builder";
 import {authenticateToken} from "../../middlewares/authenticate-token";
+import {checkUserRole} from "../../models/middlewares/check-user-authorities";
+import {UserType} from "../../models/entities/user";
 
 const route: Router = Router();
 
 route.get('/', authentication);
 route.get('/registration', registration);
-route.get('/candidate', paginateData<OfferCard>(OfferFilterBuilder), candidate);
-route.get('/admin', paginateData<ManageUserCard>(ManageUserFilterBuilder), admin);
-route.get('/recruiter', authenticateToken, paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), recruiter);
+route.get('/candidate', authenticateToken, paginateData<OfferCard>(OfferFilterBuilder), candidate);
+route.get('/admin', authenticateToken, checkUserRole(UserType.administrator), paginateData<ManageUserCard>(ManageUserFilterBuilder), admin);
+route.get('/recruiter', authenticateToken, checkUserRole(UserType.recruiter), paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), recruiter);
 
 export default route;

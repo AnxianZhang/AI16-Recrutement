@@ -3,28 +3,18 @@ import {AuthenticateTokenRequest} from "../../middlewares/types/authentificate-t
 import {HttpError} from "../../helpers/types/http-response/http-status";
 import {ErrorMessage} from "../../helpers/types/http-response/error-message";
 import {sendJsonResponse} from "../../helpers/send-json-response";
-import {isAdmin, isRecruiter} from "../../helpers/role-utils";
+import {UserType} from "../entities/user";
 
-export const checkUserIsRecruiterOrAdmin = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
-    if(!req.user || (!isRecruiter(req.user.userType) && !isAdmin(req.user.userType))) {
-        sendJsonResponse(res, {
-            type: HttpError.UNAUTHORISED,
-            description: ErrorMessage.IS_NOT_RECRUITER
-        });
-        return;
+export const checkUserRole = (...roles : UserType[]) => {
+    return (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
+        if(!req.user || !roles.includes(req.user.userType)) {
+            sendJsonResponse(res, {
+                type: HttpError.UNAUTHORISED,
+                description: ErrorMessage.INCORRECT_ROLE,
+            });
+            return;
+        }
+
+        next();
     }
-
-    next();
-};
-
-export const checkUserIsAdmin = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
-    if(!req.user || !isAdmin(req.user.userType)) {
-        sendJsonResponse(res, {
-            type: HttpError.UNAUTHORISED,
-            description: ErrorMessage.IS_NOT_ADMIN
-        });
-        return;
-    }
-
-    next();
 }
