@@ -19,6 +19,9 @@ export enum ErrorMessage {
     OFFERS_ERROR = "Error was triggered",
 
     UNKNOWN_ERROR_TRIGGERED = "An unknown error was triggered",
+
+    JOB_DETAILS_NOT_FOUND = "Job details not found",
+    JOB_APPLICATION_ALREADY_EXISTS = "Job application already exists",
 }
 
 export enum SuccessMessages {
@@ -28,7 +31,10 @@ export enum SuccessMessages {
     ORGANISATION_REJECTED = "Organisation successfully rejected",
     LOGIN = "Successfully logged in",
     TOKEN_REFRESH = "Token is now refreshed",
-
+    
     // Offers
     OFFERS_FILTERED = "Successfully filtered offers",
+    
+    // Job applications
+    JOB_APPLICATION_CREATED = "Job application successfully created"
 }

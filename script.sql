@@ -140,7 +140,7 @@ CREATE TABLE Attachment
     offerNum         INTEGER NOT NULL,
     idPerson         INTEGER NOT NULL,
 
-    PRIMARY KEY (offerNum, idPerson),
+    PRIMARY KEY (attachedFilePath, offerNum, idPerson),
     CONSTRAINT FK_ATTACHMENT_OFFER_NUM FOREIGN KEY (offerNum) REFERENCES Offer (num),
     CONSTRAINT FK_ATTACHMENT_PERSON_ID FOREIGN KEY (idPerson) REFERENCES User (idPerson)
 );

@@ -9,14 +9,19 @@ export class ApiCall {
         });
     }
 
-    static post = async function (URL, data) {
+    static post = async function (URL, data, contentType = 'application/json') {
+        const headers = { 'Accept': 'application/json' };
+
+        if (contentType) {
+            headers['Content-Type'] = contentType;
+        }
+
+        const body = contentType === 'application/json' ? JSON.stringify(data) : data;
+
         return fetch(URL, {
             method: 'POST',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
+            headers,
+            body
         });
     }
 
