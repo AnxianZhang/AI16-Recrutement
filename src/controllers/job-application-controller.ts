@@ -22,7 +22,7 @@ export const createJobApplication = async (req: AuthenticateTokenRequest, res: R
         await JobApplicationService.createJobApplication(userId, idOffer, filePaths);
 
         sendJsonResponse(res, {
-            type: HttpSuccess.NO_CONTENT,
+            type: HttpSuccess.CREATED,
             description: SuccessMessages.JOB_APPLICATION_CREATED,
             contents: {},
         });

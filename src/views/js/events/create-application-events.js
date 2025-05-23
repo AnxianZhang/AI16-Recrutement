@@ -50,23 +50,24 @@ const setupApplicationFormSubmission = (offerId) => {
         event.preventDefault();
 
         const formData = new FormData(form);
-
-        const fileInputs = form.querySelectorAll('input[type="file"]');
-        fileInputs.forEach(input => {
-            const files = input.files;
-            if (files.length > 0) {
-                for (let i = 0; i < files.length; i++) {
-                    formData.append('files', files[i]);
-                }
-            }
-        });
+        const errorMessage = document.getElementById("error-message-application-modal");
+        errorMessage.textContent = '';
 
         try {
-            await ApiCall.post(`/api/jobApplications/${offerId}`, formData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
+            const response = await ApiCall.post(`/api/jobApplication/${offerId}`, formData, null);
+            const result = await response.json();
+
+            if (result.type && result.type.status >= 400) {
+                errorMessage.textContent = result.description;
+            } else {
+                alert(result.description);
+                errorMessage.textContent = '';
+            }
         } catch (error) {
-            console.error("Erreur lors de l'envoi :", error);
+            console.log(error);
+            errorMessage.textContent = "Erreur réseau ou serveur";
+            errorMessage.style.color = "red";
         }
     });
+
 };

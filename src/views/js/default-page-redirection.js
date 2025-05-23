@@ -9,5 +9,4 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.location.href = result.contents.url;
         }
     }
-    console.log('dd');
 });
