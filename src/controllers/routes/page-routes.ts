@@ -1,5 +1,5 @@
 import {Router} from "express";
-import {admin, authentication, candidate, recruiter, registration} from "../page-controller";
+import {admin, authentication, candidate, myJobApplications, recruiter, registration} from "../page-controller";
 import {paginateData} from "../../middlewares/pagination";
 import {ManageUserCard, OfferCard, OrganizationOfferCard} from "../../helpers/types/card";
 import {
@@ -18,6 +18,7 @@ route.get('/', authentication);
 route.get('/defaultRedirection', defaultPageRedirection);
 route.get('/registration', registration);
 route.get('/candidate', authenticateToken, paginateData<OfferCard>(OfferFilterBuilder), candidate);
+route.get('/myJobApplications', authenticateToken, paginateData<OfferCard>(OfferFilterBuilder), myJobApplications);
 route.get('/admin', authenticateToken, checkUserRole(UserType.administrator), paginateData<ManageUserCard>(ManageUserFilterBuilder), admin);
 route.get('/recruiter', authenticateToken, checkUserRole(UserType.recruiter), paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), recruiter);
 

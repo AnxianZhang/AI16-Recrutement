@@ -102,3 +102,29 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
         })),
     })
 }
+
+export const myJobApplications = async (req: Request, res: Response): Promise<void> => {
+    const {content, pagination}: PaginateResponse<OfferCard> = res.locals.paginatedData;
+    const organizations = await OrganizationService.getAllOrganizations();
+
+    /**
+     * TODO: get Usertype with token here
+     *       make offer with pagination
+     * */
+    res.render('users', {
+        role: UserType.candidate,
+        pageTitle: "Mes candidatures",
+        navTitles: [
+            'Postuler à une offre',
+            'Mes candidatures',
+            'Devenir recruteur'
+        ],
+        cards: buildOfferCard(content),
+        pagination: pagination,
+        filters: CANDIDATE_FILTERS,
+        organizationDetails: organizations.map(organization => ({
+            name: organization.name,
+            siren: organization.siren
+        })),
+    })
+}
