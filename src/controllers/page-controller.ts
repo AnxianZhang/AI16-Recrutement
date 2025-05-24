@@ -1,12 +1,12 @@
 import { Request, Response } from "express";
+import { buildManageUserCard, buildOfferCard, buildOrganizationOfferCard } from "../helpers/card-builder";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
-import {CANDIDATE_FILTERS, MANAGE_OFFER_FILTERS, MANAGE_USER_FILTERS} from "../helpers/types/filters";
+import { ManageUserCard, OfferCard } from "../helpers/types/card";
+import { CANDIDATE_FILTERS, MANAGE_OFFER_FILTERS, MANAGE_USER_FILTERS } from "../helpers/types/filters";
 import { PaginateResponse } from "../middlewares/types/PaginateResponse";
 import { OrganizationRequest } from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
-import {ManageUserCard, OfferCard} from "../helpers/types/card";
-import {buildManageUserCard, buildOfferCard, buildOrganizationOfferCard} from "../helpers/card-builder";
 import * as OrganizationService from '../models/services/organization-service';
 
 export const authentication = (req: Request, res: Response): void => {
@@ -49,9 +49,9 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
         role: UserType.administrator,
         pageTitle: 'Gérer les utilisateurs',
         navTitles: [
-            'Gérer les utilisateurs',
-            'Gérer les organisation',
-            'Devenir recruteur'
+            { name: 'Gérer les utilisateurs', url: '#' },
+            { name: 'Gérer les organisation', url: '#' },
+            { name: 'Devenir recruteur', url: '#' },
         ],
         cards: buildManageUserCard(content),
         pagination: pagination,
@@ -67,9 +67,9 @@ export const recruiter = (req: Request, res: Response)=> {
         role: UserType.recruiter,
         pageTitle: 'Gérer les offres',
         navTitles: [
-            'Gérer les offres',
-            'Voir les candidatures',
-            'Candidater'
+            { name: 'Gérer les offres', url: '#' },
+            { name: 'Voir les candidatures', url: '#' },
+            { name: 'Candidater', url: '#' },
         ],
         cards: buildOrganizationOfferCard(content),
         pagination: pagination,
@@ -89,9 +89,9 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
         role: UserType.candidate,
         pageTitle: "Postuler à une offre",
         navTitles: [
-            'Postuler à une offre',
-            'Mes candidatures',
-            'Devenir recruteur'
+            { name: 'Postuler à une offre', url: '#' },
+            { name: 'Mes candidatures', url: '/myJobApplications' },
+            { name: 'Devenir recruteur', url: '#' },
         ],
         cards: buildOfferCard(content),
         pagination: pagination,
@@ -115,9 +115,9 @@ export const myJobApplications = async (req: Request, res: Response): Promise<vo
         role: UserType.candidate,
         pageTitle: "Mes candidatures",
         navTitles: [
-            'Postuler à une offre',
-            'Mes candidatures',
-            'Devenir recruteur'
+            { name: 'Postuler à une offre', url: '#' },
+            { name: 'Mes candidatures', url: '/myJobApplications' },
+            { name: 'Devenir recruteur', url: '#' },
         ],
         cards: buildOfferCard(content),
         pagination: pagination,

@@ -5,14 +5,14 @@
         <div class="container-fluid collapse navbar-collapse justify-content-between">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="#">{{navTitles.[0]}}</a>
+                    <a class="nav-link" href="{{navTitles.[0].url}}">{{navTitles.[0].name}}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">{{navTitles.[1]}}</a>
+                    <a class="nav-link" href="{{navTitles.[1].url}}">{{navTitles.[1].name}}</a>
                 </li>
             </ul>
             <aside class="d-flex align-items-center gap-2">
-                <button class="btn btn-add" data-open-modal="organization">{{navTitles.[2]}}</button>
+                <button class="btn btn-add" data-open-modal="organization">{{navTitles.[2].name}}</button>
                 <button class="btn btn-remove" id="logout-btn">Se déconnecter</button>
                 {{#if (isAdmin role)}}
                     <button class="btn mx-1" id="notification-button">

@@ -1,7 +1,7 @@
-import {EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle} from "../../../helpers/types/filters";
+import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle } from "../../../helpers/types/filters";
 
-import {PaginateQuery} from "./paginate-query";
-import {UserEssentialData} from "../../entities/user";
+import { PaginateQuery } from "./paginate-query";
+import { UserEssentialData } from "../../entities/user";
 
 export type FilterBuilderConstructor = new (filterGroupMapper: FilterGroupMapper, user?: UserEssentialData) => FilterBuilder;
 
@@ -63,7 +63,7 @@ export class OfferFilterBuilder extends FilterBuilder {
         }
 
         if (group === FilterGroupsTitle.SALARY_BANDS_MONTHS) {
-            const ranges: string [] = filter.entities.map((range: string) => {
+            const ranges: string[] = filter.entities.map((range: string) => {
                 const [min, max]: number[] = range.split('-').map(num => Number(num.trim()));
                 this.sqlQueryParams.push(min, max);
                 return `(JD.salaryRange BETWEEN ? AND ?)`;
@@ -136,7 +136,37 @@ export class OrganizationFilterBuilder extends OfferFilterBuilder {
     }
 
     protected override constructWhereClause(group: string, filter: Filter): string {
-        const offerWhereClause : string = super.constructWhereClause(group, filter);
+        const offerWhereClause: string = super.constructWhereClause(group, filter);
+
+        if (group === FilterGroupsTitle.OFFER_STATUS) {
+            const placeholders: string = filter.entities.map((): string => '?').join(', ');
+            this.sqlQueryParams.push(...filter.entities);
+            return `(O.status IN (${placeholders}))`;
+        }
+
+        if (offerWhereClause)
+            return offerWhereClause;
+
+        return '';
+    }
+
+    override buildSqlStatement(): PaginateQuery {
+        const data: PaginateQuery = super.buildSqlStatement();
+
+        if (this.user?.idPerson)
+            data.params.unshift(this.user.idPerson);
+
+        return data;
+    }
+}
+
+export class OfferCandidateFilterBuilder extends OfferFilterBuilder {
+    protected override defaultQuery(): string {
+        return super.defaultQuery() + ' AND idPerson = ?'
+    }
+
+    protected override constructWhereClause(group: string, filter: Filter): string {
+        const offerWhereClause: string = super.constructWhereClause(group, filter);
 
         if (group === FilterGroupsTitle.OFFER_STATUS) {
             const placeholders: string = filter.entities.map((): string => '?').join(', ');
