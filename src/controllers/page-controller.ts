@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { buildManageUserCard, buildOfferCard, buildOrganizationOfferCard } from "../helpers/card-builder";
+import { buildManageUserCard, buildMyJobApplicationCard, buildOfferCard, buildOrganizationOfferCard } from "../helpers/card-builder";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
 import { ManageUserCard, OfferCard } from "../helpers/types/card";
 import { CANDIDATE_FILTERS, MANAGE_OFFER_FILTERS, MANAGE_USER_FILTERS } from "../helpers/types/filters";
@@ -115,11 +115,11 @@ export const myJobApplications = async (req: Request, res: Response): Promise<vo
         role: UserType.candidate,
         pageTitle: "Mes candidatures",
         navTitles: [
-            { name: 'Postuler à une offre', url: '#' },
+            { name: 'Postuler à une offre', url: '/candidate' },
             { name: 'Mes candidatures', url: '/myJobApplications' },
             { name: 'Devenir recruteur', url: '#' },
         ],
-        cards: buildOfferCard(content),
+        cards: buildMyJobApplicationCard(content),
         pagination: pagination,
         filters: CANDIDATE_FILTERS,
         organizationDetails: organizations.map(organization => ({

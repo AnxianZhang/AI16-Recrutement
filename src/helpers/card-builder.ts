@@ -14,15 +14,29 @@ interface CardButton {
 interface CardResponse {
     type: CardTypes,
     contents: Card[],
+    apiClick?: string,
     buttons: CardButton[]
 }
 
 export const buildOfferCard = (content: Card[]): CardResponse => ({
     type: CardTypes.OFFER,
     contents: content,
+    apiClick: "/api/card/offer/details/__CARD_ID__",
     buttons: [
         {
             name: "Candidater",
+            cssClass: CardButtonColor.YELLOW,
+        }
+    ],
+})
+
+export const buildMyJobApplicationCard = (content: Card[]): CardResponse => ({
+    type: CardTypes.OFFER,
+    contents: content,
+    apiClick: "/api/card/offer/details/__CARD_ID__/application",
+    buttons: [
+        {
+            name: "Visualiser",
             cssClass: CardButtonColor.YELLOW,
         }
     ],

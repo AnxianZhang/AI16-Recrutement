@@ -3,6 +3,7 @@ import { Pool } from "mysql2/promise";
 import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
 import { connectDatabase, toSQLValues } from "../configs/database";
 import { RequiredDocument, JobOfferDetails } from "../entities/organization";
+import fs from 'fs';
 
 const SELECT_ALL_OFFERS: string = `
     SELECT JD.jobName                           AS name,
@@ -50,6 +51,26 @@ export const getAllOffersWithFiltersQuery = (filters: FilterGroupMapper): { quer
         query: `${SELECT_ALL_OFFERS} ${whereCondition} ${orderByClause}`,
         params
     }
+}
+
+export const getJobRequiredDocumentById = async (jobId: number): Promise<RequiredDocument[]> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        const [documents] = await connection.execute<(RowDataPacket & RequiredDocument)[]>(
+            `
+            SELECT d.documentName
+            FROM jobdescription as j
+            INNER JOIN RequiredDocument AS d ON d.jobId = j.id
+            WHERE d.jobId = ?
+            `, toSQLValues(jobId)
+        );
+
+        return documents.map(document => document.documentName);
+    } catch (error) {
+        throw error;
+    }
+    
 }
 
 export const getJobOfferDetailsById = async (jobId: number): Promise<JobOfferDetails | undefined> => {

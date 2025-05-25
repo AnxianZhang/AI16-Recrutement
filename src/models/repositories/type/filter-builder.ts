@@ -162,7 +162,16 @@ export class OrganizationFilterBuilder extends OfferFilterBuilder {
 
 export class OfferCandidateFilterBuilder extends OfferFilterBuilder {
     protected override defaultQuery(): string {
-        return super.defaultQuery() + ' AND idPerson = ?'
+        return `SELECT DISTINCT JD.jobName                           AS name,
+                   DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
+                   ORG.name                             AS subName,
+                   ORG.headquarters                     AS address,
+                   O.jobId                              AS cardId
+            FROM Offer O
+                     INNER JOIN jobdescription JD ON O.jobId = JD.id
+                     INNER JOIN organization ORG ON JD.siren = ORG.siren
+                     INNER JOIN attachment ATT ON ATT.offerNum = O.num
+            WHERE O.publishedDate IS NOT NULL AND ATT.idPerson = ?`;
     }
 
     protected override constructWhereClause(group: string, filter: Filter): string {

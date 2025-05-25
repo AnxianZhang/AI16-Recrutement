@@ -83,8 +83,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!card || !card.dataset.cardId) return;
 
         const cardId = card.dataset.cardId;
+        const apiCall = card.dataset.apiClick.replace('__CARD_ID__', cardId);
         try {
-            const response = await ApiCall.get(`/api/card/offer/details/${cardId}`)
+            const response = await ApiCall.get(apiCall);
 
             document.querySelector('#content-detail-container').innerHTML = await response.text();
         } catch (error) {
