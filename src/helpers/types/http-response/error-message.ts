@@ -17,6 +17,7 @@ export enum ErrorMessage {
     INCORRECT_ROLE = "You don't have the permission to access to this end-point",
 
     OFFERS_ERROR = "Error was triggered",
+    OFFERS_NOT_FOUND = 'Job offer does not exist',
 
     UNKNOWN_ERROR_TRIGGERED = "An unknown error was triggered",
 }
@@ -28,6 +29,8 @@ export enum SuccessMessages {
     ORGANISATION_REJECTED = "Organisation successfully rejected",
     LOGIN = "Successfully logged in",
     TOKEN_REFRESH = "Token is now refreshed",
+
+    OFFER_UPDATED = "The offer is updated",
 
     // Offers
     OFFERS_FILTERED = "Successfully filtered offers",

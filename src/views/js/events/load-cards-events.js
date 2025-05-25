@@ -1,4 +1,5 @@
 import {ApiCall} from "./api-call.js";
+import {updateOffer, saveOffer} from "./organization-offer-events.js";
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
@@ -17,8 +18,7 @@ const getAllEnabledFilterParamsData = () => {
         const name = input.name;
         const type = input.type;
 
-        if (!result[name])
-            result[name] = {name, type, entities: []};
+        if (!result[name]) result[name] = {name, type, entities: []};
 
         result[name].entities.push(input.id);
         return result;
@@ -46,8 +46,7 @@ const attachDynamicsEvents = () => {
 
 const loadCards = async (data) => {
     let apiToCall;
-    if (pageTitleToApiUrl.has(document.title))
-        apiToCall = pageTitleToApiUrl.get(document.title);
+    if (pageTitleToApiUrl.has(document.title)) apiToCall = pageTitleToApiUrl.get(document.title);
 
     const result = await ApiCall.post(apiToCall, data);
 
@@ -87,6 +86,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await ApiCall.get(`/api/card/offer/details/${cardId}`)
 
             document.querySelector('#content-detail-container').innerHTML = await response.text();
+            document.querySelector("#card-details-container #update-offer")?.addEventListener("click", () => {
+                const updateButton = document.querySelector("#card-details-container #update-offer");
+                if (updateButton.textContent.trim() === "Modifier la fiche de poste") {
+                    updateOffer();
+                    updateButton.textContent = "Mettre à jour";
+                } else saveOffer(cardId)
+            })
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
         }

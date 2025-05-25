@@ -14,7 +14,7 @@ import { ErrorMessage } from "./helpers/types/http-response/error-message";
 import { HttpError } from "./helpers/types/http-response/http-status";
 import organizationRouter from "./controllers/routes/organization-routes";
 import {configureMorgan} from "./configs/morgan-logger";
-import offersRouter from "./controllers/routes/card-routes";
+import cardRouter from "./controllers/routes/card-routes";
 
 const app: Express.Express = Express();
 
@@ -36,7 +36,7 @@ app.use('/', layoutRoute);
 
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
-app.use('/api/card/offer', offersRouter);
+app.use('/api/card/offer', cardRouter);
 app.use('/api/organizationRequest', organizationRequestRouter);
 app.use('/api/organization', organizationRouter);
 app.use('/api/joinOrganizationRequest', joinOrganizationRequestRouter);

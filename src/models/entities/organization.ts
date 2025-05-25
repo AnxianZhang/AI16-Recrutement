@@ -34,9 +34,11 @@ export interface JobOfferDetails {
     workSchedule: string,
     jobDescription: string,
     missions: string,
+    validDate: Date,
     salaryRange: number,
     salaryPerPeriod: string,
     salaryUnit: string,
+    status: string,
     requiredDocuments: RequiredDocument[], 
 }
 
