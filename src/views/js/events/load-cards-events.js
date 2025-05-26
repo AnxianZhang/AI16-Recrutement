@@ -1,5 +1,5 @@
 import {ApiCall} from "./api-call.js";
-import {updateOffer, saveOffer} from "./organization-offer-events.js";
+import {deleteOffer, updateOfferEvents} from "./organization-offer-events.js";
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
@@ -86,13 +86,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await ApiCall.get(`/api/card/offer/details/${cardId}`)
 
             document.querySelector('#content-detail-container').innerHTML = await response.text();
-            document.querySelector("#card-details-container #update-offer")?.addEventListener("click", () => {
-                const updateButton = document.querySelector("#card-details-container #update-offer");
-                if (updateButton.textContent.trim() === "Modifier la fiche de poste") {
-                    updateOffer();
-                    updateButton.textContent = "Mettre à jour";
-                } else saveOffer(cardId)
-            })
+            document.querySelector("#card-details-container #update-offer")?.addEventListener("click", () =>
+                updateOfferEvents(cardId)
+            )
+            document.querySelector('#card-details-container #delete-offer').addEventListener('click', () => deleteOffer(cardId));
+
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
         }

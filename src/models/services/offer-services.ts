@@ -14,8 +14,3 @@ export const getJobOfferDetails = async (offerId: number): Promise<JobOfferDetai
     }
     return OfferDetails;
 }
-
-export const updateOfferDetails = async (data: any): Promise<void> => {
-    // this call might throw an exception
-    await OrganizationRepository.updateJobOfferDetails(data);
-};

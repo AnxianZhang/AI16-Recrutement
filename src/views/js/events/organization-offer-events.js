@@ -122,7 +122,7 @@ const addAddDocumentButton = (container) => {
 };
 
 
-export const updateOffer = () => {
+const updateOffer = () => {
     const updateButton = document.querySelector("#card-details-container #update-offer");
     const isEditing = document.querySelector("#job-description") instanceof HTMLTextAreaElement;
     if (isEditing) return;
@@ -173,7 +173,7 @@ export const updateOffer = () => {
     updateButton.textContent = "Mettre à jour";
 };
 
-export const saveOffer = async (cardId) => {
+const saveOffer = async (cardId) => {
     const domObjects = getOfferDomDataObjects();
 
     const dateInput = document.querySelector("#offer-validity-date-input");
@@ -200,7 +200,7 @@ export const saveOffer = async (cardId) => {
         cardId
     };
 
-    const response = await ApiCall.put('/api/card/offer', data);
+    const response = await ApiCall.put('/api/organization/offer', data);
     const result = await response.json()
 
     if (response.status > 400){
@@ -210,3 +210,23 @@ export const saveOffer = async (cardId) => {
 
     location.reload();
 };
+
+export const deleteOffer = async (cardId) =>{
+    const response = await ApiCall.delete(`/api/organization/offer/${cardId}`);
+    const result = await response.json()
+
+    if (response.status > 400){
+        alert(`Données fournis incorect ${JSON.stringify(result)}`);
+        return;
+    }
+
+    location.reload();
+}
+
+export const updateOfferEvents = async (cardId) => {
+    const updateButton = document.querySelector("#card-details-container #update-offer");
+    if (updateButton.textContent.trim() === "Modifier la fiche de poste") {
+        updateOffer();
+        updateButton.textContent = "Mettre à jour";
+    } else await saveOffer(cardId)
+}

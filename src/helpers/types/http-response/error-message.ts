@@ -18,6 +18,7 @@ export enum ErrorMessage {
 
     OFFERS_ERROR = "Error was triggered",
     OFFERS_NOT_FOUND = 'Job offer does not exist',
+    OFFERS_ACCESS = 'You cannot access to this offer',
 
     UNKNOWN_ERROR_TRIGGERED = "An unknown error was triggered",
 }
@@ -31,6 +32,7 @@ export enum SuccessMessages {
     TOKEN_REFRESH = "Token is now refreshed",
 
     OFFER_UPDATED = "The offer is updated",
+    OFFER_DELETED = "The offer is deleted",
 
     // Offers
     OFFERS_FILTERED = "Successfully filtered offers",
