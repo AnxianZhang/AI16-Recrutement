@@ -1,8 +1,9 @@
-import {JobOfferDetails} from "../entities/organization";
+import {Currency, EmploymentStatus, JobOfferDetails, Period, RequiredDocument} from "../entities/organization";
 import * as OrganizationRepository from "../repositories/offer-repository"
 import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
 import {HttpError} from "../../helpers/types/http-response/http-status";
 import {ErrorMessage} from "../../helpers/types/http-response/error-message";
+import {OfferStatus} from "../../helpers/types/card";
 
 export const getJobOfferDetails = async (offerId: number): Promise<JobOfferDetails> => {
     const OfferDetails = await OrganizationRepository.getOfferDetailsById(offerId);
@@ -13,4 +14,14 @@ export const getJobOfferDetails = async (offerId: number): Promise<JobOfferDetai
         });
     }
     return OfferDetails;
+}
+
+export const getAllOffersConstants = () => {
+    return {
+        employmentStatus: Object.values(EmploymentStatus),
+        documents: Object.values(RequiredDocument),
+        periods: Object.values(Period),
+        currency: Object.values(Currency),
+        status: Object.values(OfferStatus),
+    }
 }

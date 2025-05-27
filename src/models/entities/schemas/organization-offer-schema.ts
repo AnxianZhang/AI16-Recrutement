@@ -1,3 +1,6 @@
+import {Currency, EmploymentStatus, Period, RequiredDocument} from "../organization";
+import {OfferStatus} from "../../../helpers/types/card";
+
 export const organizationOfferSchema = {
     type: 'object',
     properties: {
@@ -5,7 +8,7 @@ export const organizationOfferSchema = {
         jobName: { type: 'string' },
         employmentStatus: {
             type: 'string',
-            enum: ['Alternant', 'Cadre', 'CDD', 'Stage', 'Temps partiel']
+            enum: [...Object.values(EmploymentStatus)]
         },
         description: { type: 'string' },
         missions: { type: 'string' },
@@ -13,21 +16,21 @@ export const organizationOfferSchema = {
         salaryRange: { type: 'string' },
         salaryUnit: {
             type: 'string',
-            enum: ['Euros', 'Dollars', 'Yuan', 'Yen']
+            enum: [...Object.values(Currency)]
         },
         salaryPerPeriod: {
             type: 'string',
-            enum: ['Mois', 'Jour', 'Heure']
+            enum: [...Object.values(Period)]
         },
         offerStatus: {
             type: 'string',
-            enum: ['publiée', 'non publiée', 'expirée']
+            enum: [...Object.values(OfferStatus)]
         },
         documents: {
             type: 'array',
             items: {
                 type: 'string',
-                enum: ['CV', 'Lettre de motivation', 'Pièce d\'identité']
+                enum: [...Object.values(RequiredDocument)]
             },
             uniqueItems: true,
             maxItems: 3,

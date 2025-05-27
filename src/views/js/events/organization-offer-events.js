@@ -1,10 +1,22 @@
-import { ApiCall } from "./api-call.js";
+import {ApiCall} from "./api-call.js";
 
-const allowedDocs = ["CV", "Lettre de motivation", "Pièce d'identité"];
-const allowedStatuses = ["Alternant", "Cadre", "CDD", "Stage", "Temps partiel"];
-const statusOptions = ["publiée", "non publiée", "expirée"];
-const salaryPerPeriodOptions = ['Année', 'Mois', 'Jour', 'Heure'];
-const salaryUnitOptions = ['Euros', 'Dollars', 'Yuan', 'Yen'];
+let employmentStatus = []
+let documents = []
+let periods = []
+let currency = []
+let status = []
+
+const initOfferConstant = async () => {
+    const response = await ApiCall.get('/api/card/offer/constants')
+    const selectConstants = await response.json()
+
+    employmentStatus = selectConstants.contents.employmentStatus
+    documents = selectConstants.contents.documents
+    periods = selectConstants.contents.periods
+    currency = selectConstants.contents.currency
+    status = selectConstants.contents.status
+    console.log(employmentStatus, documents, periods, currency, status)
+}
 
 /**
  * Retrieves all the necessary domObjects elements related to the job offer.
@@ -63,10 +75,10 @@ const replaceElementWithSelect = (element, id, options, selectedValue, className
     return select;
 };
 
-const createOneLiDocumentContent = (container, content) =>{
+const createOneLiDocumentContent = (container, content) => {
     const liElem = document.createElement("li");
     liElem.className = "d-flex align-items-center gap-2 my-2";
-    const select = createSelect("", allowedDocs, content, "form-select my-2");
+    const select = createSelect("", documents, content, "form-select my-2");
     liElem.appendChild(select);
     liElem.appendChild(createDocumentDeleteButton(liElem))
     container.insertBefore(liElem, container.firstChild);
@@ -108,7 +120,7 @@ const addAddDocumentButton = (container) => {
 
     addBtn.addEventListener("click", () => {
         const selectedValues = [...container.querySelectorAll("select")].map(s => s.value.toLowerCase());
-        const remainingOptions = allowedDocs.filter(doc => !selectedValues.includes(doc.toLowerCase()));
+        const remainingOptions = documents.filter(doc => !selectedValues.includes(doc.toLowerCase()));
 
         if (remainingOptions.length === 0) {
             alert("Vous avez déjà atteint la limite des documents à demander");
@@ -122,28 +134,46 @@ const addAddDocumentButton = (container) => {
 };
 
 
-const updateOffer = () => {
+const updateOffer = async () => {
+    await initOfferConstant();
+
     const updateButton = document.querySelector("#card-details-container #update-offer");
     const isEditing = document.querySelector("#job-description") instanceof HTMLTextAreaElement;
     if (isEditing) return;
 
     const domObjects = getOfferDomDataObjects();
 
-    replaceElementWithInput(domObjects.jobName, "input", { type: "text", id: "organization-offer-title", class: "form-control fw-bold my-2" });
-    replaceElementWithInput(domObjects.jobType, "input", { type: "text", id: "organization-offer-type", class: "form-control fw-bold my-2" });
-    replaceElementWithInput(domObjects.workSchedule, "input", { type: "text", id: "work-schedule", class: "form-control d-inline w-auto my-2" });
-    replaceElementWithInput(domObjects.description, "textarea", { id: "job-description", class: "form-control mb-2" });
-    replaceElementWithInput(domObjects.missions, "textarea", { id: "missions", class: "form-control mb-2" });
-    replaceElementWithInput(domObjects.salaryRange, "input", { type: "text", id: "offer-salaryRange", class: "form-control d-inline w-auto my-2" });
+    replaceElementWithInput(domObjects.jobName, "input", {
+        type: "text",
+        id: "organization-offer-title",
+        class: "form-control fw-bold my-2"
+    });
+    replaceElementWithInput(domObjects.jobType, "input", {
+        type: "text",
+        id: "organization-offer-type",
+        class: "form-control fw-bold my-2"
+    });
+    replaceElementWithInput(domObjects.workSchedule, "input", {
+        type: "text",
+        id: "work-schedule",
+        class: "form-control d-inline w-auto my-2"
+    });
+    replaceElementWithInput(domObjects.description, "textarea", {id: "job-description", class: "form-control mb-2"});
+    replaceElementWithInput(domObjects.missions, "textarea", {id: "missions", class: "form-control mb-2"});
+    replaceElementWithInput(domObjects.salaryRange, "input", {
+        type: "text",
+        id: "offer-salaryRange",
+        class: "form-control d-inline w-auto my-2"
+    });
 
-    replaceElementWithSelect(domObjects.salaryUnit, "offer-salaryUnit", salaryUnitOptions, domObjects.salaryUnit.textContent.trim());
-    replaceElementWithSelect(domObjects.salaryPerPeriod, "offer-salaryPerPeriod", salaryPerPeriodOptions, domObjects.salaryPerPeriod.textContent.trim());
+    replaceElementWithSelect(domObjects.salaryUnit, "offer-salaryUnit", currency, domObjects.salaryUnit.textContent.trim());
+    replaceElementWithSelect(domObjects.salaryPerPeriod, "offer-salaryPerPeriod", periods, domObjects.salaryPerPeriod.textContent.trim());
 
     const currentEmploymentStatus = domObjects.employmentStatus.textContent.replace(/[()]/g, '').trim();
-    replaceElementWithSelect(domObjects.employmentStatus, "organization-offer-status", allowedStatuses, currentEmploymentStatus);
+    replaceElementWithSelect(domObjects.employmentStatus, "organization-offer-status", employmentStatus, currentEmploymentStatus);
 
     const currentOfferStatus = domObjects.offerStatus.textContent.trim();
-    replaceElementWithSelect(domObjects.offerStatus, "offer-status", statusOptions, currentOfferStatus);
+    replaceElementWithSelect(domObjects.offerStatus, "offer-status", status, currentOfferStatus);
 
     const docItems = [...domObjects.documentsList.children];
     createDocumentsSelectList(docItems, domObjects.documentsList);
@@ -203,7 +233,7 @@ const saveOffer = async (cardId) => {
     const response = await ApiCall.put('/api/organization/offer', data);
     const result = await response.json()
 
-    if (response.status > 400){
+    if (response.status > 400) {
         alert(`Données fournis incorect ${JSON.stringify(result)}`);
         return;
     }
@@ -211,11 +241,11 @@ const saveOffer = async (cardId) => {
     location.reload();
 };
 
-export const deleteOffer = async (cardId) =>{
+export const deleteOffer = async (cardId) => {
     const response = await ApiCall.delete(`/api/organization/offer/${cardId}`);
     const result = await response.json()
 
-    if (response.status > 400){
+    if (response.status > 400) {
         alert(`Données fournis incorect ${JSON.stringify(result)}`);
         return;
     }

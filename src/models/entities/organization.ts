@@ -1,3 +1,5 @@
+import {OfferStatus} from "../../helpers/types/card";
+
 export interface OrganizationRequest {
     idRequest?: number,
     idRecruiter: number,
@@ -19,7 +21,35 @@ export interface Organization {
     name: string;
     headquarters: string;
     typeOrganization: string;
-};
+}
+
+export enum EmploymentStatus {
+    APPRENTICESHIP = "Alternant",
+    EXECUTIVE = "Cadre",
+    FIXED_TERM_CONTRACT = "CDD",
+    INTERNSHIP = "Stage",
+    PARTIAL = 'Temps partiel',
+}
+
+export enum RequiredDocument {
+    CV = 'CV',
+    LM = 'Lettre de motivation',
+    ID = 'Pièce d\'identité'
+}
+
+export enum Currency {
+    EURO ='Euros',
+    DOLLAR = 'Dollars',
+    YUAN = 'Yuan',
+    YEN = 'Yen'
+}
+
+export enum Period {
+    YEAR = 'Année',
+    MONTH = 'Mois',
+    DAY = 'Jour',
+    HOUR = 'Heure',
+}
 
 export interface JobOfferDetails {
     jobId: number,
@@ -29,19 +59,16 @@ export interface JobOfferDetails {
     headquarters: string,
     jobName: string,
     jobType: string,
-    employmentStatus: string,
+    employmentStatus: EmploymentStatus,
     idManager: '',
     workSchedule: string,
     jobDescription: string,
     missions: string,
     validDate: Date,
     salaryRange: number,
-    salaryPerPeriod: string,
-    salaryUnit: string,
-    status: string,
+    salaryPerPeriod: Period,
+    salaryUnit: Currency,
+    status: OfferStatus,
     requiredDocuments: RequiredDocument[], 
 }
 
-export enum RequiredDocument {
-    'CV', 'Lettre de motivation', 'Carte d\'identité'
-}

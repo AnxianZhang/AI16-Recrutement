@@ -4,10 +4,12 @@ import {PaginateResponse} from "../middlewares/types/PaginateResponse";
 import {OfferCard} from "../helpers/types/card";
 import {buildOfferCard} from "../helpers/card-builder";
 import {JobOfferDetails} from "../models/entities/organization";
-import {getJobOfferDetails} from "../models/services/offer-services";
+import {getAllOffersConstants, getJobOfferDetails} from "../models/services/offer-services";
 import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 import {isCandidate, isRecruiter} from "../helpers/role-utils";
+import {HttpSuccess} from "../helpers/types/http-response/http-status";
+import {SuccessMessages} from "../helpers/types/http-response/error-message";
 
 export const filterOffers = async (req: Request, res: Response): Promise<void> => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals?.paginatedData;
@@ -45,4 +47,13 @@ export const requiredDocumentsOffer = async (req: Request, res: Response): Promi
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
+}
+
+export const getOffersConstants = (req: Request, res: Response) => {
+    const offerConstants: {} = getAllOffersConstants();
+    sendJsonResponse(res, {
+        type: HttpSuccess.OK,
+        description: SuccessMessages.OFFER_CONSTANT_OK,
+        contents: offerConstants
+    })
 }
