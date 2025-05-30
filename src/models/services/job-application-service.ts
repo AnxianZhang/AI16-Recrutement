@@ -8,7 +8,7 @@ import { ErrorMessage } from '../../helpers/types/http-response/error-message';
 import * as JobApplicationRepository from '../repositories/job-application-repository';
 
 export const createJobApplication = async (idPerson: number, numOffer: number, filePaths: string[]) => {
-    const offer = await OfferRepository.getJobOfferDetailsById(numOffer);
+    const offer = await OfferRepository.getOfferDetailsById(numOffer);
     if (!offer) {
         throw new Ai16Exception({
             type: HttpError.NOT_FOUND,

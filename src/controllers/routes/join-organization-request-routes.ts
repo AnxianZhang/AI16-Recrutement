@@ -10,7 +10,7 @@ import {UserType} from "../../models/entities/user";
 
 const joinOrganizationRequestRouter: Router = Router();
 
-joinOrganizationRequestRouter.post('/', authenticateToken, checkUserRole(UserType.administrator, UserType.recruiter), createJoinOrganizationRequest);
+joinOrganizationRequestRouter.post('/', authenticateToken, createJoinOrganizationRequest);
 joinOrganizationRequestRouter.post('/:id/accept', authenticateToken, checkUserRole(UserType.administrator), acceptJoinOrganizationRequest);
 joinOrganizationRequestRouter.post('/:id/reject', authenticateToken, checkUserRole(UserType.administrator), rejectJoinOrganizationRequest);
 
