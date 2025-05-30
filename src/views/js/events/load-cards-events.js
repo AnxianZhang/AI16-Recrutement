@@ -1,4 +1,5 @@
 import {ApiCall} from "./api-call.js";
+import { downloadJobApplication } from './card-details-container.js';
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
@@ -86,8 +87,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const apiCall = card.dataset.apiClick.replace('__CARD_ID__', cardId);
         try {
             const response = await ApiCall.get(apiCall);
-
             document.querySelector('#content-detail-container').innerHTML = await response.text();
+            
+            document.querySelector('#download-job-application')?.addEventListener('click', () => downloadJobApplication(cardId));
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
         }

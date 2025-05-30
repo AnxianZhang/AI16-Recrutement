@@ -1,4 +1,7 @@
+import archiver from 'archiver';
 import { Response } from 'express';
+import fs from 'fs';
+import path from 'path';
 import { sendJsonResponse } from '../helpers/send-json-response';
 import { Ai16Exception } from '../helpers/types/http-response/ai16-Exception';
 import { ErrorMessage, SuccessMessages } from '../helpers/types/http-response/error-message';
@@ -26,6 +29,42 @@ export const createJobApplication = async (req: AuthenticateTokenRequest, res: R
             description: SuccessMessages.JOB_APPLICATION_CREATED,
             contents: {},
         });
+    } catch (e) {
+        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+    }
+}
+
+export const downloadMyApplication = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    const cardId: number = parseInt(req.params.idOffer);
+    let userId: number;
+    if (!req.user || !req.user.idPerson) {
+        return;
+    }
+    userId = req.user.idPerson;
+
+    try {
+        const documentsFullPaths = await JobApplicationService.downloadJobApplication(userId, cardId);
+
+        res.setHeader('Content-Type', 'application/zip');
+        res.setHeader('Content-Disposition', 'attachment; filename=archive.zip');
+
+        const archive = archiver('zip', { zlib: { level: 9 } });
+        archive.on('error', err => {
+            res.status(500).send({ error: err.message });
+        });
+        archive.pipe(res);
+
+        documentsFullPaths.forEach(filePath => {
+            if (fs.existsSync(filePath)) {
+                archive.file(filePath, { name: path.basename(filePath) });
+            } else {
+                console.warn(`Fichier introuvable : ${filePath}`);
+            }
+        });
+
+
+        archive.finalize();
+
     } catch (e) {
         sendJsonResponse(res, { ...Ai16Exception.getError(e) });
     }

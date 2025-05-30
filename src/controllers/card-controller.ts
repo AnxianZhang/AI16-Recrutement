@@ -7,6 +7,8 @@ import { JobOfferDetails } from "../models/entities/organization";
 import { getJobOfferDetails, getRequiredDocuments } from "../models/services/offer-services";
 import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
 import { getJobRequiredDocumentById } from "../models/repositories/offer-repository";
+import { downloadJobApplication } from "../models/services/job-application-service";
+import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
 
 export const filterOffers = async (req: Request, res: Response): Promise<void> => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals?.paginatedData;

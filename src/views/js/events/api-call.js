@@ -1,11 +1,14 @@
 export class ApiCall {
-    static get = async function (URL) {
+    static get = async function (URL, contentType = 'application/json') {
+        const headers = { 'Accept': 'application/json' };
+
+        if (contentType) {
+            headers['Content-Type'] = contentType;
+        }
+
         return fetch(URL, {
             method: 'GET',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            }
+            headers,
         });
     }
 

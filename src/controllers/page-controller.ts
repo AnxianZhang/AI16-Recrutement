@@ -42,7 +42,7 @@ export const registration = (req: Request, res: Response): void => {
 
 export const admin = async (req: Request, res: Response): Promise<void> => {
     // TODO: get Usertype with token here
-    const {content, pagination}: PaginateResponse<ManageUserCard> = res.locals.paginatedData;
+    const { content, pagination }: PaginateResponse<ManageUserCard> = res.locals.paginatedData;
     const notifications: OrganizationRequest[] = await OrganisationRequestsService.getAllOrganizationRequests();
 
     res.render('users', {
@@ -60,8 +60,8 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
     })
 }
 
-export const recruiter = (req: Request, res: Response)=> {
-    const {content, pagination}: PaginateResponse<OfferCard> = res.locals.paginatedData;
+export const recruiter = (req: Request, res: Response) => {
+    const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
 
     res.render('users', {
         role: UserType.recruiter,
@@ -78,7 +78,7 @@ export const recruiter = (req: Request, res: Response)=> {
 }
 
 export const candidate = async (req: Request, res: Response): Promise<void> => {
-    const {content, pagination}: PaginateResponse<OfferCard> = res.locals.paginatedData;
+    const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
     const organizations = await OrganizationService.getAllOrganizations();
 
     /**
@@ -104,7 +104,7 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
 }
 
 export const myJobApplications = async (req: Request, res: Response): Promise<void> => {
-    const {content, pagination}: PaginateResponse<OfferCard> = res.locals.paginatedData;
+    const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
     const organizations = await OrganizationService.getAllOrganizations();
 
     /**
