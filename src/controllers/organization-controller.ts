@@ -1,13 +1,14 @@
-import { Request, Response } from "express";
+import {Request, Response} from "express";
 import {renderPartialResponse, sendJsonResponse} from "../helpers/send-json-response";
-import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
-import { ErrorMessage, SuccessMessages } from "../helpers/types/http-response/error-message";
-import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-status";
-import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
+import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
+import {ErrorMessage, SuccessMessages} from "../helpers/types/http-response/error-message";
+import {HttpError, HttpSuccess} from "../helpers/types/http-response/http-status";
+import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 import * as OrganizationService from "../models/services/organization-service";
 import {PaginateResponse} from "../middlewares/types/PaginateResponse";
 import {OrganizationOfferCard} from "../helpers/types/card";
 import {buildOrganizationOfferCard} from "../helpers/card-builder";
+import {canRecruiterAccessToThisOffer} from "../models/repositories/offer-repository";
 
 export const getOrganizationById = async (req: Request, res: Response): Promise<void> => {
     const siren = req.params.siren;
@@ -21,7 +22,7 @@ export const getOrganizationById = async (req: Request, res: Response): Promise<
             contents: organization,
         });
     } catch (e) {
-        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -43,14 +44,14 @@ export const getOrganizations = async (req: Request, res: Response): Promise<voi
             contents: organizations,
         });
     } catch (e) {
-        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
 export const updateOrganizationById = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     const email = req.user?.email;
     const siren = req.params.siren;
-    const { name, headquarters, typeOrganization } = req.body;
+    const {name, headquarters, typeOrganization} = req.body;
 
     if (!email) {
         sendJsonResponse(res, {
@@ -70,7 +71,7 @@ export const updateOrganizationById = async (req: AuthenticateTokenRequest, res:
             contents: updatedOrganization,
         });
     } catch (e) {
-        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -86,7 +87,7 @@ export const deleteOrganizationById = async (req: AuthenticateTokenRequest, res:
 
         return;
     }
-    
+
     try {
         await OrganizationService.deleteOrganizationBySiren(email, siren);
 
@@ -96,6 +97,52 @@ export const deleteOrganizationById = async (req: AuthenticateTokenRequest, res:
             contents: {},
         });
     } catch (e) {
-        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
+
+export const updateOffer = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    const parsedId: number = parseInt(req.body.cardId);
+    delete req.body.cardId;
+
+    try {
+        // might throw exception
+        if (!await canRecruiterAccessToThisOffer(parsedId, req.user?.email))
+            sendJsonResponse(res, {
+                type: HttpError.UNAUTHORISED,
+                description: ErrorMessage.OFFERS_ACCESS,
+            })
+
+        // might throw exception
+        await OrganizationService.updateOffer(parsedId, req.body);
+
+        sendJsonResponse(res, {
+            type: HttpSuccess.ACCEPTED,
+            description: SuccessMessages.OFFER_UPDATED
+        })
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+};
+
+export const deleteOffer = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    const parsedId = parseInt(req.params.id);
+
+    try {
+        // might throw exception
+        if (!await canRecruiterAccessToThisOffer(parsedId, req.user?.email))
+            sendJsonResponse(res, {
+                type: HttpError.UNAUTHORISED,
+                description: ErrorMessage.OFFERS_ACCESS,
+            })
+
+        // might throw exception
+        await OrganizationService.deleteOffer(parsedId);
+        sendJsonResponse(res, {
+            type: HttpSuccess.ACCEPTED,
+            description: SuccessMessages.OFFER_DELETED
+        })
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+};

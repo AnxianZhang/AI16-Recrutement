@@ -1,0 +1,48 @@
+<section id="card-details-container">
+    <script type="module" src="js/events/organization-offer-events.js"></script>
+    <header>
+        <article class="d-flex align-items-center mb-3">
+            <img class="organization-logo" src="../images/sorbonne_logo.jpg" alt="Logo">
+            <h5 class="mb-0">{{organizationName}}
+            </h5>
+        </article>
+        <div class="d-flex gap-2 align-items-center">
+            <h3 class="fw-bold card-title" id="organization-offer-type">{{jobType}}</h3> :
+            <h3 class="fw-bold card-title" id="organization-offer-title">{{jobName}}</h3>
+            <h3 class="fw-bold card-title" id="organization-offer-status">({{employmentStatus}})</h3>
+        </div>
+        <p>Offre valide jusqu'au: <span id="offer-validity-date">{{validDate}}</span></p>
+        <div class="d-flex align-items-center gap-2"><p>status: </p><span id="offer-status">{{status}}</span></div>
+        <p class="text-muted">{{headquarters}}</p>
+
+        <article>
+            <button class="btn btn-add my-4 mx-2" data-card-id="{{id}}" id="see-offer-application">Voir les
+                candidatures
+            </button>
+            <button class="btn btn-update my-4 mx-2" data-card-id="{{id}}" id="update-offer">Modifier la fiche de poste</button>
+            <button class="btn btn-remove my-4 mx-2" data-card-id="{{id}}" id="delete-offer">Supprimer</button>
+        </article>
+    </header>
+    <hr/>
+    <footer id="offer-details">
+        <h5 class="fw-bold">Description de l'offre d'emploi</h5>
+        <p id="job-description">{{jobDescription}}</p>
+
+        <h6 class="fw-bold">Missions:</h6>
+        <p id="missions">{{missions}}</p>
+
+        <h6 class="fw-bold">Liste des pièces demandées:</h6>
+        <ul id="documents-list">
+            {{#each requiredDocuments}}
+                <li>{{this}}</li>
+            {{/each}}
+        </ul>
+
+        <p><strong>Rythme:</strong> <span id="work-schedule">{{workSchedule}}</span></p>
+        <p><strong>Salaire:</strong>
+            <span id="offer-salaryRange">{{salaryRange}}</span>
+            <span id="offer-salaryUnit">{{salaryUnit}}</span> /
+            <span id="offer-salaryPerPeriod">{{salaryPerPeriod}}</span>
+        </p>
+    </footer>
+</section>

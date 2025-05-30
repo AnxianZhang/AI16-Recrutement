@@ -1,7 +1,7 @@
-import { RowDataPacket } from "mysql2";
+import {RowDataPacket} from "mysql2";
 import { Pool } from "mysql2/promise";
 import { connectDatabase, toSQLValues } from "../configs/database";
-import { Organization } from "../entities/organization";
+import {Organization} from "../entities/organization";
 
 export const getOrganizationBySiren = async (siren: string): Promise<Organization | undefined> => {
     const connection: Pool = await connectDatabase();

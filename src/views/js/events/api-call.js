@@ -25,6 +25,17 @@ export class ApiCall {
         });
     }
 
+    static put = async function (URL, data) {
+        return fetch(URL, {
+            method: 'PUT',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+    }
+
     static delete = async function (URL) {
         return fetch(URL, {
             method: 'DELETE',
