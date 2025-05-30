@@ -1,55 +1,41 @@
-import { RowDataPacket } from "mysql2";
-import { Pool } from "mysql2/promise";
-import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
-import { connectDatabase, toSQLValues } from "../configs/database";
-import { RequiredDocument, JobOfferDetails } from "../entities/organization";
-import fs from 'fs';
+import {ResultSetHeader, RowDataPacket} from "mysql2";
+import {Pool} from "mysql2/promise";
+import {connectDatabase, toSQLValues} from "../configs/database";
+import {RequiredDocument, JobOfferDetails} from "../entities/organization";
+import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
+import {HttpError} from "../../helpers/types/http-response/http-status";
 
-const SELECT_ALL_OFFERS: string = `
-    SELECT JD.jobName                           AS name,
-           DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
-           ORG.name                             AS subName,
-           ORG.headquarters                     AS address,
-           O.jobId                              AS cardId
-    FROM Offer O INNER JOIN jobdescription JD ON O.jobId = JD.id
-                 INNER JOIN organization ORG ON JD.siren = ORG.siren
-    WHERE O.publishedDate IS NOT NULL
-`;
+export const canRecruiterAccessToThisOffer = async (offerId: number, email: string | undefined): Promise<boolean> => {
+    const connection: Pool = await connectDatabase();
+    let rows: (RowDataPacket & { hasAccess: boolean })[] = [];
+    let recruiterSiren: (RowDataPacket & { siren: string })[] = [];
 
-export const getAllOffersWithFiltersQuery = (filters: FilterGroupMapper): { query: string; params: (string | number)[] } => {
-    let orderByClause: string = '';
-    const orderByFiled: string | undefined = filters[FilterGroupsTitle.SORT]?.entities.pop();
+    try {
+        [recruiterSiren] = await connection.execute<(RowDataPacket & { siren: string })[]>(`
+                    SELECT OG.siren
+                    FROM organization OG
+                             INNER JOIN user U ON U.siren = OG.siren
+                    WHERE U.email = ?;
+            `, toSQLValues(email)
+        );
 
-    if (orderByFiled){
-        orderByClause = `ORDER BY ${EN_VERSION_SORT_FILTERS[orderByFiled]}`
-        delete filters[FilterGroupsTitle.SORT];
-    }
-
-    const params: (string | number)[] = [];
-    let whereCondition: string = Object.entries(filters).map(([group, filter]: [string, Filter]): string => {
-        if (group === FilterGroupsTitle.JOB_TYPES) {
-            const placeholders: string = filter.entities.map((): string => '?').join(', ');
-            params.push(...filter.entities);
-            return `(JD.salaryPerPeriod = 'Mois' AND JD.jobType IN (${placeholders}))`;
-        }
-
-        if (group === FilterGroupsTitle.SALARY_BANDS_MONTHS) {
-            const ranges: string [] = filter.entities.map((range: string) => {
-                const [min, max]: number[] = range.split('-').map(num => Number(num.trim()));
-                params.push(min, max);
-                return `(JD.salaryRange BETWEEN ? AND ?)`;
+        if (!recruiterSiren[0].siren)
+            throw new Ai16Exception({
+                type: HttpError.NOT_FOUND,
+                description: "Organization not found",
             });
-            return `(${ranges.join(' OR ')})`;
-        }
 
-        return '';
-    }).filter(Boolean).join(' AND ');
+        [rows] = await connection.execute<(RowDataPacket & { hasAccess: boolean })[]>(`
+            SELECT IF(EXISTS (SELECT 1
+                              FROM offer O
+                                       INNER JOIN jobdescription JD ON O.jobId = JD.id
+                              WHERE JD.siren = ?
+                                AND O.num = ?), 1, 0) AS hasAccess
+        `, toSQLValues(recruiterSiren[0].siren, offerId));
 
-    if (whereCondition) whereCondition = `AND ${whereCondition}`
-
-    return {
-        query: `${SELECT_ALL_OFFERS} ${whereCondition} ${orderByClause}`,
-        params
+        return rows[0].hasAccess
+    } catch (e) {
+        throw e;
     }
 }
 
@@ -70,41 +56,42 @@ export const getJobRequiredDocumentById = async (jobId: number): Promise<Require
     } catch (error) {
         throw error;
     }
-    
+
 }
 
-export const getJobOfferDetailsById = async (jobId: number): Promise<JobOfferDetails | undefined> => {
+export const getOfferDetailsById = async (offerId: number): Promise<JobOfferDetails | undefined> => {
     const connection: Pool = await connectDatabase();
     let jobOfferDetails: (RowDataPacket & JobOfferDetails)[] = [];
 
     try {
         [jobOfferDetails] = await connection.execute<(RowDataPacket & JobOfferDetails)[]>(
-            `SELECT 
-                j.id, 
-                j.siren, 
-                j.jobName, 
-                j.jobType, 
-                j.employmentStatus, 
-                j.idManager, 
-                j.workSchedule, 
-                j.jobDescription, 
-                j.missions,
-                j.salaryRange, 
-                j.salaryPerPeriod, 
-                j.salaryUnit, 
-                o.name AS 'organizationName', 
-                o.headquarters
-            FROM jobdescription as j
-            INNER JOIN organization AS o on j.siren = o.siren
-            WHERE j.id = ?;`, toSQLValues(jobId)
+            `SELECT j.id,
+                    j.siren,
+                    j.jobName,
+                    j.jobType,
+                    j.employmentStatus,
+                    j.idManager,
+                    j.workSchedule,
+                    j.jobDescription,
+                    j.missions,
+                    j.salaryRange,
+                    j.salaryPerPeriod,
+                    j.salaryUnit,
+                    o.name AS 'organizationName', o.headquarters,
+                    OO.status,
+                    DATE_FORMAT(OO.validDate, '%d-%m-%Y') AS validDate
+             FROM jobdescription as j
+                      INNER JOIN organization AS o on j.siren = o.siren
+                      INNER JOIN offer OO ON j.id = OO.jobId
+             WHERE OO.num = ?;`, toSQLValues(offerId)
         );
 
         const [documents] = await connection.execute<(RowDataPacket & RequiredDocument)[]>(
             `
-            SELECT d.documentName
-            FROM jobdescription as j
-            INNER JOIN RequiredDocument AS d ON d.jobId = j.id
-            WHERE d.jobId = ?
+                SELECT d.documentName
+                FROM jobdescription as j
+                         INNER JOIN RequiredDocument AS d ON d.jobId = j.id
+                WHERE d.jobId = ?
             `, toSQLValues(jobOfferDetails[0].id)
         );
         jobOfferDetails[0].requiredDocuments = documents.map(document => document.documentName);
@@ -115,3 +102,109 @@ export const getJobOfferDetailsById = async (jobId: number): Promise<JobOfferDet
 
     return jobOfferDetails.length > 0 ? jobOfferDetails[0] : undefined;
 }
+
+export const updateJobOfferDetails = async (parsedId: number, data: any): Promise<JobOfferDetails | undefined> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.query<ResultSetHeader>(
+            `UPDATE jobdescription J JOIN offer O
+             ON J.id = O.jobId
+                 SET
+                     J.jobName = ?, J.jobType = ?, J.employmentStatus = ?, J.workSchedule = ?, J.jobDescription = ?, J.missions = ?, J.salaryRange = ?, J.salaryPerPeriod = ?, J.salaryUnit = ?, O.status = ?, O.validDate = STR_TO_DATE(?, '%d-%m-%Y')
+             WHERE O.num = ?`,
+            toSQLValues(
+                data.jobName,
+                data.jobType,
+                data.employmentStatus,
+                data.workSchedule,
+                data.description,
+                data.missions,
+                parseInt(data.salaryRange),
+                data.salaryPerPeriod,
+                data.salaryUnit,
+                data.offerStatus,
+                data.validDate,
+                parsedId,
+            )
+        );
+
+        const [rows] = await connection.query<(RowDataPacket & { documentName: string })[]>(
+            `SELECT documentName
+             FROM RequiredDocument RD
+                      INNER JOIN jobdescription J ON RD.jobId = J.id
+                      INNER JOIN offer O ON J.id = O.jobId
+             WHERE O.num = ?`,
+            toSQLValues(parsedId)
+        );
+
+        const existingNames: string[] = rows.map(r => r.documentName);
+        const toAdd: string[] = [...data.documents].filter(docName => !existingNames.includes(docName));
+        const toRemove: string[] = existingNames.filter(name => ![...data.documents].includes(name));
+
+        if (toRemove.length > 0)
+            await connection.query(
+                `DELETE
+                RD
+                     FROM RequiredDocument RD INNER JOIN jobdescription J ON RD.jobId = J.id
+                         INNER JOIN offer O ON J.id = O.jobId
+                     WHERE O.num = ? AND RD.documentName IN (
+                ${toRemove.map((_: string): string => '?').join(',')}
+                )`,
+                toSQLValues(parsedId, ...toRemove)
+            );
+
+        for (const docName of toAdd)
+            await connection.query(
+                `INSERT INTO RequiredDocument (jobId, documentName)
+                 SELECT J.id, ?
+                 FROM jobdescription J
+                          INNER JOIN offer O ON J.id = O.jobId
+                 WHERE O.num = ?
+                   AND NOT EXISTS (SELECT 1
+                                   FROM RequiredDocument RD
+                                   WHERE RD.jobId = J.id
+                                     AND RD.documentName = ?)`
+                , toSQLValues(docName, parsedId, docName)
+            );
+
+    } catch (error) {
+        throw error;
+    }
+
+    return;
+}
+
+export const deleteOffer = async (offerId: number): Promise<void> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.query(
+            `DELETE
+            RD
+             FROM RequiredDocument RD
+                      INNER JOIN jobdescription JD ON RD.jobId = JD.id
+                      INNER JOIN offer O ON JD.id = O.jobId
+             WHERE O.num = ?`,
+            toSQLValues(offerId)
+        );
+
+        await connection.query(
+            `DELETE
+             FROM offer
+             WHERE num = ?`,
+            toSQLValues(offerId)
+        );
+
+        await connection.query(
+            `DELETE
+            JD
+             FROM jobdescription JD
+             LEFT JOIN offer O ON JD.id = O.jobId
+             WHERE O.jobId IS NULL`
+        );
+
+    } catch (error) {
+        throw error;
+    }
+};

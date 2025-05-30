@@ -1,4 +1,5 @@
 import {ApiCall} from "./api-call.js";
+import {deleteOffer, updateOfferEvents} from "./organization-offer-events.js";
 import { downloadJobApplication } from './card-details-container.js';
 
 const pageTitleToApiUrl = new Map([
@@ -88,7 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await ApiCall.get(apiCall);
             document.querySelector('#content-detail-container').innerHTML = await response.text();
-            
+            document.querySelector("#card-details-container #update-offer")?.addEventListener("click", () =>
+                updateOfferEvents(cardId)
+            )
+            document.querySelector('#card-details-container #delete-offer').addEventListener('click', () => deleteOffer(cardId));
             document.querySelector('#download-job-application')?.addEventListener('click', () => downloadJobApplication(cardId));
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);

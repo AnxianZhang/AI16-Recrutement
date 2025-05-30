@@ -16,6 +16,10 @@ p {
     height: 93.5vh;
 }
 
+#content-detail-container {
+    overflow-y: scroll;
+}
+
 #content-detail-container, #user-container {
     width: 100%;
     margin: 0 auto;
@@ -44,6 +48,17 @@ p {
 
 .btn-remove:hover {
     background-color: #ca6666;
+}
+
+.btn-other {
+    background-color: gray;
+    color: white;
+    border-radius: 20px;
+}
+
+.btn-other:hover {
+    background-color: #b5b5b5;
+    color: black;
 }
 
 .btn-update {

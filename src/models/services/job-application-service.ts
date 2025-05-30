@@ -9,7 +9,7 @@ import * as JobApplicationRepository from '../repositories/job-application-repos
 import * as OfferRepository from '../repositories/offer-repository';
 
 export const createJobApplication = async (idPerson: number, numOffer: number, filePaths: string[]) => {
-    const offer = await OfferRepository.getJobOfferDetailsById(numOffer);
+    const offer = await OfferRepository.getOfferDetailsById(numOffer);
     if (!offer) {
         throw new Ai16Exception({
             type: HttpError.NOT_FOUND,

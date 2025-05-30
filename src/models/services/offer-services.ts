@@ -1,17 +1,29 @@
-import { Ai16Exception } from "../../helpers/types/http-response/ai16-Exception";
-import { HttpError } from "../../helpers/types/http-response/http-status";
-import { JobOfferDetails, RequiredDocument } from "../entities/organization";
-import * as OrganizationRepository from "../repositories/offer-repository";
+import { Currency, EmploymentStatus, JobOfferDetails, Period, RequiredDocument} from "../entities/organization";
+import * as OrganizationRepository from "../repositories/offer-repository"
+import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
+import {HttpError} from "../../helpers/types/http-response/http-status";
+import {ErrorMessage} from "../../helpers/types/http-response/error-message";
+import {OfferStatus} from "../../helpers/types/card";
 
-export const getJobOfferDetails = async (jobId: number): Promise<JobOfferDetails> => {
-    const jobDetails = await OrganizationRepository.getJobOfferDetailsById(jobId);
-    if(!jobDetails) {
+export const getJobOfferDetails = async (offerId: number): Promise<JobOfferDetails> => {
+    const OfferDetails = await OrganizationRepository.getOfferDetailsById(offerId);
+    if (!OfferDetails) {
         throw new Ai16Exception({
             type: HttpError.NOT_FOUND,
-            description: 'Job offer does not exist'
+            description: ErrorMessage.OFFERS_NOT_FOUND,
         });
     }
-    return jobDetails;
+    return OfferDetails;
+}
+
+export const getAllOffersConstants = () => {
+    return {
+        employmentStatus: Object.values(EmploymentStatus),
+        documents: Object.values(RequiredDocument),
+        periods: Object.values(Period),
+        currency: Object.values(Currency),
+        status: Object.values(OfferStatus),
+    }
 }
 
 export const getRequiredDocuments = async (jobId: number): Promise<RequiredDocument[]> => {
