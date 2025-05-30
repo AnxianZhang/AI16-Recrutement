@@ -2,6 +2,7 @@ import { ApiCall } from "./api-call.js";
 
 export const downloadJobApplication = async (id) => {
     try {
+        console.log('test');
         const response = await ApiCall.get(`/api/jobApplication/${id}/download`, null);
 
         if (!response.ok) {

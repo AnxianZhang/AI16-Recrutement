@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelector("#card-details-container #update-offer")?.addEventListener("click", () =>
                 updateOfferEvents(cardId)
             )
-            document.querySelector('#card-details-container #delete-offer').addEventListener('click', () => deleteOffer(cardId));
+            document.querySelector('#card-details-container #delete-offer')?.addEventListener('click', () => deleteOffer(cardId));
             document.querySelector('#download-job-application')?.addEventListener('click', () => downloadJobApplication(cardId));
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);

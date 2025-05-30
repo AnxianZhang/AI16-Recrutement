@@ -166,7 +166,7 @@ export class OfferCandidateFilterBuilder extends OfferFilterBuilder {
                    DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
                    ORG.name                             AS subName,
                    ORG.headquarters                     AS address,
-                   O.jobId                              AS cardId
+                   O.num                                AS cardId
             FROM Offer O
                      INNER JOIN jobdescription JD ON O.jobId = JD.id
                      INNER JOIN organization ORG ON JD.siren = ORG.siren

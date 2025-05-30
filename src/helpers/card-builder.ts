@@ -34,12 +34,7 @@ export const buildMyJobApplicationCard = (content: Card[]): CardResponse => ({
     type: CardTypes.OFFER,
     contents: content,
     apiClick: "/api/card/offer/details/__CARD_ID__/application",
-    buttons: [
-        {
-            name: "Visualiser",
-            cssClass: CardButtonColor.YELLOW,
-        }
-    ],
+    buttons: [],
 })
 
 export const buildOrganizationOfferCard = (content: Card[]): CardResponse => ({
