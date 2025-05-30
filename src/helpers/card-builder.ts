@@ -45,6 +45,7 @@ export const buildMyJobApplicationCard = (content: Card[]): CardResponse => ({
 export const buildOrganizationOfferCard = (content: Card[]): CardResponse => ({
     type: CardTypes.ORGANIZATION_OFFER_CARD,
     contents: content,
+    apiClick: "/api/card/offer/details/__CARD_ID__",
     buttons: [
         {
             name: "Modifier",

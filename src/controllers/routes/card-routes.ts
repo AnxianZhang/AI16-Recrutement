@@ -17,7 +17,7 @@ const cardRouter: Router = Router();
 
 cardRouter.post('/', paginateData<OfferCard>(OfferFilterBuilder), filterOffers);
 cardRouter.get('/constants', authenticateToken, checkUserRole(UserType.recruiter), getOffersConstants);
-cardRouter.get('/details/:id', detailsOffer);
+cardRouter.get('/details/:id', authenticateToken,detailsOffer);
 cardRouter.get('/details/:id/application', detailsMyApplication);
 cardRouter.get('/details/:id/documents', requiredDocumentsOffer);
 

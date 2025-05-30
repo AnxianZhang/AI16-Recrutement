@@ -38,7 +38,7 @@ export const detailsOffer = async (req: AuthenticateTokenRequest, res: Response)
     }
 }
 
-export const detailsMyApplication = async (req: Request, res: Response): Promise<void> => {
+export const detailsMyApplication = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
     const cardId: number = parseInt(req.params.id);
 
     try {
