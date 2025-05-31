@@ -40,6 +40,8 @@ export enum SuccessMessages {
 
     OFFER_CONSTANT_OK = "Constant retrieved",
 
+    JOB_DESCRIPTION = "job description created",
+
     // Offers
     OFFERS_FILTERED = "Successfully filtered offers",
     
