@@ -208,3 +208,99 @@ export const deleteOffer = async (offerId: number): Promise<void> => {
         throw error;
     }
 };
+
+export const createJobDescription = async (data: any, email: string): Promise<void> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        const [orgRows] = await connection.query<(RowDataPacket & { siren: string })[]>(
+            `SELECT siren FROM user WHERE email = ?`,
+            toSQLValues(email)
+        );
+
+        const siren: string = orgRows[0]?.siren;
+        if (!siren) {
+            throw new Ai16Exception({
+                type: HttpError.NOT_FOUND,
+                description: "Impossible de trouver l'organisation liée à cet utilisateur."
+            });
+        }
+
+        const [existingJobDescriptions] = await connection.query<(RowDataPacket & { idJobDescription: number })[]>(
+            `SELECT idJobDescription
+             FROM jobdescription
+             WHERE siren = ?
+               AND jobName = ?
+               AND jobType = ?
+               AND employmentStatus = ?`,
+            toSQLValues(siren, data.jobName, data.jobType, data.employmentStatus)
+        );
+
+        if (existingJobDescriptions.length > 0) {
+            throw new Ai16Exception({
+                type: HttpError.CONFLICT,
+                description: "Une description de poste avec ces caractéristiques existe déjà pour cette organisation."
+            });
+        }
+
+        let managerId: number;
+        const [personRows] = await connection.query<(RowDataPacket & { idPerson: number })[]>(
+            `SELECT idPerson FROM person WHERE firstname = ? AND lastname = ?`,
+            toSQLValues(data.managerFirstname, data.managerLastname)
+        );
+
+        if (personRows.length > 0) {
+            managerId = personRows[0].idPerson;
+        } else {
+            const [personInsertResult] = await connection.query<ResultSetHeader>(
+                `INSERT INTO person (firstname, lastname) VALUES (?, ?)`,
+                toSQLValues(data.managerFirstname, data.managerLastname)
+            );
+            managerId = personInsertResult.insertId;
+        }
+
+        const [existingJobTypes] = await connection.query<(RowDataPacket & { label: string })[]>(
+            `SELECT label FROM JobType WHERE label = ?`,
+            toSQLValues(data.jobType)
+        );
+
+        if (existingJobTypes.length === 0) {
+            await connection.query(
+                `INSERT INTO JobType (label) VALUES (?)`,
+                toSQLValues(data.jobType)
+            );
+        }
+
+        const [jobDescriptionResult] = await connection.query<ResultSetHeader>(
+            `INSERT INTO jobdescription (siren, jobName, jobType, employmentStatus, idManager,
+                                        workSchedule, jobDescription, missions,
+                                        salaryRange, salaryPerPeriod, salaryUnit)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            toSQLValues(
+                siren,
+                data.jobName,
+                data.jobType,
+                data.employmentStatus,
+                managerId,
+                data.workSchedule,
+                data.description,
+                data.missions,
+                parseInt(data.salaryRange),
+                data.salaryPerPeriod,
+                data.salaryUnit
+            )
+        );
+
+        const jobDescriptionId = jobDescriptionResult.insertId;
+
+        for (const docName of data.documents) {
+            await connection.query(
+                `INSERT INTO RequiredDocument (jobId, documentName) VALUES (?, ?)`,
+                toSQLValues(jobDescriptionId, docName)
+            );
+        }
+
+    } catch (error) {
+        throw error;
+    }
+};

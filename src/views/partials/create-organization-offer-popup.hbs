@@ -1,0 +1,80 @@
+<!--<p>Liste des documments à fournir pour l'</p>-->
+<!--<p id="create-documents-list"></p>-->
+
+<p id="create-offer-status"></p>
+<p id="create-offer-validity-date"></p>
+
+<form id="add-new-offer-container" class="modal modal-dialog modal-content" method="POST" action="/api/organization/jobDescription">
+    <header class="modal-header">
+        <h5 class="modal-title">Ajouter une fiche de poste</h5>
+        <button type="button" class="open-close-create-offer btn-close" data-bs-dismiss="modal"
+                aria-label="Close"></button>
+    </header>
+
+    <section class="action-selector">
+        <label>
+            <input type="radio" name="createOrganizationAction" value="addJob" checked>
+            Créer une fiche de poste
+        </label>
+        <label>
+            <input type="radio" name="createOrganizationAction" value="addOffer">
+            Ajouter une offre
+        </label>
+    </section>
+    <section class="modal-body">
+        <article class="d-flex align-items-center gap-2">
+            {{>components/large-input type="text" name="jobName" placeholder="Nom"}}
+            :
+            {{>components/large-input type="text" name="jobType" placeholder="Type"}}
+            <select name="employmentStatus" class="form-select my-2 w-auto">
+                <option value="" disabled selected>Type d'offre</option>
+                {{#each constants.employmentStatus}}
+                    <option value="{{this}}">{{this}}</option>
+                {{/each}}
+            </select>
+        </article>
+        <textarea name="description" placeholder="Description" class="form-control mb-2"></textarea>
+        <textarea name="missions" placeholder="Mission(s)" class="form-control mb-2"></textarea>
+
+        {{>components/large-input type="text" name="workSchedule" placeholder="Rythme"}}
+        <article class="d-flex align-items-center gap-2">
+            {{>components/large-input type="number" name="salaryRange" placeholder="Salaire"}}
+            <select name="salaryUnit" class="form-select my-2 w-auto">
+                <option value="" disabled selected>Unité</option>
+                {{#each constants.currency}}
+                    <option value="{{this}}">{{this}}</option>
+                {{/each}}
+            </select>
+            /
+            <select name="salaryPerPeriod" class="form-select my-2 w-auto">
+                <option value="" disabled selected>Periode</option>
+                {{#each constants.periods}}
+                    <option value="{{this}}">{{this}}</option>
+                {{/each}}
+            </select>
+        </article>
+        <br/>
+        <article class="d-flex flex-column justify-content-center gap-2" id="create-documents-list">
+            Liste des documments à fournir par les candidats:
+            <aside> <!-- where the document will be added when the button is clicked-->
+            </aside>
+            <button type="button" id="create-add-doc-btn" class="btn btn-other">Ajouter un document</button>
+        </article>
+
+        <hr>
+        <article class="d-flex align-items-center gap-2">
+            Manageur:
+            <aside class="d-flex align-items-center gap-2">
+                {{>components/large-input type="text" name="managerLastname" placeholder="Nom"}}
+                {{>components/large-input type="text" name="managerFirstname" placeholder="Prénom"}}
+            </aside>
+        </article>
+    </section>
+
+    <div id="error-message" class="mb-3"></div>
+
+    <footer class="modal-footer d-flex justify-content-start">
+        <button type="submit" class="btn btn-update">Submit</button>
+        <button type="button" class="open-close-create-offer btn btn-add btn-cancel">Cancel</button>
+    </footer>
+</form>

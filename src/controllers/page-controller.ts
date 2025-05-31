@@ -4,10 +4,11 @@ import { connexionInputs, registrationInputs } from "../helpers/types/authentica
 import { ManageUserCard, OfferCard } from "../helpers/types/card";
 import { CANDIDATE_FILTERS, MANAGE_OFFER_FILTERS, MANAGE_USER_FILTERS } from "../helpers/types/filters";
 import { PaginateResponse } from "../middlewares/types/PaginateResponse";
-import { OrganizationRequest } from "../models/entities/organization";
+import {Organization, OrganizationRequest} from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
 import * as OrganizationService from '../models/services/organization-service';
+import {getAllOffersConstants} from "../models/services/offer-services";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -63,7 +64,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
 export const recruiter = (req: Request, res: Response) => {
     const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
 
-    res.render('users', {
+    res.render('recruiter', {
         role: UserType.recruiter,
         pageTitle: 'Gérer les offres',
         navTitles: [
@@ -73,6 +74,7 @@ export const recruiter = (req: Request, res: Response) => {
         ],
         cards: buildOrganizationOfferCard(content),
         pagination: pagination,
+        organizationConstants: getAllOffersConstants(),
         filters: MANAGE_OFFER_FILTERS,
     });
 }
@@ -96,10 +98,11 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
         cards: buildOfferCard(content),
         pagination: pagination,
         filters: CANDIDATE_FILTERS,
-        organizationDetails: organizations.map(organization => ({
-            name: organization.name,
-            siren: organization.siren
-        })),
+        organizationDetails: organizations.map((organization: Organization) => ({
+                name: organization.name,
+                siren: organization.siren
+            })
+        )
     })
 }
 

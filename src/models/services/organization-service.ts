@@ -86,3 +86,8 @@ export const deleteOffer = async (cardId: number): Promise<void> => {
     // this call might throw an exception
     await OfferRepository.deleteOffer(cardId);
 };
+
+export const createJobDescription = async (data: any, email: string): Promise<void> => {
+    // this call might throw an exception
+    await OfferRepository.createJobDescription(data, email)
+}

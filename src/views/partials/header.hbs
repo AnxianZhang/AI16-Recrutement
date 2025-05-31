@@ -12,6 +12,10 @@
                 </li>
             </ul>
             <aside class="d-flex align-items-center gap-2">
+                <!-- the specific modal is in recruiter.hbs file -->
+                {{#if (isRecruiter role)}}
+                    <button class="btn btn-update" id="add-organization-offer">Ajouter une offre</button>
+                {{/if}}
                 <button class="btn btn-add" data-open-modal="organization">{{navTitles.[2].name}}</button>
                 <button class="btn btn-remove" id="logout-btn">Se déconnecter</button>
                 {{#if (isAdmin role)}}
