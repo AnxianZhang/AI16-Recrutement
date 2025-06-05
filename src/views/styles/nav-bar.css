@@ -6,6 +6,13 @@
 .navbar-custom .nav-link {
     color: white;
     font-style: italic;
+    text-decoration: underline 0.1em rgba(0, 0, 0, 0);
+    transition: text-decoration-color 200ms;
+
+}
+
+.navbar-custom .nav-link:hover {
+    text-decoration-color: rgba(255, 255, 255, 1);
 }
 
 .navbar-custom .profile-icon {

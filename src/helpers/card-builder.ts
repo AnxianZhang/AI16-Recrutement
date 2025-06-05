@@ -14,12 +14,14 @@ interface CardButton {
 interface CardResponse {
     type: CardTypes,
     contents: Card[],
+    apiClick?: string,
     buttons: CardButton[]
 }
 
 export const buildOfferCard = (content: Card[]): CardResponse => ({
     type: CardTypes.OFFER,
     contents: content,
+    apiClick: "/api/card/offer/details/__CARD_ID__",
     buttons: [
         {
             name: "Candidater",
@@ -28,9 +30,17 @@ export const buildOfferCard = (content: Card[]): CardResponse => ({
     ],
 })
 
+export const buildMyJobApplicationCard = (content: Card[]): CardResponse => ({
+    type: CardTypes.OFFER,
+    contents: content,
+    apiClick: "/api/card/offer/details/__CARD_ID__/application",
+    buttons: [],
+})
+
 export const buildOrganizationOfferCard = (content: Card[]): CardResponse => ({
     type: CardTypes.ORGANIZATION_OFFER_CARD,
     contents: content,
+    apiClick: "/api/card/offer/details/__CARD_ID__",
     buttons: [
         {
             name: "Modifier",

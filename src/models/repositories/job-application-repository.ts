@@ -27,3 +27,17 @@ export const getJobApplicationExists = async (idPerson: number, numOffer: number
         throw error;
     }
 };
+
+export const getJobApplicationByIdPersonAndNumOffer = async (idPerson: number, numOffer: number): Promise<Attachment[]> => {
+    const client = await connectDatabase();
+
+    try {
+        const [rows] = await client.query<(RowDataPacket & Attachment)[]>(
+            `SELECT * FROM Attachment WHERE idPerson = ? AND offerNum = ?;`,
+            [idPerson, numOffer]
+        );
+        return rows.length > 0 ? rows : [];
+    } catch (error) {
+        throw error;
+    }
+}

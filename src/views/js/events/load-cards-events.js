@@ -1,5 +1,6 @@
 import {ApiCall} from "./api-call.js";
 import {deleteOffer, updateOfferEvents} from "./organization-offer-events.js";
+import { downloadJobApplication } from './card-details-container.js';
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
@@ -18,7 +19,8 @@ const getAllEnabledFilterParamsData = () => {
         const name = input.name;
         const type = input.type;
 
-        if (!result[name]) result[name] = {name, type, entities: []};
+        if (!result[name])
+            result[name] = {name, type, entities: []};
 
         result[name].entities.push(input.id);
         return result;
@@ -46,7 +48,8 @@ const attachDynamicsEvents = () => {
 
 const loadCards = async (data) => {
     let apiToCall;
-    if (pageTitleToApiUrl.has(document.title)) apiToCall = pageTitleToApiUrl.get(document.title);
+    if (pageTitleToApiUrl.has(document.title))
+        apiToCall = pageTitleToApiUrl.get(document.title);
 
     const result = await ApiCall.post(apiToCall, data);
 
@@ -82,15 +85,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!card || !card.dataset.cardId) return;
 
         const cardId = card.dataset.cardId;
+        const apiCall = card.dataset.apiClick.replace('__CARD_ID__', cardId);
         try {
-            const response = await ApiCall.get(`/api/card/offer/details/${cardId}`)
-
+            const response = await ApiCall.get(apiCall);
             document.querySelector('#content-detail-container').innerHTML = await response.text();
             document.querySelector("#card-details-container #update-offer")?.addEventListener("click", () =>
                 updateOfferEvents(cardId)
             )
-            document.querySelector('#card-details-container #delete-offer').addEventListener('click', () => deleteOffer(cardId));
-
+            document.querySelector('#card-details-container #delete-offer')?.addEventListener('click', () => deleteOffer(cardId));
+            document.querySelector('#download-job-application')?.addEventListener('click', () => downloadJobApplication(cardId));
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
         }

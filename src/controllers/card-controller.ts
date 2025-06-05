@@ -1,11 +1,11 @@
-import {Request, Response} from "express";
-import {renderPartialResponse, sendJsonResponse} from "../helpers/send-json-response";
-import {PaginateResponse} from "../middlewares/types/PaginateResponse";
-import {OfferCard} from "../helpers/types/card";
+import { Request, Response } from "express";
+import {renderPartialResponse, sendJsonResponse } from "../helpers/send-json-response";
+import { PaginateResponse } from "../middlewares/types/PaginateResponse";
+import { OfferCard } from "../helpers/types/card";
 import {buildOfferCard} from "../helpers/card-builder";
-import {JobOfferDetails} from "../models/entities/organization";
-import {getAllOffersConstants, getJobOfferDetails} from "../models/services/offer-services";
-import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
+import { JobOfferDetails } from "../models/entities/organization";
+import {getAllOffersConstants, getJobOfferDetails, getRequiredDocuments} from "../models/services/offer-services";
+import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 import {isCandidate, isRecruiter} from "../helpers/role-utils";
 import {HttpSuccess} from "../helpers/types/http-response/http-status";
@@ -38,12 +38,28 @@ export const detailsOffer = async (req: AuthenticateTokenRequest, res: Response)
     }
 }
 
+export const detailsMyApplication = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    const cardId: number = parseInt(req.params.id);
+
+    try {
+        const offerDetails: JobOfferDetails = await getJobOfferDetails(cardId);
+        const offerDocuments = await getRequiredDocuments(cardId);
+        renderPartialResponse(res, 'offer-card-details-container', {...offerDetails,
+            myApplicationPage: true,
+            title: "Ma candidature",
+            additionnalDetail: offerDocuments
+        })
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+}
+
 export const requiredDocumentsOffer = async (req: Request, res: Response): Promise<void> => {
     const cardId: number = parseInt(req.params.id);
 
     try {
         const offerDetails: JobOfferDetails = await getJobOfferDetails(cardId);
-        renderPartialResponse(res, 'create-application-modal', {requiredDocuments: offerDetails.requiredDocuments})
+        renderPartialResponse(res, 'create-application-modal', { requiredDocuments: offerDetails.requiredDocuments })
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }

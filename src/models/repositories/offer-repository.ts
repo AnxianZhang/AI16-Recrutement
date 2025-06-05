@@ -39,6 +39,26 @@ export const canRecruiterAccessToThisOffer = async (offerId: number, email: stri
     }
 }
 
+export const getJobRequiredDocumentById = async (jobId: number): Promise<RequiredDocument[]> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        const [documents] = await connection.execute<(RowDataPacket & RequiredDocument)[]>(
+            `
+            SELECT d.documentName
+            FROM jobdescription as j
+            INNER JOIN RequiredDocument AS d ON d.jobId = j.id
+            WHERE d.jobId = ?
+            `, toSQLValues(jobId)
+        );
+
+        return documents.map(document => document.documentName);
+    } catch (error) {
+        throw error;
+    }
+
+}
+
 export const getOfferDetailsById = async (offerId: number): Promise<JobOfferDetails | undefined> => {
     const connection: Pool = await connectDatabase();
     let jobOfferDetails: (RowDataPacket & JobOfferDetails)[] = [];
