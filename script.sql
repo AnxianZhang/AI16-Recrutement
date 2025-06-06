@@ -28,7 +28,7 @@ CREATE TABLE User
 (
     idPerson  INTEGER PRIMARY KEY,
     email     VARCHAR(50) NOT NULL UNIQUE,
-    password  VARCHAR(50) NOT NULL,
+    password  VARCHAR(1000) NOT NULL,
     createdAt TIMESTAMP   NOT NULL,
     status    ENUM ('actif', 'inactif'),
     userType  ENUM ('candidate', 'recruiter', 'administrator') NOT NULL,
