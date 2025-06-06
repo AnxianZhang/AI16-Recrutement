@@ -33,6 +33,7 @@ const getOfferDomDataObjects = () => ({
     salaryPerPeriod: document.querySelector("#card-details-container #offer-salaryPerPeriod"),
     offerStatus: document.querySelector("#card-details-container #offer-status"),
     offerValidityDate: document.querySelector("#offer-validity-date"),
+    additionalInfo: document.querySelector("#card-details-container #additional-info"),
 });
 
 /**
@@ -175,6 +176,7 @@ const updateOffer = async () => {
         id: "work-schedule",
         class: "form-control d-inline w-auto my-2"
     });
+    replaceElementWithInput(domObjects.additionalInfo, "input", {id: "additional-info", class: "form-control mb-2"})
     replaceElementWithInput(domObjects.description, "textarea", {id: "job-description", class: "form-control mb-2"});
     replaceElementWithInput(domObjects.missions, "textarea", {id: "missions", class: "form-control mb-2"});
     replaceElementWithInput(domObjects.salaryRange, "input", {

@@ -1,14 +1,21 @@
-import { Request, Response } from "express";
-import { buildManageUserCard, buildMyJobApplicationCard, buildOfferCard, buildOrganizationOfferCard } from "../helpers/card-builder";
-import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
-import { ManageUserCard, OfferCard } from "../helpers/types/card";
-import { CANDIDATE_FILTERS, MANAGE_OFFER_FILTERS, MANAGE_USER_FILTERS } from "../helpers/types/filters";
-import { PaginateResponse } from "../middlewares/types/PaginateResponse";
+import {Request, Response} from "express";
+import {connexionInputs, registrationInputs} from "../helpers/types/authentication-inputs";
+import {CANDIDATE_FILTERS, MANAGE_OFFER_FILTERS, MANAGE_USER_FILTERS} from "../helpers/types/filters";
+import {PaginateResponse} from "../middlewares/types/PaginateResponse";
 import {Organization, OrganizationRequest} from "../models/entities/organization";
-import { UserType } from "../models/entities/user";
+import {UserType} from "../models/entities/user";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
+import {ManageUserCard, OfferCard} from "../helpers/types/card";
+import {
+    buildManageUserCard,
+    buildMyJobApplicationCard,
+    buildOfferCard,
+    buildOrganizationOfferCard
+} from "../helpers/card-builder";
 import * as OrganizationService from '../models/services/organization-service';
 import {getAllOffersConstants} from "../models/services/offer-services";
+import {getJobIds} from "../models/services/organization-service";
+import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -61,7 +68,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
     })
 }
 
-export const recruiter = (req: Request, res: Response) => {
+export const recruiter = async (req: AuthenticateTokenRequest, res: Response) => {
     const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
 
     res.render('recruiter', {
@@ -75,6 +82,7 @@ export const recruiter = (req: Request, res: Response) => {
         cards: buildOrganizationOfferCard(content),
         pagination: pagination,
         organizationConstants: getAllOffersConstants(),
+        jobIds: await getJobIds(req.user?.email ?? ''),
         filters: MANAGE_OFFER_FILTERS,
     });
 }

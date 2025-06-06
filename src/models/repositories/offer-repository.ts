@@ -4,6 +4,7 @@ import {connectDatabase, toSQLValues} from "../configs/database";
 import {RequiredDocument, JobOfferDetails} from "../entities/organization";
 import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
 import {HttpError} from "../../helpers/types/http-response/http-status";
+import {getRecruiterSiren} from "./organization-repository";
 
 export const canRecruiterAccessToThisOffer = async (offerId: number, email: string | undefined): Promise<boolean> => {
     const connection: Pool = await connectDatabase();
@@ -79,6 +80,7 @@ export const getOfferDetailsById = async (offerId: number): Promise<JobOfferDeta
                     j.salaryUnit,
                     o.name AS 'organizationName', o.headquarters,
                     OO.status,
+                    OO.additionalInfo,
                     DATE_FORMAT(OO.validDate, '%d-%m-%Y') AS validDate
              FROM jobdescription as j
                       INNER JOIN organization AS o on j.siren = o.siren
@@ -103,6 +105,49 @@ export const getOfferDetailsById = async (offerId: number): Promise<JobOfferDeta
     return jobOfferDetails.length > 0 ? jobOfferDetails[0] : undefined;
 }
 
+export const createOffer = async ({expirationDate, offerStatus, jobId, otherData}: {
+    expirationDate: string;
+    offerStatus: string;
+    jobId: number;
+    otherData: string;
+}, email: string) => {
+    const connection: Pool = await connectDatabase();
+    const siren: string = await getRecruiterSiren(email);
+
+    if (!siren) {
+        throw new Ai16Exception({
+            type: HttpError.NOT_FOUND,
+            description: "Impossible de trouver l'organisation liée à cet utilisateur."
+        });
+    }
+
+    try {
+        const [rows] = await connection.query<(RowDataPacket & { count: number })[]>(`
+            SELECT COUNT(*) as count
+            FROM offer
+            WHERE status = ?
+              AND validDate = STR_TO_DATE(?, '%Y-%m-%d')
+              AND jobId = ?
+        `, [offerStatus, expirationDate, jobId]);
+
+        if (rows[0].count > 0) {
+            throw new Ai16Exception({
+                type: HttpError.CONFLICT,
+                description: "L'offre existe déjà"
+            });
+        }
+
+        await connection.query(`
+            INSERT INTO offer (jobId, status, validDate, publishedDate, additionalInfo)
+            VALUES (?, ?, STR_TO_DATE(?, '%Y-%m-%d'), NOW(), ?)
+        `, toSQLValues(jobId, offerStatus, expirationDate, otherData));
+
+    } catch (e) {
+        throw e;
+    }
+}
+
+
 export const updateJobOfferDetails = async (parsedId: number, data: any): Promise<JobOfferDetails | undefined> => {
     const connection: Pool = await connectDatabase();
 
@@ -111,7 +156,7 @@ export const updateJobOfferDetails = async (parsedId: number, data: any): Promis
             `UPDATE jobdescription J JOIN offer O
              ON J.id = O.jobId
                  SET
-                     J.jobName = ?, J.jobType = ?, J.employmentStatus = ?, J.workSchedule = ?, J.jobDescription = ?, J.missions = ?, J.salaryRange = ?, J.salaryPerPeriod = ?, J.salaryUnit = ?, O.status = ?, O.validDate = STR_TO_DATE(?, '%d-%m-%Y')
+                     J.jobName = ?, J.jobType = ?, J.employmentStatus = ?, J.workSchedule = ?, J.jobDescription = ?, J.missions = ?, J.salaryRange = ?, J.salaryPerPeriod = ?, J.salaryUnit = ?, O.status = ?, O.validDate = STR_TO_DATE(?, '%d-%m-%Y'), O.additionalInfo = ?
              WHERE O.num = ?`,
             toSQLValues(
                 data.jobName,
@@ -126,6 +171,7 @@ export const updateJobOfferDetails = async (parsedId: number, data: any): Promis
                 data.offerStatus,
                 data.validDate,
                 parsedId,
+                data.additionalInfo
             )
         );
 
@@ -213,12 +259,8 @@ export const createJobDescription = async (data: any, email: string): Promise<vo
     const connection: Pool = await connectDatabase();
 
     try {
-        const [orgRows] = await connection.query<(RowDataPacket & { siren: string })[]>(
-            `SELECT siren FROM user WHERE email = ?`,
-            toSQLValues(email)
-        );
+        const siren: string = await getRecruiterSiren(email);
 
-        const siren: string = orgRows[0]?.siren;
         if (!siren) {
             throw new Ai16Exception({
                 type: HttpError.NOT_FOUND,
@@ -227,7 +269,7 @@ export const createJobDescription = async (data: any, email: string): Promise<vo
         }
 
         const [existingJobDescriptions] = await connection.query<(RowDataPacket & { idJobDescription: number })[]>(
-            `SELECT idJobDescription
+            `SELECT id AS idJobDescription
              FROM jobdescription
              WHERE siren = ?
                AND jobName = ?
@@ -245,7 +287,10 @@ export const createJobDescription = async (data: any, email: string): Promise<vo
 
         let managerId: number;
         const [personRows] = await connection.query<(RowDataPacket & { idPerson: number })[]>(
-            `SELECT idPerson FROM person WHERE firstname = ? AND lastname = ?`,
+            `SELECT idPerson
+             FROM person
+             WHERE firstname = ?
+               AND lastname = ?`,
             toSQLValues(data.managerFirstname, data.managerLastname)
         );
 
@@ -253,28 +298,32 @@ export const createJobDescription = async (data: any, email: string): Promise<vo
             managerId = personRows[0].idPerson;
         } else {
             const [personInsertResult] = await connection.query<ResultSetHeader>(
-                `INSERT INTO person (firstname, lastname) VALUES (?, ?)`,
+                `INSERT INTO person (firstname, lastname)
+                 VALUES (?, ?)`,
                 toSQLValues(data.managerFirstname, data.managerLastname)
             );
             managerId = personInsertResult.insertId;
         }
 
         const [existingJobTypes] = await connection.query<(RowDataPacket & { label: string })[]>(
-            `SELECT label FROM JobType WHERE label = ?`,
+            `SELECT label
+             FROM JobType
+             WHERE label = ?`,
             toSQLValues(data.jobType)
         );
 
         if (existingJobTypes.length === 0) {
             await connection.query(
-                `INSERT INTO JobType (label) VALUES (?)`,
+                `INSERT INTO JobType (label)
+                 VALUES (?)`,
                 toSQLValues(data.jobType)
             );
         }
 
         const [jobDescriptionResult] = await connection.query<ResultSetHeader>(
             `INSERT INTO jobdescription (siren, jobName, jobType, employmentStatus, idManager,
-                                        workSchedule, jobDescription, missions,
-                                        salaryRange, salaryPerPeriod, salaryUnit)
+                                         workSchedule, jobDescription, missions,
+                                         salaryRange, salaryPerPeriod, salaryUnit)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             toSQLValues(
                 siren,
@@ -295,7 +344,8 @@ export const createJobDescription = async (data: any, email: string): Promise<vo
 
         for (const docName of data.documents) {
             await connection.query(
-                `INSERT INTO RequiredDocument (jobId, documentName) VALUES (?, ?)`,
+                `INSERT INTO RequiredDocument (jobId, documentName)
+                 VALUES (?, ?)`,
                 toSQLValues(jobDescriptionId, docName)
             );
         }

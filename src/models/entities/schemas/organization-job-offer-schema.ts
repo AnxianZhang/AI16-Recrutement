@@ -43,6 +43,10 @@ export const organizationUpdateOfferSchema = {
         cardId: {
             type: 'string',
             minLength: 1
+        },
+        additionalInfo: {
+            type: 'string',
+            minLength: 1,
         }
     },
     allOf: [
@@ -58,7 +62,7 @@ export const organizationUpdateOfferSchema = {
                     'jobType', 'jobName', 'employmentStatus',
                     'description', 'missions', 'workSchedule',
                     'salaryRange', 'salaryUnit', 'salaryPerPeriod',
-                    'documents', 'validDate', 'cardId', 'offerStatus'
+                    'documents', 'validDate', 'cardId', 'offerStatus', 'additionalInfo'
                 ],
                 properties: {
                     documents: {
@@ -72,7 +76,7 @@ export const organizationUpdateOfferSchema = {
 };
 
 
-export const organizationCreateOfferSchema = {
+export const organizationCreateJobSchema = {
     type: 'object',
     properties: {
         createOrganizationAction: {type: 'string', minLength: 1},
@@ -125,3 +129,15 @@ export const organizationCreateOfferSchema = {
     ],
     additionalProperties: false
 };
+
+export const organizationCreateOfferSchema = {
+    type: 'object',
+    properties: {
+        createOrganizationAction: {type: 'string', minLength: 1},
+        jobId: {type: 'string', minLength: 1},
+        offerStatus: {type: 'string', minLength: 1},
+        expirationDate: {type: 'string', minLength: 1},
+        otherData: {type: 'string', minLength: 1}
+    },
+    additionalProperties: false,
+}
