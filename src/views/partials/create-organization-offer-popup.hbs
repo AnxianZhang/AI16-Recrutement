@@ -1,10 +1,4 @@
-<!--<p>Liste des documments à fournir pour l'</p>-->
-<!--<p id="create-documents-list"></p>-->
-
-<p id="create-offer-status"></p>
-<p id="create-offer-validity-date"></p>
-
-<form id="add-new-offer-container" class="modal modal-dialog modal-content" method="POST" action="/api/organization/jobDescription">
+<form id="add-new-offer-container" class="modal modal-dialog modal-content">
     <header class="modal-header">
         <h5 class="modal-title">Ajouter une fiche de poste</h5>
         <button type="button" class="open-close-create-offer btn-close" data-bs-dismiss="modal"
@@ -21,7 +15,7 @@
             Ajouter une offre
         </label>
     </section>
-    <section class="modal-body">
+    <section class="modal-body" id="add-job">
         <article class="d-flex align-items-center gap-2">
             {{>components/large-input type="text" name="jobName" placeholder="Nom"}}
             :
@@ -70,6 +64,24 @@
             </aside>
         </article>
     </section>
+
+    <section class="modal-body d-flex flex-wrap align-items-center gap-2 justify-content-between d-none" id="add-offer">
+        <select name="jobId" class="form-select flex-grow-1">
+            <option value="" disabled selected>Fiche de poste</option>
+            {{#each jobIds}}
+                <option value="{{id}}">{{id}}: {{jobName}}</option>
+            {{/each}}
+        </select>
+        <select name="offerStatus" class="form-select flex-grow-1">
+            <option value="" disabled selected>Status</option>
+            {{#each constants.status}}
+                <option value="{{this}}">{{this}}</option>
+            {{/each}}
+        </select>
+        {{>components/large-input type="date" name="expirationDate" placeholder="Date d'expiration" class="flex-grow-1"}}
+        <textarea name="otherData" placeholder="Autre information" class="form-control flex-grow-1 mb-2"></textarea>
+    </section>
+
 
     <div id="error-message" class="mb-3"></div>
 

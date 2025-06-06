@@ -1,9 +1,9 @@
-import { Ai16Exception } from "../../helpers/types/http-response/ai16-Exception";
-import { HttpError } from "../../helpers/types/http-response/http-status";
-import { Organization } from "../entities/organization";
+import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
+import {HttpError} from "../../helpers/types/http-response/http-status";
+import {Organization} from "../entities/organization";
 import * as OrganizationRepository from "../repositories/organization-repository";
 import * as OfferRepository from "../repositories/offer-repository";
-import { checkIsUserRecruiterInOrganizationOrThrow } from "./user-service";
+import {checkIsUserRecruiterInOrganizationOrThrow} from "./user-service";
 
 const getOrganizationOrThrow = async (siren: string): Promise<Organization> => {
     const organization = await OrganizationRepository.getOrganizationBySiren(siren);
@@ -40,15 +40,15 @@ export const createOrganization = async (name: string, siren: string, headquarte
             description: 'SIREN already exists'
         });
     }
-    
+
     await OrganizationRepository.createOrganization(name, siren, headquarters, typeOrganization);
 }
 
 export const updateOrganizationBySiren = async (
-    email: string, 
-    siren: string, 
-    name: string, 
-    headquarters: string, 
+    email: string,
+    siren: string,
+    name: string,
+    headquarters: string,
     typeOrganization: string
 ): Promise<Organization> => {
     const organization = await getOrganizationOrThrow(siren);
@@ -75,6 +75,15 @@ export const deleteOrganizationBySiren = async (email: string, siren: string): P
 
     await OrganizationRepository.deleteOrganizationBySiren(organization.siren);
     return;
+}
+
+export const getJobIds = async (email: string) => {
+    return await OrganizationRepository.getJobIds(email);
+}
+
+export const createOffer = async (data: any, email: string): Promise<void> => {
+    // this call might throw an exception
+    await OfferRepository.createOffer(data, email);
 }
 
 export const updateOffer = async (parsedId: number, data: any): Promise<void> => {

@@ -9,6 +9,8 @@ import {ManageUserCard, OfferCard} from "../helpers/types/card";
 import {buildManageUserCard, buildOfferCard, buildOrganizationOfferCard} from "../helpers/card-builder";
 import * as OrganizationService from '../models/services/organization-service';
 import {getAllOffersConstants} from "../models/services/offer-services";
+import {getJobIds} from "../models/services/organization-service";
+import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -61,7 +63,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
     })
 }
 
-export const recruiter = (req: Request, res: Response) => {
+export const recruiter = async (req: AuthenticateTokenRequest, res: Response) => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals.paginatedData;
 
     res.render('recruiter', {
@@ -75,6 +77,7 @@ export const recruiter = (req: Request, res: Response) => {
         cards: buildOrganizationOfferCard(content),
         pagination: pagination,
         organizationConstants: getAllOffersConstants(),
+        jobIds: await getJobIds(req.user?.email ?? ''),
         filters: MANAGE_OFFER_FILTERS,
     });
 }

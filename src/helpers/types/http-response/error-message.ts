@@ -37,6 +37,7 @@ export enum SuccessMessages {
 
     OFFER_UPDATED = "The offer is updated",
     OFFER_DELETED = "The offer is deleted",
+    OFFER_CREATE = "The offer is created",
 
     OFFER_CONSTANT_OK = "Constant retrieved",
 

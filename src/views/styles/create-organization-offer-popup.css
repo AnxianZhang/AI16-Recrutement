@@ -16,7 +16,11 @@ form#add-new-offer-container.show {
     gap: .25em;
 }
 
-form#add-new-offer-container #create-documents-list button{
+form#add-new-offer-container #create-documents-list button {
     width: fit-content;
     align-self: center;
+}
+
+form#add-new-offer-container section#add-offer > select{
+    width: fit-content;
 }
