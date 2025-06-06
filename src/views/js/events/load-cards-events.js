@@ -1,6 +1,7 @@
-import {ApiCall} from "./api-call.js";
-import {deleteOffer, updateOfferEvents} from "./organization-offer-events.js";
+import { deleteAccount, setAccountAdmin, changeToInputs } from './admin-card-details-container.js';
+import { ApiCall } from "./api-call.js";
 import { downloadJobApplication } from './card-details-container.js';
+import { deleteOffer, updateOfferEvents } from "./organization-offer-events.js";
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
@@ -94,6 +95,10 @@ document.addEventListener('DOMContentLoaded', () => {
             )
             document.querySelector('#card-details-container #delete-offer')?.addEventListener('click', () => deleteOffer(cardId));
             document.querySelector('#download-job-application')?.addEventListener('click', () => downloadJobApplication(cardId));
+
+            document.querySelector('#btn-update-user')?.addEventListener('click', () => changeToInputs(cardId));
+            document.querySelector('#btn-remove-user')?.addEventListener('click', () => deleteAccount(cardId));
+            document.querySelector('#btn-set-admin-user')?.addEventListener('click', () => setAccountAdmin(cardId));
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
         }

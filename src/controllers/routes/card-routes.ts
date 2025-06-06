@@ -5,6 +5,7 @@ import {OfferFilterBuilder} from "../../models/repositories/type/filter-builder"
 import {
     detailsMyApplication,
     detailsOffer,
+    detailsUser,
     filterOffers,
     getOffersConstants,
     requiredDocumentsOffer
@@ -15,10 +16,11 @@ import {UserType} from "../../models/entities/user";
 
 const cardRouter: Router = Router();
 
-cardRouter.post('/', paginateData<OfferCard>(OfferFilterBuilder), filterOffers);
-cardRouter.get('/constants', authenticateToken, checkUserRole(UserType.recruiter), getOffersConstants);
-cardRouter.get('/details/:id', authenticateToken,detailsOffer);
-cardRouter.get('/details/:id/application', detailsMyApplication);
-cardRouter.get('/details/:id/documents', requiredDocumentsOffer);
+cardRouter.post('/offer/', paginateData<OfferCard>(OfferFilterBuilder), filterOffers);
+cardRouter.get('/offer/constants', authenticateToken, checkUserRole(UserType.recruiter), getOffersConstants);
+cardRouter.get('/offer/details/:id', authenticateToken,detailsOffer);
+cardRouter.get('/offer/details/:id/application', detailsMyApplication);
+cardRouter.get('/offer/details/:id/documents', requiredDocumentsOffer);
+cardRouter.get('/user/details/:id', detailsUser);
 
 export default cardRouter;

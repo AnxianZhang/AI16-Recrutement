@@ -10,6 +10,7 @@ import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-toke
 import {isCandidate, isRecruiter} from "../helpers/role-utils";
 import {HttpSuccess} from "../helpers/types/http-response/http-status";
 import {SuccessMessages} from "../helpers/types/http-response/error-message";
+import * as UserService from "../models/services/user-service";
 
 export const filterOffers = async (req: Request, res: Response): Promise<void> => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals?.paginatedData;
@@ -73,3 +74,19 @@ export const getOffersConstants = (req: Request, res: Response) => {
         contents: offerConstants
     })
 }
+
+export const detailsUser = async (req: Request, res: Response): Promise<void> => {
+    const cardId: number = parseInt(req.params.id);
+
+    try {
+        const user = await UserService.getUserById(cardId);
+        const formattedDate = `${user.createdAt.getDate()}/${user.createdAt.getMonth()}/${user.createdAt.getFullYear()}`;
+        renderPartialResponse(res, 'admin-offer-card-details-container', {
+            ...user,
+            createdAt: formattedDate,
+        });
+    } catch (e) {
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+}
+

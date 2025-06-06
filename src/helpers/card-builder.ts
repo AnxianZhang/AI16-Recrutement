@@ -52,6 +52,7 @@ export const buildOrganizationOfferCard = (content: Card[]): CardResponse => ({
 export const buildManageUserCard = (content: Card[]): CardResponse => ({
     type: CardTypes.MANAGE_USER,
     contents: content,
+    apiClick: "/api/card/user/details/__CARD_ID__",
     buttons: [
         {
             name: 'Mettre à jour',

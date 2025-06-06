@@ -33,8 +33,8 @@ CREATE TABLE User
     status    ENUM ('actif', 'inactif'),
     userType  ENUM ('candidate', 'recruiter', 'administrator') NOT NULL,
     siren     VARCHAR(30),
+    phoneNumber VARCHAR(10),
 
-    CONSTRAINT PK_USER_ID FOREIGN KEY (idPerson) REFERENCES Person (idPerson),
     CONSTRAINT FK_USER_AFFECTED_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren),
     CONSTRAINT CK_RECRUITER_SIREN CHECK((userType = 'recruiter' AND siren IS NOT NULL) OR (userType <> 'recruiter' AND siren IS NULL))
 );
@@ -49,7 +49,7 @@ CREATE TABLE OrganizationRequest
     typeOrganization VARCHAR(30),
     status          ENUM('REJECTED', 'PENDING', 'ACCEPTED'),
 
-    CONSTRAINT FK_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson),
+    CONSTRAINT FK_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson) ON DELETE CASCADE,
     CONSTRAINT FK_ORGANIZATION_REQUEST_ORGANIZATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
 );
 
@@ -60,7 +60,7 @@ CREATE TABLE JoinOrganizationRequest
     siren       VARCHAR(50),
     status      ENUM('REJECTED', 'PENDING', 'ACCEPTED'),
 
-    CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson),
+    CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson) ON DELETE CASCADE,
     CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren)
 );
 
@@ -164,12 +164,12 @@ VALUES (1, 'Anxian', 'Zhang'),
        (5, 'Lounis', 'Ahmed');
 
 INSERT INTO User
-VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactif', 'administrator', NULL),
-       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'actif', 'administrator', NULL),
-       (3, 'soltan@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'recruiter', '000 1100 10000 0000'),
-       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'candidate', NULL),
-       (5, 'lounis@gmail.com', 'APINodeJS|SR10', NOW(), 'actif', 'recruiter', '000 0110 00000 0000');
-
+VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactif', 'administrator', NULL, '0102030405'),
+       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'actif', 'administrator', NULL, NULL),
+       (3, 'soltan@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'recruiter', '000 1100 10000 0000', '0102030405'),
+       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'candidate', NULL, '0102030405'),
+       (5, 'lounis@gmail.com', 'APINodeJS|SR10', NOW(), 'actif', 'recruiter', '000 0110 00000 0000', NULL);
+       
 INSERT INTO Admin
 VALUES (1),
        (2);

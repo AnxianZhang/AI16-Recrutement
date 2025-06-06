@@ -37,7 +37,7 @@ app.use('/', layoutRoute);
 
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
-app.use('/api/card/offer', cardRouter);
+app.use('/api/card', cardRouter);
 app.use('/api/organizationRequest', organizationRequestRouter);
 app.use('/api/organization', organizationRouter);
 app.use('/api/joinOrganizationRequest', joinOrganizationRequestRouter);
