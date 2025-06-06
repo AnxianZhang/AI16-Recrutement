@@ -8,7 +8,7 @@ export const checkIsUserRecruiterInOrganizationOrThrow = async (email: string, s
     const user = await UserRepository.getUserByEmail(email);
     if (user?.userType === UserType.administrator) { return; }
 
-    if (user === undefined || user.siren === undefined || user.siren !== siren) {
+    if (!user || !user.siren || user.siren !== siren) {
         throw new Ai16Exception({
             type: HttpError.UNAUTHORISED,
             description: 'User is not recruiter in the organization',
