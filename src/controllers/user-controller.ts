@@ -33,10 +33,9 @@ export const deleteUser = async (req: Request, res: Response): Promise<void> => 
         sendJsonResponse(res, {
             type: HttpSuccess.ACCEPTED,
             description: SuccessMessages.USER_DELETED,
-            contents: {},
         });
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }
 
@@ -49,10 +48,9 @@ export const setUserAdmin = async (req: Request, res: Response): Promise<void> =
         sendJsonResponse(res, {
             type: HttpSuccess.ACCEPTED,
             description: SuccessMessages.USER_SET_ADMIN,
-            contents: {},
         });
     } catch (error) {
-        console.error(error);
+        throw error;
     }
 }
 
@@ -66,9 +64,8 @@ export const updateUser = async (req: Request, res: Response): Promise<void> => 
         sendJsonResponse(res, {
             type: HttpSuccess.ACCEPTED,
             description: SuccessMessages.USER_UPDATED,
-            contents: {},
         })
     } catch (error) {
-        console.error(error);
+        throw error;
     }
 }
