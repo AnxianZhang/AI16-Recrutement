@@ -78,7 +78,7 @@ export class OfferFilterBuilder extends FilterBuilder {
 export class ManageUserFilterBuilder extends FilterBuilder {
     protected override defaultQuery(): string {
         return `
-            SELECT CONCAT(P.lastName, ' ', P.firstName) AS name, U.userType as subName, U.email, U.status
+            SELECT CONCAT(P.lastName, ' ', P.firstName) AS name, U.userType as subName, U.email, U.status, U.idPerson AS cardId
             FROM person P
                      INNER JOIN user U ON P.idPerson = U.idPerson
         `;

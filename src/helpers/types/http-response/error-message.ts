@@ -45,5 +45,8 @@ export enum SuccessMessages {
     OFFERS_FILTERED = "Successfully filtered offers",
     
     // Job applications
-    JOB_APPLICATION_CREATED = "Job application successfully created"
+    JOB_APPLICATION_CREATED = "Job application successfully created",
+    USER_DELETED = "User is successfully deleted",
+    USER_UPDATED = "User is successfully updated",
+    USER_SET_ADMIN = "User is successfully set as Admin",
 }

@@ -98,3 +98,64 @@ export const updateUserToRecruiterByIdPerson = async (idPerson: number, siren: s
         throw error;
     }
 }
+
+export const updateUserToAdminByIdPerson = async (idPerson: number): Promise<void> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.execute<ResultSetHeader>(
+            `UPDATE User SET userType = ? WHERE idPerson = ?`,
+            toSQLValues(UserType.administrator, idPerson),
+        )
+    } catch (error) {
+        throw error;
+    }
+}
+
+export const updateUserByIdPerson = async (idPerson: number, firstName: string, lastName: string, email: string, phoneNumber: string): Promise<void> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.execute<ResultSetHeader>(
+            `UPDATE Person SET
+            firstName = ?, lastName = ?
+            WHERE idPerson = ?`,
+            toSQLValues(firstName, lastName, idPerson)
+        );
+
+        await connection.execute<ResultSetHeader>(
+            `UPDATE User SET
+            email = ?, phoneNumber = ?
+            WHERE idPerson = ?`,
+            toSQLValues(email, phoneNumber, idPerson),
+        )
+    } catch (error) {
+        throw error;
+    }
+}
+
+export const deleteAdminByIdPerson = async (idPerson: number) => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.execute<ResultSetHeader>(
+            `DELETE FROM Admin WHERE idAdmin = ?`,
+            toSQLValues(idPerson),
+        );
+    } catch (error) {
+        throw error;
+    }
+}
+
+export const deleteUserByIdPerson = async (idPerson: number) => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.execute<ResultSetHeader>(
+            `DELETE FROM User WHERE idPerson = ?`,
+            toSQLValues(idPerson),
+        );
+    } catch (error) {
+        throw error;
+    }
+}

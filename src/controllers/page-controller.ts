@@ -45,7 +45,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
     const { content, pagination }: PaginateResponse<ManageUserCard> = res.locals.paginatedData;
     const notifications: OrganizationRequest[] = await OrganisationRequestsService.getAllOrganizationRequests();
 
-    res.render('users', {
+    res.render('admins', {
         role: UserType.administrator,
         pageTitle: 'Gérer les utilisateurs',
         navTitles: [
