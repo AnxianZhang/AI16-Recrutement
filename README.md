@@ -9,7 +9,8 @@ Livrable du TD 1:
 
 ___
 # How to run project
-## .env file
+## Configurations
+### .env file
 This file should be at the root of the project, and you need to specify the data bellow:
 ```dotenv
 ###############################################
@@ -38,6 +39,13 @@ EMAIL_PLATEFORM=
 
 # Directory where files uploaded by candidates will be stored
 INBOX_DIRECTORY=
+JOB_APPLICATION_DIRECTORY=
+```
+
+### .ssl directory
+To enable HTTPS locally, you'll need to install openssl and create a certificate with a private key in ./src/.ssl directory, like bellow
+```bash
+openssl req -x509 -newkey rsa:2048 -keyout server.key -out server.crt -days 365 -nodes
 ```
 
 ## Set up

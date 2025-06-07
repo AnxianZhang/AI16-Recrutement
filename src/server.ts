@@ -1,8 +1,25 @@
 import app from './app';
 import { PORT } from "./configs/env-constants";
 import { disconnectDatabase } from './models/configs/database';
+import https from "https";
+import fs from "fs";
 
-app.listen(PORT, (): void => {
+/**
+ * HTTP APP
+ */
+// app.listen(PORT, (): void => {
+//     console.log(`Running on port ${PORT}`);
+// });
+
+/**
+ * HTTPS APP
+ */
+const options = {
+    key: fs.readFileSync('src/.ssl/server.key'),
+    cert: fs.readFileSync('src/.ssl/server.cert')
+};
+
+https.createServer(options, app).listen(PORT, (): void => {
     console.log(`Running on port ${PORT}`);
 });
 
