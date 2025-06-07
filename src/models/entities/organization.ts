@@ -69,6 +69,7 @@ export interface JobOfferDetails {
     salaryPerPeriod: Period,
     salaryUnit: Currency,
     status: OfferStatus,
+    additionalInfo: string,
     requiredDocuments: RequiredDocument[], 
 }
 

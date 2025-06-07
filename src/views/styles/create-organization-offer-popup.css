@@ -1,0 +1,26 @@
+form#add-new-offer-container {
+    z-index: 20;
+    position: absolute !important;
+    background-color: #FFFFFF;
+    max-width: 35em;
+    height: 45em;
+    display: none;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+}
+
+form#add-new-offer-container.show {
+    display: flex;
+    flex-direction: column;
+    gap: .25em;
+}
+
+form#add-new-offer-container #create-documents-list button {
+    width: fit-content;
+    align-self: center;
+}
+
+form#add-new-offer-container section#add-offer > select{
+    width: fit-content;
+}

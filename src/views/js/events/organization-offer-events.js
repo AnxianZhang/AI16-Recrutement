@@ -6,7 +6,7 @@ let periods = []
 let currency = []
 let status = []
 
-const initOfferConstant = async () => {
+export const initOfferConstant = async () => {
     const response = await ApiCall.get('/api/card/offer/constants')
     const selectConstants = await response.json()
 
@@ -15,11 +15,10 @@ const initOfferConstant = async () => {
     periods = selectConstants.contents.periods
     currency = selectConstants.contents.currency
     status = selectConstants.contents.status
-    console.log(employmentStatus, documents, periods, currency, status)
 }
 
 /**
- * Retrieves all the necessary domObjects elements related to the job offer.
+ * Retrieves all the necessary domObjects elements related to the job offer details.
  */
 const getOfferDomDataObjects = () => ({
     jobName: document.querySelector("#card-details-container #organization-offer-title"),
@@ -34,6 +33,7 @@ const getOfferDomDataObjects = () => ({
     salaryPerPeriod: document.querySelector("#card-details-container #offer-salaryPerPeriod"),
     offerStatus: document.querySelector("#card-details-container #offer-status"),
     offerValidityDate: document.querySelector("#offer-validity-date"),
+    additionalInfo: document.querySelector("#card-details-container #additional-info"),
 });
 
 /**
@@ -42,6 +42,7 @@ const getOfferDomDataObjects = () => ({
 const createSelect = (id, options, selectedValue = "", className = "form-select my-2 d-inline w-auto") => {
     const select = document.createElement("select");
     select.id = id;
+    select.name = id;
     select.className = className;
 
     options.forEach(opt => {
@@ -75,24 +76,34 @@ const replaceElementWithSelect = (element, id, options, selectedValue, className
     return select;
 };
 
-const createOneLiDocumentContent = (container, content) => {
+/**
+ * added select element to an li
+ */
+export const createOneLiDocumentContent = (container, content) => {
     const liElem = document.createElement("li");
     liElem.className = "d-flex align-items-center gap-2 my-2";
-    const select = createSelect("", documents, content, "form-select my-2");
+    const usedNames = Array.from(container.querySelectorAll("select")).map(select => select.name);
+
+    let index = 1;
+    while (usedNames.includes(`document${index}`)) index++;
+
+    const name = `document${index}`;
+    const select = createSelect(name, documents, content, "form-select my-2");
+
     liElem.appendChild(select);
-    liElem.appendChild(createDocumentDeleteButton(liElem))
+    liElem.appendChild(createDocumentDeleteButton(liElem));
     container.insertBefore(liElem, container.firstChild);
 }
 
 /**
  * Creates a list of selects for the allowed documents.
  */
-const createDocumentsSelectList = (docElements, container) => {
+export const createDocumentsSelectList = (docElements, container) => {
     container.innerHTML = "";
     docElements.forEach(li => createOneLiDocumentContent(container, li.textContent.trim()));
 };
 
-const createDocumentDeleteButton = (liElem) => {
+export const createDocumentDeleteButton = (liElem) => {
     const deleteBtn = document.createElement("button");
     deleteBtn.innerHTML = '<i class="bi bi-trash"></i>'; // Bootstrap icon (requires Bootstrap Icons)
     deleteBtn.className = "btn btn-remove btn-sm";
@@ -106,18 +117,9 @@ const createDocumentDeleteButton = (liElem) => {
 }
 
 /**
- * Adds an "Add Document" button that allows dynamically adding document selects.
- * Ensures only one such button exists.
+ * Allow recruiter to add 1 to 3 required document
  */
-const addAddDocumentButton = (container) => {
-    if (document.querySelector("#add-doc-btn")) return;
-
-    const addBtn = document.createElement("button");
-    addBtn.textContent = "Ajouter un document";
-    addBtn.className = "btn btn-other mt-2";
-    addBtn.type = "button";
-    addBtn.id = "add-doc-btn";
-
+export const addEventToAddDocumentButton = (container, addBtn) => {
     addBtn.addEventListener("click", () => {
         const selectedValues = [...container.querySelectorAll("select")].map(s => s.value.toLowerCase());
         const remainingOptions = documents.filter(doc => !selectedValues.includes(doc.toLowerCase()));
@@ -129,6 +131,22 @@ const addAddDocumentButton = (container) => {
 
         createOneLiDocumentContent(container, remainingOptions[0]);
     });
+}
+
+/**
+ * Adds an "Add Document" button that allows dynamically adding document selects.
+ * Ensures only one such button exists.
+ */
+export const addAddDocumentButton = (container) => {
+    if (document.querySelector("#add-doc-btn")) return;
+
+    const addBtn = document.createElement("button");
+    addBtn.textContent = "Ajouter un document";
+    addBtn.className = "btn btn-other mt-2";
+    addBtn.type = "button";
+    addBtn.id = "add-doc-btn";
+
+    addEventToAddDocumentButton(container, addBtn)
 
     container.appendChild(addBtn);
 };
@@ -158,6 +176,7 @@ const updateOffer = async () => {
         id: "work-schedule",
         class: "form-control d-inline w-auto my-2"
     });
+    replaceElementWithInput(domObjects.additionalInfo, "input", {id: "additional-info", class: "form-control mb-2"})
     replaceElementWithInput(domObjects.description, "textarea", {id: "job-description", class: "form-control mb-2"});
     replaceElementWithInput(domObjects.missions, "textarea", {id: "missions", class: "form-control mb-2"});
     replaceElementWithInput(domObjects.salaryRange, "input", {
@@ -256,7 +275,7 @@ export const deleteOffer = async (cardId) => {
 export const updateOfferEvents = async (cardId) => {
     const updateButton = document.querySelector("#card-details-container #update-offer");
     if (updateButton.textContent.trim() === "Modifier la fiche de poste") {
-        updateOffer();
+        await updateOffer();
         updateButton.textContent = "Mettre à jour";
     } else await saveOffer(cardId)
 }
