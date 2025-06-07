@@ -90,16 +90,8 @@ export const createOffer = async ({expirationDate, offerStatus, jobId, otherData
     offerStatus: string;
     jobId: number;
     otherData: string;
-}, email: string) => {
+}) => {
     const connection: Pool = await connectDatabase();
-    const siren: string = await getRecruiterSiren(email);
-
-    if (!siren) {
-        throw new Ai16Exception({
-            type: HttpError.NOT_FOUND,
-            description: "Impossible de trouver l'organisation liée à cet utilisateur."
-        });
-    }
 
     try {
         const [rows] = await connection.query<(RowDataPacket & { count: number })[]>(`
@@ -243,19 +235,10 @@ export const deleteOffer = async (offerId: number): Promise<void> => {
     }
 };
 
-export const createJobDescription = async (data: any, email: string): Promise<void> => {
+export const createJobDescription = async (data: any, siren: string): Promise<void> => {
     const connection: Pool = await connectDatabase();
 
     try {
-        const siren: string = await getRecruiterSiren(email);
-
-        if (!siren) {
-            throw new Ai16Exception({
-                type: HttpError.NOT_FOUND,
-                description: "Impossible de trouver l'organisation liée à cet utilisateur."
-            });
-        }
-
         const [existingJobDescriptions] = await connection.query<(RowDataPacket & { idJobDescription: number })[]>(
             `SELECT id AS idJobDescription
              FROM jobdescription

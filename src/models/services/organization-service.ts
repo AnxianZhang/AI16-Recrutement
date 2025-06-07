@@ -4,6 +4,7 @@ import {Organization} from "../entities/organization";
 import * as OrganizationRepository from "../repositories/organization-repository";
 import * as OfferRepository from "../repositories/offer-repository";
 import {checkIsUserRecruiterInOrganizationOrThrow} from "./user-service";
+import {getRecruiterSiren} from "../repositories/organization-repository";
 
 const getOrganizationOrThrow = async (siren: string): Promise<Organization> => {
     const organization = await OrganizationRepository.getOrganizationBySiren(siren);
@@ -82,8 +83,17 @@ export const getJobIds = async (email: string) => {
 }
 
 export const createOffer = async (data: any, email: string): Promise<void> => {
+    const siren: string = await getRecruiterSiren(email);
+
+    if (!siren) {
+        throw new Ai16Exception({
+            type: HttpError.NOT_FOUND,
+            description: "Impossible de trouver l'organisation liée à cet utilisateur."
+        });
+    }
+
     // this call might throw an exception
-    await OfferRepository.createOffer(data, email);
+    await OfferRepository.createOffer(data);
 }
 
 export const updateOffer = async (parsedId: number, data: any): Promise<void> => {
@@ -97,6 +107,15 @@ export const deleteOffer = async (cardId: number): Promise<void> => {
 };
 
 export const createJobDescription = async (data: any, email: string): Promise<void> => {
+    const siren: string = await getRecruiterSiren(email);
+
+    if (!siren) {
+        throw new Ai16Exception({
+            type: HttpError.NOT_FOUND,
+            description: "Impossible de trouver l'organisation liée à cet utilisateur."
+        });
+    }
+
     // this call might throw an exception
-    await OfferRepository.createJobDescription(data, email)
+    await OfferRepository.createJobDescription(data, siren)
 }
