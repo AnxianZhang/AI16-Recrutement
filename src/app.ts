@@ -16,6 +16,7 @@ import organizationRouter from "./controllers/routes/organization-routes";
 import {configureMorgan} from "./configs/morgan-logger";
 import jobApplicationRouter from "./controllers/routes/job-application-routes";
 import cardRouter from "./controllers/routes/card-routes";
+import {globalAuthMiddleware} from "./middlewares/redirect";
 
 const app: Express.Express = Express();
 
@@ -42,8 +43,9 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use('/', layoutRoute);
+app.use(globalAuthMiddleware);
 
+app.use('/', layoutRoute);
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
 app.use('/api/card', cardRouter);

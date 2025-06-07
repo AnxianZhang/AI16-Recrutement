@@ -5,15 +5,12 @@ import {
     getOrganizationRequestById,
     rejectOrganizationRequest
 } from "../organization-request-controller";
-import {authenticateToken} from "../../middlewares/authenticate-token";
-import {checkUserRole} from "../../models/middlewares/check-user-authorities";
-import {UserType} from "../../models/entities/user";
 
 const organizationRequestRouter: Router = Router();
 
-organizationRequestRouter.post('/', authenticateToken, createOrganizationRequest);
-organizationRequestRouter.get('/:id', authenticateToken, checkUserRole(UserType.administrator), getOrganizationRequestById);
-organizationRequestRouter.post('/:id/accept', authenticateToken, checkUserRole(UserType.administrator), acceptOrganizationRequest);
-organizationRequestRouter.post('/:id/reject', authenticateToken, checkUserRole(UserType.administrator), rejectOrganizationRequest);
+organizationRequestRouter.post('/', createOrganizationRequest);
+organizationRequestRouter.get('/:id', getOrganizationRequestById);
+organizationRequestRouter.post('/:id/accept', acceptOrganizationRequest);
+organizationRequestRouter.post('/:id/reject', rejectOrganizationRequest);
 
 export default organizationRequestRouter;

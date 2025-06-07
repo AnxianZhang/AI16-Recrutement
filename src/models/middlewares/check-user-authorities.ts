@@ -9,7 +9,7 @@ export const checkUserRole = (...roles : UserType[]) => {
     return (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
         if(!req.user || !roles.includes(req.user.userType)) {
             sendJsonResponse(res, {
-                type: HttpError.UNAUTHORISED,
+                type: HttpError.FORBIDDEN,
                 description: ErrorMessage.INCORRECT_ROLE,
             });
             return;
