@@ -16,7 +16,7 @@ import fs from "fs";
  */
 const options = {
     key: fs.readFileSync('src/.ssl/server.key'),
-    cert: fs.readFileSync('src/.ssl/server.cert')
+    cert: fs.readFileSync('src/.ssl/server.crt')
 };
 
 https.createServer(options, app).listen(PORT, (): void => {
