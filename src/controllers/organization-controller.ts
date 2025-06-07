@@ -146,3 +146,47 @@ export const deleteOffer = async (req: AuthenticateTokenRequest, res: Response):
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 };
+
+export const createJobDescription = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    if (!req.user || !req.user.email) {
+        sendJsonResponse(res, {
+            type: HttpError.NOT_FOUND,
+            description: ErrorMessage.USER_NOT_FOUND
+        });
+        return;
+    }
+
+    try {
+        // might throw exception
+        await OrganizationService.createJobDescription(req.body, req.user.email);
+
+        sendJsonResponse(res, {
+            type: HttpSuccess.CREATED,
+            description: SuccessMessages.JOB_DESCRIPTION
+        })
+    } catch (e){
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+}
+
+export const createOffer = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    if (!req.user || !req.user.email) {
+        sendJsonResponse(res, {
+            type: HttpError.NOT_FOUND,
+            description: ErrorMessage.USER_NOT_FOUND
+        });
+        return;
+    }
+
+    try {
+        // might throw exception
+        await OrganizationService.createOffer(req.body, req.user.email);
+
+        sendJsonResponse(res, {
+            type: HttpSuccess.CREATED,
+            description: SuccessMessages.OFFER_CREATE
+        })
+    } catch (e){
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
+    }
+}
