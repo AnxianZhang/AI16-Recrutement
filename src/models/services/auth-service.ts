@@ -42,7 +42,7 @@ export const register = async (email: string, password: string, firstName?: stri
 export const login = async (email: string, password: string): Promise<User> => {
     const user = await UserRepository.getUserByEmail(email);
 
-    if (user === undefined) {
+    if (!user) {
         throw new Ai16Exception({
             type: HttpError.NOT_FOUND,
             description: 'User not defined'
@@ -66,11 +66,9 @@ const isPasswordValid = (password: string): boolean => {
 }
 
 const hashPassword = async (plainPassword: string): Promise<string> => {
-    const hashedPassword = await bcrypt.hash(plainPassword, saltRounds);
-    return hashedPassword;
+    return await bcrypt.hash(plainPassword, saltRounds);
 }
 
 const verifyPassword = async (plainPassword: string, hashedPassword: string) => {
-  const match = await bcrypt.compare(plainPassword, hashedPassword);
-  return match;
+  return await bcrypt.compare(plainPassword, hashedPassword);;
 }
