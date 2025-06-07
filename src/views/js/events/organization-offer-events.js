@@ -246,7 +246,8 @@ const saveOffer = async (cardId) => {
         offerStatus: domObjects.offerStatus.value.trim(),
         documents: [...domObjects.documentsList.querySelectorAll("select")].map(s => s.value),
         validDate: validDateStr,
-        cardId
+        cardId,
+        additionalInfo: domObjects.additionalInfo.value.trim(),
     };
 
     const response = await ApiCall.put('/api/organization/offer', data);

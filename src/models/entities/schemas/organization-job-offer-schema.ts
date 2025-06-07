@@ -139,5 +139,20 @@ export const organizationCreateOfferSchema = {
         expirationDate: {type: 'string', minLength: 1},
         otherData: {type: 'string', minLength: 1}
     },
+    allOf: [
+        {
+            if: {
+                properties: {offerStatus: {const: 'non publiée'}}
+            },
+            then: {
+                required: ['offerStatus'],
+            },
+            else: {
+                required: [
+                    'createOrganizationAction', 'jobId', 'offerStatus', 'expirationDate', 'otherData',
+                ],
+            }
+        }
+    ],
     additionalProperties: false,
 }

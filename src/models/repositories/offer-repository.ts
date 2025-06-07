@@ -150,8 +150,8 @@ export const updateJobOfferDetails = async (parsedId: number, data: any): Promis
                 data.salaryUnit,
                 data.offerStatus,
                 data.validDate,
-                parsedId,
-                data.additionalInfo
+                data.additionalInfo,
+                parsedId
             )
         );
 
