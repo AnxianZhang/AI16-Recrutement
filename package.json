@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc --build",
     "start": "node ./dist/out-tsc/server.js",
-    "start:dev": "nodemon ./src/server.ts"
+    "start:dev": "nodemon ./src/server.ts",
+    "start:mitm": "nodemon ./src/mitm-server.ts"
   },
   "keywords": [],
   "authors": "TEA Steven, ZHANG Anxian",
@@ -22,6 +23,7 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "express-handlebars": "^8.0.1",
+    "http-proxy": "^1.18.1",
     "jquery": "^3.7.1",
     "jsonschema": "^1.5.0",
     "jsonwebtoken": "^9.0.2",
@@ -39,6 +41,7 @@
     "@types/dotenv": "^6.1.1",
     "@types/express": "^5.0.0",
     "@types/express-handlebars": "^5.3.1",
+    "@types/http-proxy": "^1.17.16",
     "@types/jsonwebtoken": "^9.0.9",
     "@types/multer": "^1.4.12",
     "@types/nodemailer": "^6.4.17",

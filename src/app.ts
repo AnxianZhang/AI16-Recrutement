@@ -33,6 +33,15 @@ app.use(Express.urlencoded({
 
 app.use(express.static(path.join(__dirname, '/views')));
 
+/**
+ * TO COMMENT IF HTTP APP
+ */
+app.use((req, res, next) => {
+    if (!req.secure)
+        return res.redirect('https://' + req.headers.host + req.url);
+    next();
+});
+
 app.use('/', layoutRoute);
 
 app.use('/api/auth', authRouter);
