@@ -5,6 +5,16 @@ import { ErrorMessage } from "../../helpers/types/http-response/error-message";
 import { HttpError } from "../../helpers/types/http-response/http-status";
 import { User, UserStatus, UserType } from '../entities/user';
 import * as UserRepository from '../repositories/user-repository';
+import { MAX_ATTEMPTS, BLOCK_TIME } from '../../configs/express-log-limit';
+
+interface FailedAttempt {
+    count: number,
+    firstAttempt: number,
+    blockExpires?: number,
+};
+
+const failedAttempts: Record<string, FailedAttempt> = {};
+
 
 export const register = async (email: string, password: string, firstName?: string, lastName?: string, phoneNumber?: string): Promise<void> => {
     let user: User = {
