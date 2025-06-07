@@ -215,20 +215,28 @@ export const deleteOffer = async (offerId: number): Promise<void> => {
             toSQLValues(offerId)
         );
 
-        await connection.query(
-            `DELETE
-             FROM offer
-             WHERE num = ?`,
-            toSQLValues(offerId)
-        );
+        const [numberOfferRows] = await connection.query<(RowDataPacket & { jobId: number, amount: number })[]>(`
+            SELECT O.jobId, COUNT(*) as amount
+            FROM offer O
+            WHERE O.jobId = (SELECT OO.jobId
+                             FROM offer OO
+                             WHERE OO.num = ?)
+            GROUP BY O.jobId
+        `, toSQLValues(offerId))
 
         await connection.query(
             `DELETE
-            JD
-             FROM jobdescription JD
-             LEFT JOIN offer O ON JD.id = O.jobId
-             WHERE O.jobId IS NULL`
+             FROM offer
+             WHERE num = ?`
+            , toSQLValues(offerId)
         );
+
+        if (numberOfferRows[0]?.amount === 1)
+            await connection.query(`
+                DELETE
+                FROM jobdescription
+                WHERE id = ?
+            `, toSQLValues(numberOfferRows[0]?.jobId));
 
     } catch (error) {
         throw error;
