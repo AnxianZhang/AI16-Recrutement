@@ -23,5 +23,6 @@ export class HttpError {
     static NOT_ALLOWED: HttpStatus = {name: "NOT_ALLOWED", status: 405};
     static NOT_ACCEPTABLE: HttpStatus = {name: "NOT_ACCEPTABLE", status: 406};
     static CONFLICT: HttpStatus = {name: "CONFLICT", status: 409};
+    static TOO_MANY_REQUESTS: HttpStatus = {name: "TOO_MANY_REQUESTS", status: 429};
     static INTERNAL_SERVER_ERROR: HttpStatus = {name: "INTERNAL_SERVER_ERROR", status: 500};
 }

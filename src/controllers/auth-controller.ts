@@ -1,14 +1,14 @@
-import {CookieOptions, NextFunction, Request, Response} from "express";
-import {UserEssentialData, UserType} from "../models/entities/user";
+import { CookieOptions, NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import {ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET} from "../configs/env-constants";
-import * as AuthService from "../models/services/auth-service";
+import { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET } from "../configs/env-constants";
+import { sendJsonResponse } from "../helpers/send-json-response";
+import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
+import { ErrorMessage, SuccessMessages } from "../helpers/types/http-response/error-message";
 import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-status";
-import {sendJsonResponse} from "../helpers/send-json-response";
-import { SuccessMessages, ErrorMessage } from "../helpers/types/http-response/error-message";
-import {Ai16Exception} from "../helpers/types/http-response/ai16-Exception";
-import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
-import {getUrlByRole} from "../helpers/url-by-role";
+import { getUrlByRole } from "../helpers/url-by-role";
+import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
+import { UserEssentialData } from "../models/entities/user";
+import * as AuthService from "../models/services/auth-service";
 
 const cookieOptions: CookieOptions = {
     httpOnly: true,  // protect to XSS
