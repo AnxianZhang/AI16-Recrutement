@@ -59,12 +59,10 @@ const matchesPattern = (path: string, patterns: string[]): boolean => {
 };
 
 const matchesExactPathOrPattern = (path: string, configObject: Record<string, UserType[]>): UserType[] | null => {
-    // Vérification exacte d'abord
     if (configObject[path]) {
         return configObject[path];
     }
 
-    // Vérification par pattern (pour les routes dynamiques comme /api/user/:id)
     for (const pattern in configObject) {
         if (path.startsWith(pattern)) {
             return configObject[pattern];
@@ -94,13 +92,6 @@ export const globalAuthMiddleware = (req: AuthenticateTokenRequest, res: Respons
     authenticateToken(req, res);
 
     if (isAPI) {
-        // APIs publiques - pas d'authentification requise
-        if (matchesPattern(path, ROUTE_CONFIG.PUBLIC_API_PATTERNS)) {
-            next();
-            return;
-        }
-
-        // APIs protégées - authentification requise
         if (matchesPattern(path, ROUTE_CONFIG.PROTECTED_API_PATTERNS)) {
             if (!req.user) {
                 sendJsonResponse(res, {
@@ -110,7 +101,6 @@ export const globalAuthMiddleware = (req: AuthenticateTokenRequest, res: Respons
                 return;
             }
 
-            // Vérification des rôles spécifiques pour certaines APIs
             const allowedRoles = matchesExactPathOrPattern(path, ROUTE_CONFIG.API_ACCESS);
             if (allowedRoles) {
                 if (!allowedRoles.includes(req.user.userType)) {
@@ -121,56 +111,39 @@ export const globalAuthMiddleware = (req: AuthenticateTokenRequest, res: Respons
                     return;
                 }
             }
-
-            next();
-            return;
         }
 
-        // API non configurée - on laisse passer (sera gérée par le 404)
-        next();
+        next();// goes here if route is public or no included to ROUTE_CONFIG
         return;
     }
 
-    // === GESTION DES PAGES ===
-
-    // Page publique
     if (ROUTE_CONFIG.PUBLIC_PAGES.includes(path)) {
-        // Si c'est une page de login et que l'utilisateur est connecté, rediriger
         if (ROUTE_CONFIG.LOGIN_PAGES.includes(path) && req.user) {
-            const defaultPage = ROUTE_CONFIG.DEFAULT_PAGES[req.user.userType];
+            const defaultPage: string = ROUTE_CONFIG.DEFAULT_PAGES[req.user.userType];
+
             if (defaultPage) {
                 res.redirect(defaultPage);
                 return;
             }
         }
-
-        next();
-        return;
     }
 
-    // Page avec restrictions d'accès
     const allowedRoles = ROUTE_CONFIG.PAGE_ACCESS[path];
     if (allowedRoles) {
-        // Utilisateur non connecté
         if (!req.user) {
             res.redirect('/');
             return;
         }
 
-        // Utilisateur connecté mais sans les droits
         if (!allowedRoles.includes(req.user.userType)) {
             const defaultPage = ROUTE_CONFIG.DEFAULT_PAGES[req.user.userType];
+
             if (defaultPage && path !== defaultPage) {
                 res.redirect(defaultPage);
                 return;
             }
         }
-
-        // Utilisateur avec les bons droits
-        next();
-        return;
     }
 
-    // Route non configurée - on laisse passer (sera gérée par le 404)
-    next();
+    next(); // page not found or not allowed
 };
