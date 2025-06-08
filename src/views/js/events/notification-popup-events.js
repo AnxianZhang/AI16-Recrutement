@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const respondOrganizationRequest = async (card, requestId, acceptRequest) => {
     try {
-        await ApiCall.post(`/api/organizationRequest/${requestId}/${acceptRequest ? 'accept' : 'reject'}`);
+        await ApiCall.post(`/api/manageOrganizationRequest/${requestId}/${acceptRequest ? 'accept' : 'reject'}`);
 
         const footer = card.querySelector('.modal-footer');
         footer.innerHTML = '';

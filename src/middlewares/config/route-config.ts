@@ -27,9 +27,12 @@ export const ROUTE_CONFIG = {
         '/api/user',
         '/api/card',
         '/api/organization',
+        '/api/manageOrganization',
         '/api/jobApplication',
         '/api/joinOrganizationRequest',
-        '/api/organizationRequest'
+        '/api/manageJoinOrganizationRequest',
+        '/api/organizationRequest',
+        '/api/manageOrganizationRequest'
     ],
 
     PUBLIC_API_PATTERNS: [
@@ -39,10 +42,15 @@ export const ROUTE_CONFIG = {
     API_ACCESS: {
         '/api/user': [UserType.administrator],
         '/api/card': [...Object.values(UserType)],
-        '/api/organizationRequest': [UserType.candidate],
-        '/api/organizationRequest/': [UserType.administrator],
-        '/api/joinOrganizationRequest': [UserType.candidate],
-        '/api/joinOrganizationRequest/': [UserType.administrator],
         '/api/jobApplication': [UserType.candidate],
+
+        '/api/organization': [UserType.recruiter],
+        '/api/manageOrganization': [UserType.administrator],
+
+        '/api/organizationRequest': [UserType.candidate],
+        '/api/manageOrganizationRequest': [UserType.administrator],
+
+        '/api/joinOrganizationRequest': [UserType.candidate],
+        '/api/manageJoinOrganizationRequest': [UserType.administrator],
     } as Record<string, UserType[]>
 };
