@@ -4,7 +4,7 @@ import * as UserController from '../user-controller';
 import {paginateData} from "../../middlewares/pagination";
 import {ManageUserCard} from "../../helpers/types/card";
 import {ManageUserFilterBuilder} from "../../models/repositories/type/filter-builder";
-import { checkUserRole } from '../../models/middlewares/check-user-authorities';
+import { checkUserRole } from '../../helpers/check-user-authorities';
 import { UserType } from '../../models/entities/user';
 
 // Route for all operations related to users like, getting all user, delete .... (CRUD Operation)

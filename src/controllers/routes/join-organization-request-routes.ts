@@ -1,6 +1,6 @@
 import {Router} from "express";
 import {authenticateToken} from "../../middlewares/authenticate-token";
-import {checkUserRole} from "../../models/middlewares/check-user-authorities";
+import {checkUserRole} from "../../helpers/check-user-authorities";
 import {
     acceptJoinOrganizationRequest,
     createJoinOrganizationRequest,

@@ -2,7 +2,7 @@ import { Router } from "express";
 import { loginLimiter } from "../../configs/express-log-limit";
 import { loginSchema } from "../../models/entities/schemas/login-schema";
 import { registerSchema } from "../../models/entities/schemas/register-schema";
-import { validateSchema } from "../../models/middlewares/validate-schema";
+import { validateSchema } from "../../helpers/validate-schema";
 import { login, logout, refreshAccessToken, register } from "../auth-controller";
 
 const authRouter: Router = Router();

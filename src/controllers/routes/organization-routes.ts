@@ -8,9 +8,9 @@ import {
     getOrganizationById, updateOffer,
     updateOrganizationById
 } from "../organization-controller";
-import {validateSchema} from "../../models/middlewares/validate-schema";
+import {validateSchema} from "../../helpers/validate-schema";
 import {organizationSchema} from "../../models/entities/schemas/organization-schema";
-import {checkUserRole} from "../../models/middlewares/check-user-authorities";
+import {checkUserRole} from "../../helpers/check-user-authorities";
 import {paginateData} from "../../middlewares/pagination";
 import {OrganizationOfferCard} from "../../helpers/types/card";
 import {OrganizationFilterBuilder} from "../../models/repositories/type/filter-builder";

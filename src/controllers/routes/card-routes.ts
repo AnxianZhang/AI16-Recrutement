@@ -11,7 +11,7 @@ import {
     requiredDocumentsOffer
 } from "../card-controller";
 import {authenticateToken} from "../../middlewares/authenticate-token";
-import {checkUserRole} from "../../models/middlewares/check-user-authorities";
+import {checkUserRole} from "../../helpers/check-user-authorities";
 import {UserType} from "../../models/entities/user";
 
 const cardRouter: Router = Router();
