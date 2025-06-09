@@ -6,7 +6,6 @@ import {
     filterOrganizationSpecificOffers,
     updateOffer
 } from "../organization-controller";
-import {validateSchema} from "../../models/middlewares/validate-schema";
 import {paginateData} from "../../middlewares/pagination";
 import {OrganizationOfferCard} from "../../helpers/types/card";
 import {OrganizationFilterBuilder} from "../../models/repositories/type/filter-builder";
@@ -15,6 +14,7 @@ import {
     organizationUpdateOfferSchema
 } from "../../models/entities/schemas/organization-job-offer-schema";
 import {getOffersConstants} from "../card-controller";
+import {validateSchema} from "../../helpers/validate-schema";
 
 const organizationRouter: Router = Router();
 

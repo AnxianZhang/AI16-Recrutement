@@ -1,7 +1,7 @@
 import {Router} from 'express'
 import {deleteOrganizationById, getOrganizationById, updateOrganizationById} from "../organization-controller";
-import {validateSchema} from "../../models/middlewares/validate-schema";
 import {organizationSchema} from "../../models/entities/schemas/organization-schema";
+import {validateSchema} from "../../helpers/validate-schema";
 
 const router: Router = Router()
 
