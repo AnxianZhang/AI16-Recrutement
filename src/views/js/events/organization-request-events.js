@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            response = await ApiCall.post("/api/organizationRequest/", body);
+            response = await ApiCall.post("/api/organizationRequest", body);
         }
 
         if (response.status === 201) {

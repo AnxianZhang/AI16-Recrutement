@@ -7,7 +7,7 @@ let currency = []
 let status = []
 
 export const initOfferConstant = async () => {
-    const response = await ApiCall.get('/api/card/offer/constants')
+    const response = await ApiCall.get('/api/organization/offer/constants')
     const selectConstants = await response.json()
 
     employmentStatus = selectConstants.contents.employmentStatus

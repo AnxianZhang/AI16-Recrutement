@@ -1,35 +1,28 @@
 import {Router} from "express";
-import {authenticateToken} from "../../middlewares/authenticate-token";
 import {
-    createJobDescription, createOffer,
+    createJobDescription,
+    createOffer,
     deleteOffer,
-    deleteOrganizationById,
     filterOrganizationSpecificOffers,
-    getOrganizationById, updateOffer,
-    updateOrganizationById
+    updateOffer
 } from "../organization-controller";
-import {validateSchema} from "../../helpers/validate-schema";
-import {organizationSchema} from "../../models/entities/schemas/organization-schema";
-import {checkUserRole} from "../../helpers/check-user-authorities";
+import {validateSchema} from "../../models/middlewares/validate-schema";
 import {paginateData} from "../../middlewares/pagination";
 import {OrganizationOfferCard} from "../../helpers/types/card";
 import {OrganizationFilterBuilder} from "../../models/repositories/type/filter-builder";
-import {UserType} from "../../models/entities/user";
 import {
     organizationCreateJobSchema, organizationCreateOfferSchema,
     organizationUpdateOfferSchema
 } from "../../models/entities/schemas/organization-job-offer-schema";
+import {getOffersConstants} from "../card-controller";
 
 const organizationRouter: Router = Router();
 
-organizationRouter.put('/offer', validateSchema(organizationUpdateOfferSchema), authenticateToken, checkUserRole(UserType.recruiter), updateOffer);
-organizationRouter.delete('/offer/:id', authenticateToken, checkUserRole(UserType.recruiter), deleteOffer);
-organizationRouter.get('/:siren', authenticateToken, getOrganizationById);
-organizationRouter.post('/jobDescription', validateSchema(organizationCreateJobSchema), authenticateToken, checkUserRole(UserType.recruiter), createJobDescription);
-organizationRouter.post('/offer', validateSchema(organizationCreateOfferSchema), authenticateToken, checkUserRole(UserType.recruiter), createOffer);
-organizationRouter.post('/offers', authenticateToken, paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), filterOrganizationSpecificOffers);
-organizationRouter.get('/', authenticateToken, getOrganizationById);
-organizationRouter.put('/:siren', authenticateToken, checkUserRole(UserType.administrator, UserType.recruiter), validateSchema(organizationSchema), updateOrganizationById);
-organizationRouter.delete('/:siren', authenticateToken, deleteOrganizationById);
+organizationRouter.get('/offer/constants', getOffersConstants);
+organizationRouter.put('/offer', validateSchema(organizationUpdateOfferSchema), updateOffer);
+organizationRouter.delete('/offer/:id', deleteOffer);
+organizationRouter.post('/jobDescription', validateSchema(organizationCreateJobSchema), createJobDescription);
+organizationRouter.post('/offer', validateSchema(organizationCreateOfferSchema), createOffer);
+organizationRouter.post('/offers', paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), filterOrganizationSpecificOffers);
 
 export default organizationRouter;

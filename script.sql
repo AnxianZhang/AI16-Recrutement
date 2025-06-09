@@ -164,11 +164,11 @@ VALUES (1, 'Anxian', 'Zhang'),
        (5, 'Lounis', 'Ahmed');
 
 INSERT INTO User
-VALUES (1, 'zhang@gmail.com', 'A|48dLpdq)@', NOW(), 'inactif', 'administrator', NULL, '0102030405'),
-       (2, 'tea@gmail.com', '546dFZk8skjf!', NOW(), 'actif', 'administrator', NULL, NULL),
-       (3, 'soltan@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'recruiter', '000 1100 10000 0000', '0102030405'),
-       (4, 'elHajj@gmail.com', 'L0iNorma|SY02', NOW(), 'actif', 'candidate', NULL, '0102030405'),
-       (5, 'lounis@gmail.com', 'APINodeJS|SR10', NOW(), 'actif', 'recruiter', '000 0110 00000 0000', NULL);
+VALUES (1, 'zhang@gmail.com', '$2a$12$Ocoqt7speoZzjAfZdhV1JeQk24OOnUZkLlj1d.enC5Ot7lJKT.QXO', NOW(), 'inactif', 'administrator', NULL, '0102030405'),
+       (2, 'tea@gmail.com', '$2a$12$.SBmZYo11lLFLLYjsHQyX.07Bvy1uPiqG/m3MzjhA4rtk4QH/nh66', NOW(), 'actif', 'administrator', NULL, NULL),
+       (3, 'soltan@gmail.com', '$2a$12$aChsMlgaNw4sJqV.wAE8ZuZ6C6jOLr6sHpW6PCqXCU/vhDU.DoX7.', NOW(), 'actif', 'recruiter', '000 1100 10000 0000', '0102030405'),
+       (4, 'elHajj@gmail.com', '$2a$12$92M5FfdEt4Jwy4/CgCe/keqJR/WWm7jLht66oyjX4dPpbfb7nTQtG', NOW(), 'actif', 'candidate', NULL, '0102030405'),
+       (5, 'lounis@gmail.com', '$2a$12$CcLsvQ9maLeyOVoYqtZopuai6bSCLNN.bF8I6pwNF5pneDOWvGkBy', NOW(), 'actif', 'recruiter', '000 0110 00000 0000', NULL);
        
 INSERT INTO Admin
 VALUES (1),

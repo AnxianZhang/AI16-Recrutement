@@ -1,19 +1,8 @@
 import {Router} from "express";
-import {
-    acceptOrganizationRequest,
-    createOrganizationRequest,
-    getOrganizationRequestById,
-    rejectOrganizationRequest
-} from "../organization-request-controller";
-import {authenticateToken} from "../../middlewares/authenticate-token";
-import {checkUserRole} from "../../helpers/check-user-authorities";
-import {UserType} from "../../models/entities/user";
+import {createOrganizationRequest} from "../organization-request-controller";
 
 const organizationRequestRouter: Router = Router();
 
-organizationRequestRouter.post('/', authenticateToken, createOrganizationRequest);
-organizationRequestRouter.get('/:id', authenticateToken, checkUserRole(UserType.administrator), getOrganizationRequestById);
-organizationRequestRouter.post('/:id/accept', authenticateToken, checkUserRole(UserType.administrator), acceptOrganizationRequest);
-organizationRequestRouter.post('/:id/reject', authenticateToken, checkUserRole(UserType.administrator), rejectOrganizationRequest);
+organizationRequestRouter.post('/', createOrganizationRequest);
 
 export default organizationRequestRouter;

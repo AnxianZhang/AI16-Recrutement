@@ -1,0 +1,103 @@
+import {NextFunction, Response} from "express";
+import jwt from "jsonwebtoken";
+import {ACCESS_TOKEN_SECRET} from "../configs/env-constants";
+import {AuthenticateTokenRequest} from "./types/authentificate-token-request";
+import {User, UserType} from "../models/entities/user";
+import {HttpError} from "../helpers/types/http-response/http-status";
+import {ErrorMessage} from "../helpers/types/http-response/error-message";
+import {sendJsonResponse} from "../helpers/send-json-response";
+import {ROUTE_CONFIG} from "./config/route-config";
+
+const matchesPattern = (path: string, patterns: string[]): boolean => {
+    return patterns.some(pattern => path.startsWith(pattern));
+};
+
+const matchesExactPathOrPattern = (path: string, configObject: Record<string, UserType[]>): UserType[] | null => {
+    if (configObject[path]) {
+        return configObject[path];
+    }
+
+    for (const pattern in configObject) {
+        if (path.startsWith(pattern)) {
+            return configObject[pattern];
+        }
+    }
+
+    return null;
+};
+
+export const authenticateToken = (req: AuthenticateTokenRequest, res: Response): void => {
+    const authHeader = req.headers['authorization'];
+    // get token from : "Bearer <token>"
+    const token = authHeader && authHeader.split(' ')[1] || req.cookies.accessToken;
+
+    try {
+        req.user = jwt.verify(token, ACCESS_TOKEN_SECRET) as User;
+    } catch (e) {
+        req.user = undefined;
+    }
+    return;
+}
+
+export const globalAuthMiddleware = (req: AuthenticateTokenRequest, res: Response, next: NextFunction): void => {
+    const path = req.path;
+    const isAPI = path.startsWith('/api/');
+
+    authenticateToken(req, res);
+
+    if (isAPI) {
+        if (matchesPattern(path, ROUTE_CONFIG.PROTECTED_API_PATTERNS)) {
+            if (!req.user) {
+                sendJsonResponse(res, {
+                    type: HttpError.UNAUTHORISED,
+                    description: ErrorMessage.NOT_PROVIDED_TOKEN
+                });
+                return;
+            }
+
+            const allowedRoles = matchesExactPathOrPattern(path, ROUTE_CONFIG.API_ACCESS);
+            if (allowedRoles) {
+                if (!allowedRoles.includes(req.user.userType)) {
+                    sendJsonResponse(res, {
+                        type: HttpError.FORBIDDEN,
+                        description: ErrorMessage.INCORRECT_ROLE,
+                    });
+                    return;
+                }
+            }
+        }
+
+        next();// goes here if route is public or no included to ROUTE_CONFIG
+        return;
+    }
+
+    if (ROUTE_CONFIG.PUBLIC_PAGES.includes(path)) {
+        if (ROUTE_CONFIG.LOGIN_PAGES.includes(path) && req.user) {
+            const defaultPage: string = ROUTE_CONFIG.DEFAULT_PAGES[req.user.userType];
+
+            if (defaultPage) {
+                res.redirect(defaultPage);
+                return;
+            }
+        }
+    }
+
+    const allowedRoles: UserType[] = ROUTE_CONFIG.PAGE_ACCESS[path];
+    if (allowedRoles) {
+        if (!req.user) {
+            res.redirect('/');
+            return;
+        }
+
+        if (!allowedRoles.includes(req.user.userType)) {
+            const defaultPage = ROUTE_CONFIG.DEFAULT_PAGES[req.user.userType];
+
+            if (defaultPage && path !== defaultPage) {
+                res.redirect(defaultPage);
+                return;
+            }
+        }
+    }
+
+    next(); // page not found or not allowed
+};
