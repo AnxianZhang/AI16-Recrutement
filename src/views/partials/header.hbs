@@ -16,7 +16,9 @@
                 {{#if (isRecruiter role)}}
                     <button class="btn btn-update" id="add-organization-offer">Ajouter une offre</button>
                 {{/if}}
-                <button class="btn btn-add" data-open-modal="organization">{{navTitles.[2].name}}</button>
+                {{#unless (isAdmin role)}}
+                    <button class="btn btn-add" data-open-modal="organization">{{navTitles.[2].name}}</button>
+                {{/unless}}
                 <button class="btn btn-remove" id="logout-btn">Se déconnecter</button>
                 {{#if (isAdmin role)}}
                     <button class="btn mx-1" id="notification-button">

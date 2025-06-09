@@ -27,7 +27,7 @@
         </aside>
         <aside id="card-button">
             {{#each cardButtons}}
-                <button class="btn {{cssClass}} align-self-end" data-card-id="{{../cardId}}" data-open-modal='create-application'>{{name}}</button>
+                <button class="btn {{cssClass}} align-self-end" data-card-id="{{../cardId}}" data-open-modal='{{buttonData}}'>{{name}}</button>
             {{/each}}
         </aside>
     </div>

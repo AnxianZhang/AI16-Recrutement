@@ -9,6 +9,7 @@ enum CardButtonColor {
 interface CardButton {
     name: string,
     cssClass: CardButtonColor,
+    buttonData?: string,
 }
 
 interface CardResponse {
@@ -26,6 +27,7 @@ export const buildOfferCard = (content: Card[]): CardResponse => ({
         {
             name: "Candidater",
             cssClass: CardButtonColor.YELLOW,
+            buttonData: 'create-application',
         }
     ],
 })
@@ -60,6 +62,15 @@ export const buildManageUserCard = (content: Card[]): CardResponse => ({
         }
     ]
 })
+
+// export const buildManageJoinOrganizationRequest = (content: Card[]): CardResponse => ({
+//     type:,
+//     contents: content,
+//     apiClick: "/api/card/user/details/__CARD_ID__",
+//     buttons: [{
+//         name: ''
+//     }]
+// })
 
 // TODO
 // export const buildManageOrganizationCard = (content: Card[]): CardResponse => ({
