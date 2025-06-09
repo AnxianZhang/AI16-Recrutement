@@ -10,6 +10,13 @@ export interface OrganizationRequest {
     status: OrganizationRequestStatus,
 }
 
+export interface JoinOrganizationRequest {
+    idRequest: number,
+    idUser: number,
+    siren: string,
+    status: OrganizationRequestStatus,
+}
+
 export enum OrganizationRequestStatus {
     ACCEPTED = 'ACCEPTED',
     REJECTED = 'REJECTED',

@@ -56,11 +56,11 @@ CREATE TABLE OrganizationRequest
 CREATE TABLE JoinOrganizationRequest
 (
     idRequest   INTEGER PRIMARY KEY AUTO_INCREMENT,
-    idRecruiter INTEGER,
+    idUser      INTEGER,
     siren       VARCHAR(50),
-    status      ENUM('REJECTED', 'PENDING', 'ACCEPTED'),
+    status      ENUM('Refuser', 'En attente', 'Accepter'),
 
-    CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson) ON DELETE CASCADE,
+    CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idUser) REFERENCES User (idPerson) ON DELETE CASCADE,
     CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren)
 );
 
@@ -161,15 +161,18 @@ VALUES (1, 'Anxian', 'Zhang'),
        (2, 'Steven', 'Tea'),
        (3, 'Marius', 'Soltane'),
        (4, 'Ahmad', 'El Hajj'),
-       (5, 'Lounis', 'Ahmed');
+       (5, 'Lounis', 'Ahmed'),
+       (6, 'Aziz', 'Moukrim');
 
+-- moukrim: Alo_Dem0cr@tie
 INSERT INTO User
 VALUES (1, 'zhang@gmail.com', '$2a$12$Ocoqt7speoZzjAfZdhV1JeQk24OOnUZkLlj1d.enC5Ot7lJKT.QXO', NOW(), 'inactif', 'administrator', NULL, '0102030405'),
        (2, 'tea@gmail.com', '$2a$12$.SBmZYo11lLFLLYjsHQyX.07Bvy1uPiqG/m3MzjhA4rtk4QH/nh66', NOW(), 'actif', 'administrator', NULL, NULL),
        (3, 'soltan@gmail.com', '$2a$12$aChsMlgaNw4sJqV.wAE8ZuZ6C6jOLr6sHpW6PCqXCU/vhDU.DoX7.', NOW(), 'actif', 'recruiter', '000 1100 10000 0000', '0102030405'),
        (4, 'elHajj@gmail.com', '$2a$12$92M5FfdEt4Jwy4/CgCe/keqJR/WWm7jLht66oyjX4dPpbfb7nTQtG', NOW(), 'actif', 'candidate', NULL, '0102030405'),
-       (5, 'lounis@gmail.com', '$2a$12$CcLsvQ9maLeyOVoYqtZopuai6bSCLNN.bF8I6pwNF5pneDOWvGkBy', NOW(), 'actif', 'recruiter', '000 0110 00000 0000', NULL);
-       
+       (5, 'lounis@gmail.com', '$2a$12$CcLsvQ9maLeyOVoYqtZopuai6bSCLNN.bF8I6pwNF5pneDOWvGkBy', NOW(), 'actif', 'recruiter', '000 0110 00000 0000', NULL),
+       (6, 'moukrim@gmail.com', '$2a$12$KTnK4SyldZUA/x3KXj2Eq.SGkoCTzfs03VVdW4bupLCKL6WlaliY6', NOW(), 'actif', 'candidate', null, '0108830405') ;
+
 INSERT INTO Admin
 VALUES (1),
        (2);
@@ -247,7 +250,7 @@ VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Associ
 INSERT INTO OrganizationRequest
 VALUES (2, 3, 'bahAlorsCaStats', 'Soltan corp v56', 'R*+ rue de Pareto', 'Association', 'PENDING');
 
-INSERT INTO RequiredDocument (jobId, documentName) 
+INSERT INTO RequiredDocument (jobId, documentName)
 VALUES
     (1, 'CV'),
     (1, 'Lettre de motivation'),
@@ -261,3 +264,7 @@ VALUES
     (6, 'Lettre de motivation'),
     (7, 'CV'),
     (7, 'Lettre de motivation');
+
+INSERT INTO JoinOrganizationRequest VALUES
+    (1, 6, '000 1100 10000 0000', 'En attente'),
+    (2, 4, '000 0000 10000 0000', 'En attente');

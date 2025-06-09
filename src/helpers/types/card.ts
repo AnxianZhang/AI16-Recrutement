@@ -1,11 +1,8 @@
+import {OrganizationRequestStatus} from "../../models/entities/organization";
+
 enum UserCardStatus {
     ACTIVE = "actif",
     INACTIVE = "inactif",
-}
-
-enum ManageOrganisationCardStatus {
-    DENIED = "refuser",
-    ACCEPTED = "accepter",
 }
 
 export enum OfferStatus {
@@ -21,6 +18,7 @@ export enum CardTypes {
     OFFER = "offer",
     MANAGE_USER = "manageUser",
     MANAGE_ORGANIZATION = "manageOrganisation",
+    MANAGE_JOIN_REQUEST = "mageJoinRequest",
     ORGANIZATION_OFFER_CARD = "organizationOfferCard"
 }
 
@@ -44,6 +42,6 @@ export interface ManageUserCard extends Card {
     userStatus: UserCardStatus,
 }
 
-export interface ManageOrganisationCard extends Card {
-    organisationStatus?: ManageOrganisationCardStatus,
+export interface ManageJoinRequestCard extends Card {
+    status: OrganizationRequestStatus,
 }

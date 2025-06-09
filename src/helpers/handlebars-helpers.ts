@@ -10,6 +10,7 @@ const isCardOfferType = (type: CardTypes): boolean => type === CardTypes.OFFER;
 const isCardManageUserType = (type: CardTypes): boolean => type === CardTypes.MANAGE_USER;
 const isCardManageOrganizationType = (type: CardTypes): boolean => type === CardTypes.MANAGE_ORGANIZATION;
 const isOrganizationOfferCard = (type: CardTypes): boolean => type === CardTypes.ORGANIZATION_OFFER_CARD;
+const isJoinOrganizationRequest = (type: CardTypes): boolean => type === CardTypes.MANAGE_JOIN_REQUEST;
 
 // Organization Request
 const isOrganizationRequestStatusPending = (or: OrganizationRequestStatus): boolean => or === OrganizationRequestStatus.PENDING;
@@ -59,5 +60,6 @@ export const HandlebarsHelpers = {
     equal,
     isPaginationStart,
     isPaginationEnd,
+    isJoinOrganizationRequest,
     forPag: forPaginationHelper,
 }

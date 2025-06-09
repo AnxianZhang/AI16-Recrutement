@@ -22,7 +22,10 @@ export enum FilterGroupsTitle {
     //USER_CREATION = 'createdAt',
 
     // Organization offers
-    OFFER_STATUS = "Status de l'offre"
+    OFFER_STATUS = "Status de l'offre",
+
+    // Manage join request
+    JOIN_REQUEST_STATUS = "Status de la demande",
 }
 
 export interface Filter {
@@ -41,6 +44,12 @@ enum OfferSortFilter {
 enum ManageUserSortFilter {
     FIRST_NAME = 'Prénom',
     LAST_NAME = 'Nom'
+}
+
+enum JoinOrganizationSortFilter {
+    ACCEPTED = 'Accepter',
+    REJECTED = 'Refuser',
+    PENDING = 'En attente'
 }
 
 export const EN_VERSION_SORT_FILTERS: { [key: string]: string } = {
@@ -99,3 +108,18 @@ export const MANAGE_OFFER_FILTERS: Filter[] = [
         entities: [...Object.values(OfferStatus)]
     }
 ];
+
+export const MANAGE_JOIN_ORGANIZATION_REQUEST: Filter[] = [
+    {
+        type: FilterTypes.RADIO_BUTTON,
+        groupTitle: FilterGroupsTitle.SORT,
+        imagePath: 'images/filter.png',
+        entities: [...Object.values(ManageUserSortFilter)],
+    },
+    {
+        type: FilterTypes.CHECK_BOX,
+        groupTitle: FilterGroupsTitle.JOIN_REQUEST_STATUS,
+        imagePath: 'images/job.png',
+        entities: [...Object.values(JoinOrganizationSortFilter)]
+    }
+]

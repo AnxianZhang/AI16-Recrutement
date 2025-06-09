@@ -8,7 +8,7 @@ export const insertJoinOrganizationRequest = async (idPerson: number, siren: str
 
     try {
         await connection.execute<ResultSetHeader>(
-            'INSERT INTO JoinOrganizationRequest(idRecruiter, siren, status) VALUES(?, ?, ?)',
+            'INSERT INTO JoinOrganizationRequest(idUser, siren, status) VALUES(?, ?, ?)',
             toSQLValues(idPerson, siren, status)
         );
     } catch (error) {
@@ -39,7 +39,7 @@ export const getJoinOrganizationRequestByUserAndSiren = async (idRecruiter: numb
 
     try {
         [rows] = await connection.execute<(RowDataPacket & OrganizationRequest)[]>(
-            'SELECT * FROM JoinOrganizationRequest WHERE idRecruiter = ? AND siren = ?',
+            'SELECT * FROM JoinOrganizationRequest WHERE idUser = ? AND siren = ?',
             toSQLValues(idRecruiter, siren)
         );
     } catch (error) {

@@ -9,6 +9,7 @@ const pageTitleToApiUrl = new Map([
     ['Gérer les utilisateurs', '/api/user'],
     ['Gérer les organisation', 'TO_BE_SPECIFY'],
     ['Gérer les offres', '/api/organization/offers'],
+    ['Requêtes d\'adhésion', '/api/manageOrganizationRequest/requests'],
 ])
 
 const clearCurrentCardDetails = () => {

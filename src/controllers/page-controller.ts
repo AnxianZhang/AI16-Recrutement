@@ -1,8 +1,19 @@
 import { Request, Response } from "express";
-import { buildManageUserCard, buildMyJobApplicationCard, buildOfferCard, buildOrganizationOfferCard } from "../helpers/card-builder";
+import {
+    buildManageJoinOrganizationRequest,
+    buildManageUserCard,
+    buildMyJobApplicationCard,
+    buildOfferCard,
+    buildOrganizationOfferCard
+} from "../helpers/card-builder";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
-import { ManageUserCard, OfferCard } from "../helpers/types/card";
-import { CANDIDATE_FILTERS, MANAGE_OFFER_FILTERS, MANAGE_USER_FILTERS } from "../helpers/types/filters";
+import {ManageJoinRequestCard, ManageUserCard, OfferCard} from "../helpers/types/card";
+import {
+    CANDIDATE_FILTERS,
+    MANAGE_JOIN_ORGANIZATION_REQUEST,
+    MANAGE_OFFER_FILTERS,
+    MANAGE_USER_FILTERS
+} from "../helpers/types/filters";
 import { PaginateResponse } from "../middlewares/types/PaginateResponse";
 import {Organization, OrganizationRequest} from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
@@ -44,7 +55,6 @@ export const registration = (req: Request, res: Response): void => {
 }
 
 export const admin = async (req: Request, res: Response): Promise<void> => {
-    // TODO: get Usertype with token here
     const { content, pagination }: PaginateResponse<ManageUserCard> = res.locals.paginatedData;
     const notifications: OrganizationRequest[] = await OrganisationRequestsService.getAllOrganizationRequests();
 
@@ -53,13 +63,30 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
         pageTitle: 'Gérer les utilisateurs',
         navTitles: [
             { name: 'Gérer les utilisateurs', url: '#' },
-            { name: 'Gérer les organisation', url: '#' },
-            { name: 'Devenir recruteur', url: '#' },
+            { name: 'Gérer les organisation', url: '/manageJoinOrganizationRequest' }
         ],
         cards: buildManageUserCard(content),
         pagination: pagination,
         notificationsContents: notifications,
         filters: MANAGE_USER_FILTERS,
+    })
+}
+
+export const manageJoinOrganizationRequest = async (req: Request, res: Response): Promise<void> => {
+    const { content, pagination }: PaginateResponse<ManageJoinRequestCard> = res.locals.paginatedData;
+    const notifications: OrganizationRequest[] = await OrganisationRequestsService.getAllOrganizationRequests();
+
+    res.render('admins', {
+        role: UserType.administrator,
+        pageTitle: 'Requêtes d\'adhésion',
+        navTitles: [
+            { name: 'Gérer les utilisateurs', url: '/admin' },
+            { name: 'Requêtes d\'adhésion', url: '#' }
+        ],
+        cards: buildManageJoinOrganizationRequest(content),
+        pagination: pagination,
+        notificationsContents: notifications,
+        filters: MANAGE_JOIN_ORGANIZATION_REQUEST,
     })
 }
 
@@ -86,10 +113,6 @@ export const candidate = async (req: Request, res: Response): Promise<void> => {
     const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
     const organizations = await OrganizationService.getAllOrganizations();
 
-    /**
-     * TODO: get Usertype with token here
-     *       make offer with pagination
-     * */
     res.render('users', {
         role: UserType.candidate,
         pageTitle: "Postuler à une offre",
@@ -113,10 +136,6 @@ export const myJobApplications = async (req: Request, res: Response): Promise<vo
     const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
     const organizations = await OrganizationService.getAllOrganizations();
 
-    /**
-     * TODO: get Usertype with token here
-     *       make offer with pagination
-     * */
     res.render('users', {
         role: UserType.candidate,
         pageTitle: "Mes candidatures",
