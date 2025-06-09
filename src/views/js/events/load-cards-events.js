@@ -5,7 +5,7 @@ import { deleteOffer, updateOfferEvents } from "./organization-offer-events.js";
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
-    ['Mes candidatures', 'TO_BE_SPECIFY'],
+    ['Mes candidatures', '/api/jobApplication'],
     ['Gérer les utilisateurs', '/api/user'],
     ['Gérer les organisation', 'TO_BE_SPECIFY'],
     ['Gérer les offres', '/api/organization/offers'],
