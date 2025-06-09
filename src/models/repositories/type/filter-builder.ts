@@ -78,7 +78,11 @@ export class OfferFilterBuilder extends FilterBuilder {
 export class ManageUserFilterBuilder extends FilterBuilder {
     protected override defaultQuery(): string {
         return `
-            SELECT CONCAT(P.lastName, ' ', P.firstName) AS name, U.userType as subName, U.email, U.status, U.idPerson AS cardId
+            SELECT CONCAT(P.lastName, ' ', P.firstName) AS name,
+                   U.userType                           as subName,
+                   U.email,
+                   U.status,
+                   U.idPerson                           AS cardId
             FROM person P
                      INNER JOIN user U ON P.idPerson = U.idPerson
         `;
@@ -114,7 +118,30 @@ export class ManageOrganizationFilterBuilder extends FilterBuilder {
     }
 }
 
-export class OrganizationFilterBuilder extends OfferFilterBuilder {
+export abstract class AbstractUserOfferFilterBuilder extends OfferFilterBuilder {
+    protected override constructWhereClause(group: string, filter: Filter): string {
+        const offerWhereClause: string = super.constructWhereClause(group, filter);
+
+        if (group === FilterGroupsTitle.OFFER_STATUS) {
+            const placeholders: string = filter.entities.map(() => '?').join(', ');
+            this.sqlQueryParams.push(...filter.entities);
+            return `(O.status IN (${placeholders}))`;
+        }
+
+        return offerWhereClause || '';
+    }
+
+    override buildSqlStatement(): PaginateQuery {
+        const data: PaginateQuery = super.buildSqlStatement();
+
+        if (this.user?.idPerson)
+            data.params.unshift(this.user.idPerson);
+
+        return data;
+    }
+}
+
+export class OrganizationFilterBuilder extends AbstractUserOfferFilterBuilder {
     protected override defaultQuery(): string {
         return `
             SELECT JD.jobName                           AS name,
@@ -134,67 +161,49 @@ export class OrganizationFilterBuilder extends OfferFilterBuilder {
               AND U.idPerson = ?
         `;
     }
-
-    protected override constructWhereClause(group: string, filter: Filter): string {
-        const offerWhereClause: string = super.constructWhereClause(group, filter);
-
-        if (group === FilterGroupsTitle.OFFER_STATUS) {
-            const placeholders: string = filter.entities.map((): string => '?').join(', ');
-            this.sqlQueryParams.push(...filter.entities);
-            return `(O.status IN (${placeholders}))`;
-        }
-
-        if (offerWhereClause)
-            return offerWhereClause;
-
-        return '';
-    }
-
-    override buildSqlStatement(): PaginateQuery {
-        const data: PaginateQuery = super.buildSqlStatement();
-
-        if (this.user?.idPerson)
-            data.params.unshift(this.user.idPerson);
-
-        return data;
-    }
 }
 
-export class OfferCandidateFilterBuilder extends OfferFilterBuilder {
+export class OfferCandidateFilterBuilder extends AbstractUserOfferFilterBuilder {
     protected override defaultQuery(): string {
-        return `SELECT DISTINCT JD.jobName                           AS name,
-                   DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
-                   ORG.name                             AS subName,
-                   ORG.headquarters                     AS address,
-                   O.num                                AS cardId
+        return `
+            SELECT DISTINCT JD.jobName                           AS name,
+                            DATEDIFF(CURDATE(), O.publishedDate) AS publishedSince,
+                            ORG.name                             AS subName,
+                            ORG.headquarters                     AS address,
+                            O.num                                AS cardId
             FROM Offer O
                      INNER JOIN jobdescription JD ON O.jobId = JD.id
                      INNER JOIN organization ORG ON JD.siren = ORG.siren
                      INNER JOIN attachment ATT ON ATT.offerNum = O.num
-            WHERE O.publishedDate IS NOT NULL AND ATT.idPerson = ?`;
+            WHERE O.publishedDate IS NOT NULL
+              AND ATT.idPerson = ?
+        `;
+    }
+}
+
+export class ManageJoinRequestCardBuilder extends FilterBuilder {
+    protected override defaultQuery(): string {
+        return `
+            SELECT JOR.idRequest                        AS cardId,
+                   JOR.status                           AS status,
+                   O.name                               AS subName,
+                   CONCAT(P.firstName, ' ', P.lastName) AS name
+            FROM User U,
+                 JoinOrganizationRequest JOR,
+                 Organization O,
+                 Person P
+            WHERE U.idPerson = JOR.idUser
+              AND O.siren = JOR.siren
+              AND U.idPerson = P.idPerson
+        `;
     }
 
     protected override constructWhereClause(group: string, filter: Filter): string {
-        const offerWhereClause: string = super.constructWhereClause(group, filter);
-
-        if (group === FilterGroupsTitle.OFFER_STATUS) {
+        if (group === FilterGroupsTitle.JOIN_REQUEST_STATUS) {
             const placeholders: string = filter.entities.map((): string => '?').join(', ');
             this.sqlQueryParams.push(...filter.entities);
-            return `(O.status IN (${placeholders}))`;
+            return `(JOR.status IN (${placeholders}))`;
         }
-
-        if (offerWhereClause)
-            return offerWhereClause;
-
         return '';
-    }
-
-    override buildSqlStatement(): PaginateQuery {
-        const data: PaginateQuery = super.buildSqlStatement();
-
-        if (this.user?.idPerson)
-            data.params.unshift(this.user.idPerson);
-
-        return data;
     }
 }

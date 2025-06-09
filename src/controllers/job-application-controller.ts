@@ -1,13 +1,16 @@
 import archiver from 'archiver';
-import { Response } from 'express';
+import {Request, Response} from 'express';
 import fs from 'fs';
 import path from 'path';
-import { sendJsonResponse } from '../helpers/send-json-response';
+import {renderPartialResponse, sendJsonResponse} from '../helpers/send-json-response';
 import { Ai16Exception } from '../helpers/types/http-response/ai16-Exception';
 import { ErrorMessage, SuccessMessages } from '../helpers/types/http-response/error-message';
 import { HttpError, HttpSuccess } from '../helpers/types/http-response/http-status';
 import { AuthenticateTokenRequest } from '../middlewares/types/authentificate-token-request';
 import * as JobApplicationService from '../models/services/job-application-service';
+import {PaginateResponse} from "../middlewares/types/PaginateResponse";
+import {OfferCard} from "../helpers/types/card";
+import {buildMyJobApplicationCard} from "../helpers/card-builder";
 
 export const createJobApplication = async (req: AuthenticateTokenRequest, res: Response) => {
     const userId = req.user?.idPerson;
@@ -68,4 +71,12 @@ export const downloadMyApplication = async (req: AuthenticateTokenRequest, res: 
     } catch (e) {
         sendJsonResponse(res, { ...Ai16Exception.getError(e) });
     }
+}
+
+export const filterUserApplication = async (req: Request, res: Response): Promise<void> => {
+    const {content, pagination}: PaginateResponse<OfferCard> = res.locals?.paginatedData;
+    renderPartialResponse(res, 'card-list', {
+        cards: buildMyJobApplicationCard(content),
+        pagination
+    });
 }

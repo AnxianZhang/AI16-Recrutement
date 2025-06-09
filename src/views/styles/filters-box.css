@@ -6,6 +6,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     display: none;
+    background-color: white !important;
 }
 
 .filters-form.show {
