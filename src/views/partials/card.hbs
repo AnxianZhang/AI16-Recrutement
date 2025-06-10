@@ -1,7 +1,7 @@
 <script type="module" src="js/events/create-application-events.js"></script>
 
 <section class="container mt-2">
-    <div class="app-card d-flex">
+    <div class="app-card d-flex {{#if (isJoinOrganizationRequest cardType)}} JOR {{/if}}">
         <aside class="d-flex align-items-start flex-grow-1" data-api-click="{{cardApiOnClick}}"
                data-card-id="{{cardId}}">
             <div class="organization-logo">

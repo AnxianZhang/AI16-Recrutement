@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== Card details =====
     document.addEventListener('click', async function (event) {
-        const card = event.target.closest('.app-card > aside');
+        const card = event.target.closest('.app-card:not(.JOR) > aside');
         if (!card || !card.dataset.cardId) return;
 
         const cardId = card.dataset.cardId;
