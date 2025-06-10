@@ -3,13 +3,16 @@ import { CardTypes } from "./types/card";
 import {isAdmin, isCandidate, isRecruiter} from "./role-utils";
 
 // General
-const equal = (o: any, oo: any): boolean => o === oo;
+const or = (a: any, b: any): boolean => a || b;
+const equal = (a: any, b: any): boolean => a === b;
+const and = (a: any, b: any): boolean => a && b;
 
 // Card
 const isCardOfferType = (type: CardTypes): boolean => type === CardTypes.OFFER;
 const isCardManageUserType = (type: CardTypes): boolean => type === CardTypes.MANAGE_USER;
 const isCardManageOrganizationType = (type: CardTypes): boolean => type === CardTypes.MANAGE_ORGANIZATION;
 const isOrganizationOfferCard = (type: CardTypes): boolean => type === CardTypes.ORGANIZATION_OFFER_CARD;
+const isJoinOrganizationRequest = (type: CardTypes): boolean => type === CardTypes.MANAGE_JOIN_REQUEST;
 
 // Organization Request
 const isOrganizationRequestStatusPending = (or: OrganizationRequestStatus): boolean => or === OrganizationRequestStatus.PENDING;
@@ -57,7 +60,10 @@ export const HandlebarsHelpers = {
     isOrganizationRequestStatusRejected,
     isOrganizationOfferCard,
     equal,
+    or,
+    and,
     isPaginationStart,
     isPaginationEnd,
+    isJoinOrganizationRequest,
     forPag: forPaginationHelper,
 }

@@ -12,6 +12,7 @@ export const ROUTE_CONFIG = {
 
     PAGE_ACCESS: {
         '/admin': [UserType.administrator],
+        '/manageJoinOrganizationRequest': [UserType.administrator],
         '/recruiter': [UserType.recruiter],
         '/candidate': [UserType.candidate],
         '/myJobApplications': [UserType.candidate],
@@ -41,7 +42,8 @@ export const ROUTE_CONFIG = {
 
     API_ACCESS: {
         '/api/user': [UserType.administrator],
-        '/api/card': [...Object.values(UserType)],
+        '/api/card/user': [UserType.administrator],
+        '/api/card': [UserType.candidate, UserType.recruiter],
         '/api/jobApplication': [UserType.candidate],
 
         '/api/organization': [UserType.recruiter],

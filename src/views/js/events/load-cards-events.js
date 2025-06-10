@@ -2,6 +2,7 @@ import { deleteAccount, setAccountAdmin, changeToInputs } from './admin-card-det
 import { ApiCall } from "./api-call.js";
 import { downloadJobApplication } from './card-details-container.js';
 import { deleteOffer, updateOfferEvents } from "./organization-offer-events.js";
+import {addEventToJoinOrganizationButtons} from "./manage-join-organization-request.js";
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
@@ -9,6 +10,7 @@ const pageTitleToApiUrl = new Map([
     ['Gérer les utilisateurs', '/api/user'],
     ['Gérer les organisation', 'TO_BE_SPECIFY'],
     ['Gérer les offres', '/api/organization/offers'],
+    ['Requêtes d\'adhésion', '/api/manageOrganizationRequest/requests'],
 ])
 
 const clearCurrentCardDetails = () => {
@@ -45,6 +47,9 @@ const attachDynamicsEvents = () => {
             await loadCards(data);
         });
     })
+
+    // ========== Manage organization joining requests ==========
+    addEventToJoinOrganizationButtons();
 }
 
 const loadCards = async (data) => {
@@ -82,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== Card details =====
     document.addEventListener('click', async function (event) {
-        const card = event.target.closest('.app-card > aside');
+        const card = event.target.closest('.app-card:not(.JOR) > aside');
         if (!card || !card.dataset.cardId) return;
 
         const cardId = card.dataset.cardId;
@@ -90,12 +95,17 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await ApiCall.get(apiCall);
             document.querySelector('#content-detail-container').innerHTML = await response.text();
+
+            // ========== manage organization offers ==========
             document.querySelector("#card-details-container #update-offer")?.addEventListener("click", () =>
                 updateOfferEvents(cardId)
             )
             document.querySelector('#card-details-container #delete-offer')?.addEventListener('click', () => deleteOffer(cardId));
+
+            // ========== job applications ==========
             document.querySelector('#download-job-application')?.addEventListener('click', () => downloadJobApplication(cardId));
 
+            // ========== Manage users ==========
             document.querySelector('#btn-update-user')?.addEventListener('click', () => changeToInputs(cardId));
             document.querySelector('#btn-remove-user')?.addEventListener('click', () => deleteAccount(cardId));
             document.querySelector('#btn-set-admin-user')?.addEventListener('click', () => setAccountAdmin(cardId));

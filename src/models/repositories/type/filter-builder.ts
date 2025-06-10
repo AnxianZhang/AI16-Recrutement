@@ -180,3 +180,30 @@ export class OfferCandidateFilterBuilder extends AbstractUserOfferFilterBuilder 
         `;
     }
 }
+
+export class ManageJoinRequestCardBuilder extends FilterBuilder {
+    protected override defaultQuery(): string {
+        return `
+            SELECT JOR.idRequest                        AS cardId,
+                   JOR.status                           AS status,
+                   O.name                               AS subName,
+                   CONCAT(P.firstName, ' ', P.lastName) AS name
+            FROM User U,
+                 JoinOrganizationRequest JOR,
+                 Organization O,
+                 Person P
+            WHERE U.idPerson = JOR.idUser
+              AND O.siren = JOR.siren
+              AND U.idPerson = P.idPerson
+        `;
+    }
+
+    protected override constructWhereClause(group: string, filter: Filter): string {
+        if (group === FilterGroupsTitle.JOIN_REQUEST_STATUS) {
+            const placeholders: string = filter.entities.map((): string => '?').join(', ');
+            this.sqlQueryParams.push(...filter.entities);
+            return `(JOR.status IN (${placeholders}))`;
+        }
+        return '';
+    }
+}

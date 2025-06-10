@@ -1,14 +1,14 @@
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 import { Pool } from "mysql2/promise";
 import { connectDatabase, toSQLValues } from "../configs/database";
-import { OrganizationRequest, OrganizationRequestStatus } from "../entities/organization";
+import { JoinOrganizationRequest, OrganizationRequest, OrganizationRequestStatus } from "../entities/organization";
 
 export const insertJoinOrganizationRequest = async (idPerson: number, siren: string, status: OrganizationRequestStatus) => {
     const connection = await connectDatabase();
 
     try {
         await connection.execute<ResultSetHeader>(
-            'INSERT INTO JoinOrganizationRequest(idRecruiter, siren, status) VALUES(?, ?, ?)',
+            'INSERT INTO JoinOrganizationRequest(idUser, siren, status) VALUES(?, ?, ?)',
             toSQLValues(idPerson, siren, status)
         );
     } catch (error) {
@@ -39,7 +39,7 @@ export const getJoinOrganizationRequestByUserAndSiren = async (idRecruiter: numb
 
     try {
         [rows] = await connection.execute<(RowDataPacket & OrganizationRequest)[]>(
-            'SELECT * FROM JoinOrganizationRequest WHERE idRecruiter = ? AND siren = ?',
+            'SELECT * FROM JoinOrganizationRequest WHERE idUser = ? AND siren = ?',
             toSQLValues(idRecruiter, siren)
         );
     } catch (error) {
@@ -49,12 +49,12 @@ export const getJoinOrganizationRequestByUserAndSiren = async (idRecruiter: numb
     return rows.length > 0 ? rows : undefined;
 }
 
-export const getJoinOrganizationRequestById = async (idRequest: number): Promise<OrganizationRequest | undefined> => {
+export const getJoinOrganizationRequestById = async (idRequest: number): Promise<JoinOrganizationRequest | undefined> => {
     const connection = await connectDatabase();
-    let rows: (RowDataPacket & OrganizationRequest)[] = [];
+    let rows: (RowDataPacket & JoinOrganizationRequest)[] = [];
 
     try {
-        [rows] = await connection.query<(RowDataPacket & OrganizationRequest)[]>(
+        [rows] = await connection.query<(RowDataPacket & JoinOrganizationRequest)[]>(
             `SELECT * FROM JoinOrganizationRequest WHERE idRequest = ?`,
             toSQLValues(idRequest)
         );
@@ -69,7 +69,7 @@ export const updateJoinOrganizationRequestStatusById = async (idRequest: number,
     const connection = await connectDatabase();
 
     try {
-        await connection.execute<(RowDataPacket)[]>(`
+        await connection.execute(`
             UPDATE JoinOrganizationRequest
             SET status = ?
             WHERE idRequest = ?

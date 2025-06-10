@@ -1,4 +1,5 @@
 import {OfferStatus} from "./card";
+import { OrganizationRequestStatus } from "../../models/entities/organization";
 
 export type Mapper = {}
 
@@ -22,7 +23,10 @@ export enum FilterGroupsTitle {
     //USER_CREATION = 'createdAt',
 
     // Organization offers
-    OFFER_STATUS = "Status de l'offre"
+    OFFER_STATUS = "Status de l'offre",
+
+    // Manage join request
+    JOIN_REQUEST_STATUS = "Status de la demande",
 }
 
 export interface Filter {
@@ -99,3 +103,18 @@ export const MANAGE_OFFER_FILTERS: Filter[] = [
         entities: [...Object.values(OfferStatus)]
     }
 ];
+
+export const MANAGE_JOIN_ORGANIZATION_REQUEST: Filter[] = [
+    {
+        type: FilterTypes.RADIO_BUTTON,
+        groupTitle: FilterGroupsTitle.SORT,
+        imagePath: 'images/filter.png',
+        entities: [...Object.values(ManageUserSortFilter)],
+    },
+    {
+        type: FilterTypes.CHECK_BOX,
+        groupTitle: FilterGroupsTitle.JOIN_REQUEST_STATUS,
+        imagePath: 'images/job.png',
+        entities: [...Object.values(OrganizationRequestStatus)]
+    }
+]

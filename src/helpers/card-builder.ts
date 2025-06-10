@@ -1,4 +1,4 @@
-import {Card, CardTypes, OfferCard} from "./types/card";
+import { Card, CardTypes } from "./types/card";
 
 enum CardButtonColor {
     CYAN = "btn-add",
@@ -9,6 +9,7 @@ enum CardButtonColor {
 interface CardButton {
     name: string,
     cssClass: CardButtonColor,
+    buttonData?: string,
 }
 
 interface CardResponse {
@@ -26,6 +27,7 @@ export const buildOfferCard = (content: Card[]): CardResponse => ({
         {
             name: "Candidater",
             cssClass: CardButtonColor.YELLOW,
+            buttonData: 'create-application',
         }
     ],
 })
@@ -61,8 +63,20 @@ export const buildManageUserCard = (content: Card[]): CardResponse => ({
     ]
 })
 
-// TODO
-// export const buildManageOrganizationCard = (content: Card[]): CardResponse => ({
-//     type: CardTypes.MANAGE_ORGANIZATION,
-//     contents: content,
-// })
+export const buildManageJoinOrganizationRequest = (content: Card[]): CardResponse => ({
+    type: CardTypes.MANAGE_JOIN_REQUEST,
+    contents: content,
+    apiClick: "/api/card/joinRequest/details/__CARD_ID__",
+    buttons: [
+        {
+            name: 'Accepter',
+            cssClass: CardButtonColor.CYAN,
+            buttonData: 'accept-join-request',
+        },
+        {
+            name: 'Refuser',
+            cssClass: CardButtonColor.RED,
+            buttonData: 'deny-join-request',
+        },
+    ]
+})

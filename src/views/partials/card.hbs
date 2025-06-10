@@ -1,15 +1,18 @@
 <script type="module" src="js/events/create-application-events.js"></script>
+<script type="module" src="js/events/manage-join-organization-request.js"></script>
 
 <section class="container mt-2">
-    <div class="app-card d-flex">
-        <aside class="d-flex align-items-start flex-grow-1" data-api-click="{{cardApiOnClick}}" data-card-id="{{cardId}}">
+    <div class="app-card d-flex {{#if (isJoinOrganizationRequest cardType)}} JOR {{/if}}">
+        <aside class="d-flex align-items-start flex-grow-1" data-api-click="{{cardApiOnClick}}"
+               data-card-id="{{cardId}}">
             <div class="organization-logo">
                 <img src="images/sorbonne_logo.jpg" alt="Logo">
             </div>
             <div class="card-content ms-3">
                 <p class="card-title">{{name}}</p>
-                <p>{{subName}}</p>
-
+                {{#unless (isJoinOrganizationRequest cardType)}}
+                    <p>{{subName}}</p>
+                {{/unless}}
                 <!--  In f(cardType) provided in cards content -->
                 {{#if (isCardOfferType cardType)}}
                     <p>{{address}}</p>
@@ -22,13 +25,21 @@
                 {{else if (isOrganizationOfferCard cardType)}}
                     <p>status: <u>{{offerStatus}}</u></p>
                     <p class="text-muted job-published">Publiée il y a {{publishedSince}} jours</p>
+                {{else if (isJoinOrganizationRequest cardType)}}
+                    <p>Souhaite joindre: {{subName}}</p>
+                    <p class="d-flex align-items-center gap-2">Etat:
+                        <span class="{{#if (equal status 'En attente')}} pending {{else if (equal status 'Refuser')}} refuse {{else}} accept {{/if}}">{{status}}</span>
+                    </p>
                 {{/if}}
             </div>
         </aside>
-        <aside id="card-button">
-            {{#each cardButtons}}
-                <button class="btn {{cssClass}} align-self-end" data-card-id="{{../cardId}}" data-open-modal='create-application'>{{name}}</button>
-            {{/each}}
+        <aside class="card-buttons">
+            {{#if (or (equal status "En attente") (equal status undefined))}}
+                {{#each cardButtons}}
+                    <button class="btn {{cssClass}} align-self-end" data-card-id="{{../cardId}}"
+                            data-open-modal='{{buttonData}}'>{{name}}</button>
+                {{/each}}
+            {{/if}}
         </aside>
     </div>
 </section>

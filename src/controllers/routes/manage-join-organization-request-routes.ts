@@ -3,7 +3,7 @@ import {Router} from "express";
 
 const manageJoinOrganizationRequestRouter: Router = Router();
 
-manageJoinOrganizationRequestRouter.post('/:id/accept', acceptJoinOrganizationRequest);
-manageJoinOrganizationRequestRouter.post('/:id/reject', rejectJoinOrganizationRequest);
+manageJoinOrganizationRequestRouter.put('/:id/accept', acceptJoinOrganizationRequest);
+manageJoinOrganizationRequestRouter.put('/:id/reject', rejectJoinOrganizationRequest);
 
 export default manageJoinOrganizationRequestRouter;
