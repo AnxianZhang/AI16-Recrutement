@@ -1,4 +1,5 @@
 import {OfferStatus} from "./card";
+import { OrganizationRequestStatus } from "../../models/entities/organization";
 
 export type Mapper = {}
 
@@ -44,12 +45,6 @@ enum OfferSortFilter {
 enum ManageUserSortFilter {
     FIRST_NAME = 'Prénom',
     LAST_NAME = 'Nom'
-}
-
-enum JoinOrganizationSortFilter {
-    ACCEPTED = 'Accepter',
-    REJECTED = 'Refuser',
-    PENDING = 'En attente'
 }
 
 export const EN_VERSION_SORT_FILTERS: { [key: string]: string } = {
@@ -120,6 +115,6 @@ export const MANAGE_JOIN_ORGANIZATION_REQUEST: Filter[] = [
         type: FilterTypes.CHECK_BOX,
         groupTitle: FilterGroupsTitle.JOIN_REQUEST_STATUS,
         imagePath: 'images/job.png',
-        entities: [...Object.values(JoinOrganizationSortFilter)]
+        entities: [...Object.values(OrganizationRequestStatus)]
     }
 ]

@@ -48,7 +48,6 @@ export const acceptJoinOrganizationRequest = async (req: Request, res: Response)
         sendJsonResponse(res, {
             type: HttpSuccess.NO_CONTENT,
             description: SuccessMessages.ORGANISATION_CREATED,
-            contents: {},
         });
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});
@@ -64,7 +63,6 @@ export const rejectJoinOrganizationRequest = async (req: Request, res: Response)
         sendJsonResponse(res, {
             type: HttpSuccess.NO_CONTENT,
             description: SuccessMessages.ORGANISATION_REJECTED,
-            contents: {},
         });
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});

@@ -76,3 +76,20 @@ p {
     box-shadow: 5px 5px 8px rgba(175, 152, 152, 0.1);
 }
 
+.pending, .refuse, .accept {
+    border-radius: 25px;
+    padding: 0.25em 0.5em;
+    text-align: center;
+}
+
+.pending {
+    background-color: rgba(255, 204, 0, 0.75);
+}
+
+.refuse {
+    background-color: rgba(229, 115, 115, 0.75);
+}
+
+.accept {
+    background-color: rgba(142, 209, 220, 0.75);
+}

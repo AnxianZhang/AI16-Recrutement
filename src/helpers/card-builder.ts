@@ -1,4 +1,4 @@
-import {Card, CardTypes} from "./types/card";
+import { Card, CardTypes } from "./types/card";
 
 enum CardButtonColor {
     CYAN = "btn-add",
@@ -71,10 +71,12 @@ export const buildManageJoinOrganizationRequest = (content: Card[]): CardRespons
         {
             name: 'Accepter',
             cssClass: CardButtonColor.CYAN,
+            buttonData: 'accept-join-request',
         },
         {
             name: 'Refuser',
             cssClass: CardButtonColor.RED,
-        }
+            buttonData: 'deny-join-request',
+        },
     ]
 })

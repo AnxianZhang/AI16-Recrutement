@@ -47,7 +47,7 @@ CREATE TABLE OrganizationRequest
     name         VARCHAR(50),
     headquarters VARCHAR(100),
     typeOrganization VARCHAR(30),
-    status          ENUM('REJECTED', 'PENDING', 'ACCEPTED'),
+    status          ENUM('Refuser', 'En attente', 'Accepter'),
 
     CONSTRAINT FK_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson) ON DELETE CASCADE,
     CONSTRAINT FK_ORGANIZATION_REQUEST_ORGANIZATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
@@ -245,10 +245,10 @@ VALUES
 
 
 INSERT INTO OrganizationRequest
-VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Association', 'PENDING');
+VALUES (1, 3, '4455sd5f5sdf', 'Soltan corp v2', '2 rue de lindicatrice', 'Association', 'En attente');
 
 INSERT INTO OrganizationRequest
-VALUES (2, 3, 'bahAlorsCaStats', 'Soltan corp v56', 'R*+ rue de Pareto', 'Association', 'PENDING');
+VALUES (2, 3, 'bahAlorsCaStats', 'Soltan corp v56', 'R*+ rue de Pareto', 'Association', 'En attente');
 
 INSERT INTO RequiredDocument (jobId, documentName)
 VALUES

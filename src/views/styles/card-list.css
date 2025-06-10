@@ -48,7 +48,7 @@
     align-self: flex-start;
 }
 
-#cards-container #card-button {
+#cards-container .card-buttons {
     display: flex;
     flex-direction: column;
     gap: 1em;
