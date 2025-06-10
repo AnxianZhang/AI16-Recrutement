@@ -11,7 +11,6 @@ Livrable du TD 1:
    *[Figma site de recrutement](https://www.figma.com/design/WEDm5Dz3t63o0AFoXf0ywS/AI16-recrutement-projet?node-id=0-1&t=2liRAMDGPvCOFg8r-1)
    **
 
-___
 
 # Report
 
@@ -27,7 +26,6 @@ architecture organized by responsibility, as described below:
 * `mitm-server.ts`: Man-in-the-middle (MITM) proxy server used for demonstration purposes. It intercepts HTTP traffic to
   highlight the lack of security in non-HTTPS connections (see more in: **[./documents](./documents/)**).
 
----
 
 ### /config
 
@@ -38,7 +36,6 @@ Contains all application configuration files, such as:
 * `morgan` configuration to make personnise logs
 * Other app settings ...
 
----
 
 ### /controllers
 
@@ -46,7 +43,6 @@ Contains the logic executed by the routes. Controllers receive and handle HTTP r
 
 * `/routes`: contains route definitions and handlers that map HTTP paths to controller actions.
 
----
 
 ### /helpers
 
@@ -54,7 +50,6 @@ Utility functions and shared logic used across the app.
 
 * `/types`: type definitions (TypeScript interfaces, enums, etc.) used by helpers or shared globally.
 
----
 
 ### /middlewares
 
@@ -64,7 +59,6 @@ Contains custom Express middlewares, such as:
 * route access handling
 * data pagination
 
----
 
 ### /models
 
@@ -79,13 +73,11 @@ Encapsulates the data and business logic layer.
 * `/repositories`: implements the data access layer to interact with the database.
 * `/services`: business logic and orchestration between controllers and repositories.
 
----
 
 ### /scripts
 
 Contains code used to simulate web attacks for testing and demonstration purposes (e.g., brute force, MITM scenarios).
 
----
 
 ### /views
 
@@ -100,7 +92,6 @@ Frontend templates and assets for server-side rendering.
 
 Here is the corrected and improved version in **English**, with clearer structure, grammar fixes, and improved wording:
 
----
 
 ## Good Practices
 
@@ -112,7 +103,6 @@ Every **Thursday**, we hold a team meeting to:
 * Discuss upcoming features and improvements
 * Share thoughts, feedback, or address any issues
 
----
 
 ### Development Process with Git
 
@@ -124,7 +114,6 @@ Every **Thursday**, we hold a team meeting to:
 * `dev`: all development starts here. After completing a feature or fix, it's merged into `dev` via a merge request.
   This allows others to see the changes, understand new functionality, with ongoing work.
 
----
 
 ### Naming Conventions
 
@@ -132,7 +121,6 @@ Every **Thursday**, we hold a team meeting to:
 * **Functions, variables, endpoints**: Use camelCase
 * **Classes, enums, types**: Use PascalCase
 
----
 
 ### End-points Structure & Decoupling
 
@@ -141,13 +129,11 @@ Every **Thursday**, we hold a team meeting to:
 * **Services** contain the business logic and act as intermediaries between controllers and repositories
 * **Repositories** handle all database interactions
 
----
 
 ### Server specific data
 
 This data is defined and stored in an environment file ([here is our template](#env-file)).
 
----
 
 # How to run project
 
