@@ -73,6 +73,17 @@ body {
     text-align: center;
 }
 
+.right-panel img[id='logoUTC'] {
+    z-index: 10;
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.75);
+    margin: 1em;
+    padding: 0.5em;
+    right: 0;
+    top: 0;
+    height: 7.5%;
+}
+
 #authentication-container .form-control {
     margin-bottom: 15px;
 }
