@@ -1,6 +1,6 @@
 export class ApiCall {
     static get = async function (URL, contentType = 'application/json') {
-        const headers = { 'Accept': 'application/json' };
+        const headers = {'Accept': 'application/json'};
 
         if (contentType) {
             headers['Content-Type'] = contentType;
@@ -13,7 +13,7 @@ export class ApiCall {
     }
 
     static post = async function (URL, data, contentType = 'application/json') {
-        const headers = { 'Accept': 'application/json' };
+        const headers = {'Accept': 'application/json'};
 
         if (contentType) {
             headers['Content-Type'] = contentType;
