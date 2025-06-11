@@ -8,7 +8,7 @@ import {ManageUserFilterBuilder} from "../../models/repositories/type/filter-bui
 const userRoute = Router();
 
 userRoute.get('/data', UserController.data);
-userRoute.post('/', paginateData<ManageUserCard>(ManageUserFilterBuilder), UserController.filterManageUsers);
+userRoute.get('/', paginateData<ManageUserCard>(ManageUserFilterBuilder), UserController.filterManageUsers);
 
 userRoute.delete('/:id', UserController.deleteUser);
 userRoute.post('/:id/setAdmin', UserController.setUserAdmin);

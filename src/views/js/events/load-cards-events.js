@@ -30,6 +30,10 @@ const getAllEnabledFilterParamsData = () => {
     }, {});
 }
 
+const getAllEnableFilterParamsDataWithSearchInput = () => {
+    return getAllEnabledFilterParamsData().searchPattern = document.querySelector('.filters-form input[name=pattern]').value.trim();
+}
+
 const attachDynamicsEvents = () => {
     // ========== Pagination event ==========
     document.querySelectorAll('#pagination-nav > ul > li.page-item').forEach(item => {
@@ -57,7 +61,11 @@ const loadCards = async (data) => {
     if (pageTitleToApiUrl.has(document.title))
         apiToCall = pageTitleToApiUrl.get(document.title);
 
-    const result = await ApiCall.post(apiToCall, data);
+    const urlParams = new URLSearchParams({
+        filters: JSON.stringify({filters: data})
+    }).toString();
+
+    const result = await ApiCall.get(`${apiToCall}?${urlParams}`);
 
     document.querySelector('#cards-container').outerHTML = await result.text();
     attachDynamicsEvents();

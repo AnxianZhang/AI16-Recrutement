@@ -3,12 +3,13 @@ import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle }
 import { PaginateQuery } from "./paginate-query";
 import { UserEssentialData } from "../../entities/user";
 
-export type FilterBuilderConstructor = new (filterGroupMapper: FilterGroupMapper, user?: UserEssentialData) => FilterBuilder;
+export type FilterBuilderConstructor = new (filterGroupMapper: FilterGroupMapper, user?: UserEssentialData, searchPattern?: string) => FilterBuilder;
 
 export abstract class FilterBuilder {
     protected sqlQueryParams: (string | number)[];
 
-    constructor(protected filterGroupMapper: FilterGroupMapper, protected user?: UserEssentialData) {
+    constructor(protected filterGroupMapper: FilterGroupMapper, protected user?: UserEssentialData, protected searchPattern?: string) {
+
         this.sqlQueryParams = [];
     }
 

@@ -14,6 +14,6 @@ const manageOrganizationRequestRouter: Router = Router();
 manageOrganizationRequestRouter.get('/:id', getOrganizationRequestById);
 manageOrganizationRequestRouter.post('/:id/accept', acceptOrganizationRequest);
 manageOrganizationRequestRouter.post('/:id/reject', rejectOrganizationRequest);
-manageOrganizationRequestRouter.post('/requests', paginateData<ManageJoinRequestCard>(ManageJoinRequestCardBuilder), manageJoinOrganization)
+manageOrganizationRequestRouter.get('/requests', paginateData<ManageJoinRequestCard>(ManageJoinRequestCardBuilder), manageJoinOrganization)
 
 export default manageOrganizationRequestRouter;

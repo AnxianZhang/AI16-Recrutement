@@ -23,6 +23,6 @@ organizationRouter.put('/offer', validateSchema(organizationUpdateOfferSchema), 
 organizationRouter.delete('/offer/:id', deleteOffer);
 organizationRouter.post('/jobDescription', validateSchema(organizationCreateJobSchema), createJobDescription);
 organizationRouter.post('/offer', validateSchema(organizationCreateOfferSchema), createOffer);
-organizationRouter.post('/offers', paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), filterOrganizationSpecificOffers);
+organizationRouter.get('/offers', paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), filterOrganizationSpecificOffers);
 
 export default organizationRouter;
