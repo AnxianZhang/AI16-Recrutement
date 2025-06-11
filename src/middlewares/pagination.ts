@@ -33,7 +33,7 @@ export const paginateData = <Card>(FilterBuilder: FilterBuilderConstructor, defa
         let limit: number = defaultLimit;
 
         if (req.query.filters) {
-            filtersRequest = JSON.parse(req.query.filters as string);
+            filtersRequest = JSON.parse(req.query.filters as string).filters;
 
             const parsedPage = Number(filtersRequest.page);
             page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : defaultNumPage;
@@ -45,8 +45,9 @@ export const paginateData = <Card>(FilterBuilder: FilterBuilderConstructor, defa
         }
 
 
-        delete req.query.page;
-        delete req.query.limit;
+        delete filtersRequest.page;
+        delete filtersRequest.limit;
+        delete filtersRequest.searchPattern;
 
         const connection: Pool = await connectDatabase();
         let offSet: number = (page - 1) * limit
