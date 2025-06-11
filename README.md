@@ -1,16 +1,76 @@
-# Infos
+# TDs submissions
 
-Livrable du TD 2:
-Les fichiers statics se trouve dans **[./src/views/static](./src/views/static)**
+## TD 1
 
-Livrable du TD 1:
+1. The Use Case Table, Use Case Diagram, Conceptual Data Model (CDM), and Logical Data Model (LDM) are available in the following folder:  
+   **[./documents](./documents)**
+2. Regarding the website mockups, you can view them via the following Figma link:  
+   **[Figma – Recruitment Website](https://www.figma.com/design/WEDm5Dz3t63o0AFoXf0ywS/AI16-recrutement-projet?node-id=0-1&t=2liRAMDGPvCOFg8r-1)**
 
-1. le tableau des cas d'utilisation, digramme de cas d'utilisation, MDC et MLD se trouvent dans le dossier 
-**[./documents](./documents)**
-2. En ce qui concerne les maquettes du site, nous vous fournissons le lien du figma ci-après: 
-**[Figma site de recrutement](https://www.figma.com/design/WEDm5Dz3t63o0AFoXf0ywS/AI16-recrutement-projet?node-id=0-1&t=2liRAMDGPvCOFg8r-1)**
+## TD 2
+The static files can be found in:  
+**[./src/views/static](./src/views/static)**
 
 # Report
+
+## Introduction
+
+As part of our engineering degree program, we chose the AI16 course, which is related to web development (HTML5, CSS3, 
+JavaScript, Node.js with Express, EJS as a templating engine, and web security based on OWASP standards and VUE.JS as a bonus).
+
+To validate this course, we are required to complete two exams and a project. The subject of the project is to develop 
+a recruitment website.
+
+The website includes three roles: **admin**, **recruiter**, and **candidate**, each with specific features.  
+For more details, please refer to the Use Case Diagram or the Use Case Table available in **[./documents](./documents)**,  
+which were created based on the specifications and the requirements provided by the customer (i.e., the teacher).
+
+## Used Technologies
+
+On the back-end side, we used TypeScript instead of JavaScript because TypeScript provides typing features, better 
+developer tooling (such as IntelliSense a code-completion), and improved maintainability, which are helpful *
+in building scalable web applications.
+
+For the templating engine, we used Handlebars (HBS) instead of EJS because, during our Bachelor's degree, we had already 
+used something similar (the JSP templating engine), and we were less familiar with HBS.
+
+## Good Practices
+
+### Weekly Meeting
+
+Every **Thursday**, we hold a team meeting to:
+
+* Present newly implemented features
+* Discuss upcoming features and improvements
+* Share thoughts, feedback, or address any issues
+
+### Development Process with git
+
+#### Branching Strategy
+
+* `feat/<feature-name>`: used for integrating new features into the application
+* `fix/<fix-name>` or `update/<update-name>`: used for bug fixes or updates to existing features
+* `main`: contains production-ready releases corresponding to a TD
+* `dev`: all development starts here. After completing a feature or fix, it's merged into `dev` via a merge request.
+  This allows others to see the changes, understand new functionality, with ongoing work.
+
+### Naming Conventions
+
+* **File names**: Use kebab-case (`lowercase-separated-with-dashes`)
+* **Functions, variables, endpoints**: Use camelCase
+* **Classes, enums, types**: Use PascalCase
+
+### End-points Structure & Decoupling
+
+* Separate **routes**, **controllers**, **services**, and **repositories**
+* Each route should have its own dedicated controller to avoid large, bloated files
+* **Services** contain the business logic and act as intermediaries between controllers and repositories
+* **Repositories** handle all database interactions
+
+### Server specific data
+
+This data is defined and stored in an environment file (**[here is our template](#env-file)**).
+
 
 ## Project Architecture Overview
 
@@ -101,44 +161,6 @@ Frontend templates and assets for server-side rendering.
 * `/static`: publicly served static assets (in our case is the html pages that we've made on the 2ed TD).
 * `/styles`: CSS files used for styling.
 
-Here is the corrected and improved version in **English**, with clearer structure, grammar fixes, and improved wording:
-
-## Good Practices
-
-### Weekly Meeting
-
-Every **Thursday**, we hold a team meeting to:
-
-* Present newly implemented features
-* Discuss upcoming features and improvements
-* Share thoughts, feedback, or address any issues
-
-### Development Process with Git
-
-#### Branching Strategy
-
-* `feat/<feature-name>`: used for integrating new features into the application
-* `fix/<fix-name>` or `update/<update-name>`: used for bug fixes or updates to existing features
-* `main`: contains production-ready releases corresponding to a TD
-* `dev`: all development starts here. After completing a feature or fix, it's merged into `dev` via a merge request.
-  This allows others to see the changes, understand new functionality, with ongoing work.
-
-### Naming Conventions
-
-* **File names**: Use kebab-case (`lowercase-separated-with-dashes`)
-* **Functions, variables, endpoints**: Use camelCase
-* **Classes, enums, types**: Use PascalCase
-
-### End-points Structure & Decoupling
-
-* Separate **routes**, **controllers**, **services**, and **repositories**
-* Each route should have its own dedicated controller to avoid large, bloated files
-* **Services** contain the business logic and act as intermediaries between controllers and repositories
-* **Repositories** handle all database interactions
-
-### Server specific data
-
-This data is defined and stored in an environment file (**[here is our template](#env-file)**).
 
 # How to run project
 
