@@ -13,7 +13,7 @@ import * as AuthService from "../models/services/auth-service";
 const cookieOptions: CookieOptions = {
     httpOnly: true,  // protect to XSS
     sameSite: 'strict', // prevent from CSRF
-    //secure: true,    // use HTTPS, and only accessible in HTTPS
+    secure: true,
     //path: '/api/user/auth/refresh', // the cookie will be sent to this path
 };
 
