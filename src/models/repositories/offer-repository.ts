@@ -5,6 +5,7 @@ import {RequiredDocument, JobOfferDetails} from "../entities/organization";
 import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
 import {HttpError} from "../../helpers/types/http-response/http-status";
 import {getRecruiterSiren} from "./organization-repository";
+import { User } from "../entities/user";
 
 export const canRecruiterAccessToThisOffer = async (offerId: number, email: string | undefined): Promise<boolean> => {
     const connection: Pool = await connectDatabase();
@@ -345,3 +346,21 @@ export const createJobDescription = async (data: any, siren: string): Promise<vo
         throw error;
     }
 };
+
+export const getUsersAppliedToOffer = async (cardId: number): Promise<(User & { dateApplication: string })[]> => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        const [rows] = await connection.query<(RowDataPacket & User & { dateApplication: string })[]>(`
+            SELECT DISTINCT U.*, P.lastName, P.firstName, DATE_FORMAT(dateApplication, "%d/%m/%Y") AS dateApplication
+            FROM Attachment A
+            INNER JOIN User U ON U.idPerson = A.idPerson
+            INNER JOIN Person P ON P.idPerson = U.idPerson
+            WHERE A.offerNum = ?
+        `, [cardId]);
+
+        return rows.length > 0 ? rows : [];
+    } catch (e) {
+        throw e;
+    }
+}
