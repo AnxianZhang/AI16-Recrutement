@@ -4,6 +4,7 @@ import {
     createOffer,
     deleteOffer,
     filterOrganizationSpecificOffers,
+    showApplicationOffer,
     updateOffer
 } from "../organization-controller";
 import {paginateData} from "../../middlewares/pagination";
@@ -24,5 +25,6 @@ organizationRouter.delete('/offer/:id', deleteOffer);
 organizationRouter.post('/jobDescription', validateSchema(organizationCreateJobSchema), createJobDescription);
 organizationRouter.post('/offer', validateSchema(organizationCreateOfferSchema), createOffer);
 organizationRouter.get('/offers', paginateData<OrganizationOfferCard>(OrganizationFilterBuilder), filterOrganizationSpecificOffers);
+organizationRouter.get('/offer/:id/applications', showApplicationOffer);
 
 export default organizationRouter;

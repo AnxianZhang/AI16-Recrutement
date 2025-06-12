@@ -1,0 +1,21 @@
+<h4 class="fw-bold">Les candidatures</h4>
+{{#each users}}
+    <section class="container mt-2">
+        <div class="app-card d-flex">
+            <aside class="d-flex align-items-start flex-grow-1" data-card-id="{{idPerson}}">
+                <div class="organization-logo">
+                    <img src="images/sorbonne_logo.jpg" alt="Logo">
+                </div>
+                <div class="card-content ms-3">
+                    <p class="card-title">{{this.firstName}} {{this.lastName}}</p>
+                    <p>Statut: {{this.status}}</p>
+                    <p>{{this.email}}</p>
+                    <p>Envoyée le {{this.dateApplication}}</p>
+                </div>
+            </aside>
+            <aside class="card-buttons">
+                <button class="btn btn-update align-self-end download-candidate-application" data-card-id="{{idPerson}}">Télécharger</button>
+            </aside>
+        </div>
+    </section>
+{{/each}}

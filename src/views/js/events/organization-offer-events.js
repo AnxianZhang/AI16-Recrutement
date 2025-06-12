@@ -1,10 +1,10 @@
-import {ApiCall} from "./api-call.js";
+import { ApiCall } from "./api-call.js";
 
-let employmentStatus = []
-let documents = []
-let periods = []
-let currency = []
-let status = []
+let employmentStatus = [];
+let documents = [];
+let periods = [];
+let currency = [];
+let status = [];
 
 export const initOfferConstant = async () => {
     const response = await ApiCall.get('/api/organization/offer/constants')
@@ -157,6 +157,7 @@ const updateOffer = async () => {
 
     const updateButton = document.querySelector("#card-details-container #update-offer");
     const isEditing = document.querySelector("#job-description") instanceof HTMLTextAreaElement;
+
     if (isEditing) return;
 
     const domObjects = getOfferDomDataObjects();
@@ -176,9 +177,9 @@ const updateOffer = async () => {
         id: "work-schedule",
         class: "form-control d-inline w-auto my-2"
     });
-    replaceElementWithInput(domObjects.additionalInfo, "input", {id: "additional-info", class: "form-control mb-2"})
-    replaceElementWithInput(domObjects.description, "textarea", {id: "job-description", class: "form-control mb-2"});
-    replaceElementWithInput(domObjects.missions, "textarea", {id: "missions", class: "form-control mb-2"});
+    replaceElementWithInput(domObjects.additionalInfo, "input", { id: "additional-info", class: "form-control mb-2" })
+    replaceElementWithInput(domObjects.description, "textarea", { id: "job-description", class: "form-control mb-2" });
+    replaceElementWithInput(domObjects.missions, "textarea", { id: "missions", class: "form-control mb-2" });
     replaceElementWithInput(domObjects.salaryRange, "input", {
         type: "text",
         id: "offer-salaryRange",
@@ -279,4 +280,40 @@ export const updateOfferEvents = async (cardId) => {
         await updateOffer();
         updateButton.textContent = "Mettre à jour";
     } else await saveOffer(cardId)
+}
+
+export const showApplications = async (cardId) => {
+    document.querySelectorAll('#update-offer, #delete-offer, #see-offer-application').forEach(item => item.style.visibility = 'hidden')
+
+    const footer = document.querySelector("#offer-details");
+
+    // On récupère les candidatures et on injecte le HTML
+    const response = await ApiCall.get(`/api/organization/offer/${cardId}/applications`);
+    footer.innerHTML = await response.text();
+
+    const elements = document.querySelectorAll('.download-candidate-application');
+    elements.forEach(element => {
+        element.addEventListener('click', async (event) => {
+            try {
+                const idPerson = element.getAttribute('data-card-id');
+                const downloadResponse = await ApiCall.get(`/api/jobApplication/${cardId}/${idPerson}/download`, null);
+
+                if (!downloadResponse.ok) {
+                    const text = await downloadResponse.text();
+                    throw new Error(`Erreur serveur: ${downloadResponse.status}\n${text}`);
+                }
+
+                const blob = await downloadResponse.blob();
+                const url = window.URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `job_application_${idPerson}.zip`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Erreur lors du téléchargement du ZIP :', error);
+            }
+        });
+    });
 }

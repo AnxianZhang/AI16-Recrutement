@@ -5,6 +5,7 @@ import * as OrganizationRepository from "../repositories/organization-repository
 import * as OfferRepository from "../repositories/offer-repository";
 import {checkIsUserRecruiterInOrganizationOrThrow} from "./user-service";
 import {getRecruiterSiren} from "../repositories/organization-repository";
+import { User } from "../entities/user";
 
 const getOrganizationOrThrow = async (siren: string): Promise<Organization> => {
     const organization = await OrganizationRepository.getOrganizationBySiren(siren);
@@ -118,4 +119,9 @@ export const createJobDescription = async (data: any, email: string): Promise<vo
 
     // this call might throw an exception
     await OfferRepository.createJobDescription(data, siren)
+}
+
+export const getUsersAppliant = async (cardId: number): Promise<(User & { dateApplication?: string })[]> => {
+    const users = await OfferRepository.getUsersAppliedToOffer(cardId);
+    return users;
 }
