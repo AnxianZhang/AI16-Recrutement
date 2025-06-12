@@ -1,0 +1,17 @@
+<section class="container mt-2">
+    <div class="app-card d-flex">
+        <aside class="d-flex align-items-start flex-grow-1" data-api-click="{{cardApiOnClick}}" data-card-id="{{cardId}}">
+            <div class="organization-logo">
+                <img src="images/sorbonne_logo.jpg" alt="Logo">
+            </div>
+            <div class="card-content ms-3">
+                <p class="card-title">{{name}}</p>
+                <p>{{subName}}</p>
+            </div>
+        </aside>
+        <aside class="card-buttons">
+            <button class="btn {{cssClass}} align-self-end">Accepter</button>
+            <button class="btn {{cssClass}} align-self-end">Refuser</button>
+        </aside>
+    </div>
+</section>

@@ -1,7 +1,7 @@
 import { deleteAccount, setAccountAdmin, changeToInputs } from './admin-card-details-container.js';
 import { ApiCall } from "./api-call.js";
 import { downloadJobApplication } from './card-details-container.js';
-import { deleteOffer, updateOfferEvents } from "./organization-offer-events.js";
+import { deleteOffer, updateOfferEvents, showApplications } from "./organization-offer-events.js";
 import { addEventToJoinOrganizationButtons } from "./manage-join-organization-request.js";
 
 const pageTitleToApiUrl = new Map([
@@ -129,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelector('#btn-update-user')?.addEventListener('click', () => changeToInputs(cardId));
             document.querySelector('#btn-remove-user')?.addEventListener('click', () => deleteAccount(cardId));
             document.querySelector('#btn-set-admin-user')?.addEventListener('click', () => setAccountAdmin(cardId));
+            document.querySelector('#see-offer-application')?.addEventListener('click', () => showApplications(cardId));
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
         }

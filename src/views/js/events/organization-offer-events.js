@@ -157,6 +157,8 @@ const updateOffer = async () => {
 
     const updateButton = document.querySelector("#card-details-container #update-offer");
     const isEditing = document.querySelector("#job-description") instanceof HTMLTextAreaElement;
+    const seeOfferApplications = document.querySelector("#see-offer-application");
+
     if (isEditing) return;
 
     const domObjects = getOfferDomDataObjects();
@@ -279,4 +281,11 @@ export const updateOfferEvents = async (cardId) => {
         await updateOffer();
         updateButton.textContent = "Mettre à jour";
     } else await saveOffer(cardId)
+}
+
+export const showApplications = async (cardId) => {
+    const footer = document.querySelector("#offer-details");
+
+    const response = await ApiCall.get(`/api/organization/offer/${cardId}/applications`);
+    footer.innerHTML = await response.text();    
 }
