@@ -61,6 +61,7 @@ const setupApplicationFormSubmission = (offerId) => {
             } else {
                 alert(result.description);
                 errorMessage.textContent = '';
+                window.location.reload();
             }
         } catch (error) {
             console.log(error);
