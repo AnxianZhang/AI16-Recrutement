@@ -44,7 +44,7 @@ export const ROUTE_CONFIG = {
         '/api/user': [UserType.administrator],
         '/api/card/user': [UserType.administrator],
         '/api/card': [UserType.candidate, UserType.recruiter],
-        '/api/jobApplication': [UserType.candidate],
+        '/api/jobApplication': [UserType.candidate, UserType.recruiter],
 
         '/api/organization': [UserType.recruiter],
         '/api/manageOrganization': [UserType.administrator],

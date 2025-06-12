@@ -195,8 +195,9 @@ export const showApplicationOffer = async (req: AuthenticateTokenRequest, res: R
     const parsedId = parseInt(req.params.id);
 
     try {
-        renderPartialResponse(res, 'card', {
-            
+        const users = await OrganizationService.getUsersAppliant(parsedId);        
+        renderPartialResponse(res, 'application-card', {
+            users
         })
     } catch (e) {
         sendJsonResponse(res, {...Ai16Exception.getError(e)});

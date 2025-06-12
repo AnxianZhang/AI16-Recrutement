@@ -136,9 +136,10 @@ CREATE TABLE RequiredDocument (
 
 CREATE TABLE Attachment
 (
-    attachedFilePath VARCHAR(100),
+    attachedFilePath VARCHAR(760),
     offerNum         INTEGER NOT NULL,
     idPerson         INTEGER NOT NULL,
+    dateApplication  DATETIME,
 
     PRIMARY KEY (attachedFilePath, offerNum, idPerson),
     CONSTRAINT FK_ATTACHMENT_OFFER_NUM FOREIGN KEY (offerNum) REFERENCES Offer (num),

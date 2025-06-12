@@ -73,6 +73,38 @@ export const downloadMyApplication = async (req: AuthenticateTokenRequest, res: 
     }
 }
 
+export const downloadCandidateApplication = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    const cardId: number = parseInt(req.params.idOffer);
+    const idPerson: number = parseInt(req.params.idPerson);
+
+    try {
+        const documentsFullPaths = await JobApplicationService.downloadJobApplication(idPerson, cardId);
+
+        res.setHeader('Content-Type', 'application/zip');
+        res.setHeader('Content-Disposition', 'attachment; filename=archive.zip');
+
+        const archive = archiver('zip', { zlib: { level: 9 } });
+        archive.on('error', err => {
+            res.status(500).send({ error: err.message });
+        });
+        archive.pipe(res);
+
+        documentsFullPaths.forEach(filePath => {
+            if (fs.existsSync(filePath)) {
+                archive.file(filePath, { name: path.basename(filePath) });
+            } else {
+                console.warn(`Fichier introuvable : ${filePath}`);
+            }
+        });
+
+
+        archive.finalize();
+
+    } catch (e) {
+        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+    }
+}
+
 export const filterUserApplication = async (req: Request, res: Response): Promise<void> => {
     const {content, pagination}: PaginateResponse<OfferCard> = res.locals?.paginatedData;
     renderPartialResponse(res, 'card-list', {
