@@ -1,4 +1,4 @@
-import { ApiCall } from "./api-call.js";
+import {ApiCall} from "./api-call.js";
 
 document.addEventListener("click", async (event) => {
     const openModalBtn = event.target.closest("[data-open-modal='create-application']");
@@ -19,8 +19,7 @@ const openApplicationModal = async (openModalBtn) => {
 
     const offerId = openModalBtn.dataset.cardId;
     try {
-        const html = await fetchModalContent(offerId);
-        modalContainer.innerHTML = html;
+        modalContainer.innerHTML = await fetchModalContent(offerId);
         modalContainer.style.display = "flex";
 
         setupApplicationFormSubmission(offerId);

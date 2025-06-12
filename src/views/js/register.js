@@ -1,4 +1,5 @@
 import { login } from '/js/login.js';
+import { ApiCall } from "./events/api-call";
 
 window.addEventListener("load", (event) => {
     document.getElementById("authentication-form").addEventListener("submit", async function (event) {
@@ -9,11 +10,7 @@ window.addEventListener("load", (event) => {
 
         const inputData = Object.fromEntries(formData.entries());
 
-        const response = await fetch("/api/auth/register/", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(inputData),
-        });
+        const response = await ApiCall.post('/api/auth/register/', JSON.stringify(inputData))
 
         const result = await response.json();
 
