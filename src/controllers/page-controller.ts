@@ -152,29 +152,3 @@ export const myJobApplications = async (req: Request, res: Response): Promise<vo
         })),
     })
 }
-
-export const viewApplications = async (req: Request, res: Response): Promise<void> => {
-    const { content, pagination }: PaginateResponse<OfferCard> = res.locals.paginatedData;
-    const organizations = await OrganizationService.getAllOrganizations();
-
-    /**
-     * TODO: get Usertype with token here
-     *       make offer with pagination
-     * */
-    res.render('recruiter', {
-        role: UserType.candidate,
-        pageTitle: "Mes candidatures",
-        navTitles: [
-            { name: 'Postuler à une offre', url: '/candidate' },
-            { name: 'Mes candidatures', url: '/myJobApplications' },
-            { name: 'Devenir recruteur', url: '#' },
-        ],
-        cards: buildMyJobApplicationCard(content),
-        pagination: pagination,
-        filters: CANDIDATE_FILTERS,
-        organizationDetails: organizations.map(organization => ({
-            name: organization.name,
-            siren: organization.siren
-        })),
-    })
-}

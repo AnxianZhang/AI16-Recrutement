@@ -283,9 +283,7 @@ export const updateOfferEvents = async (cardId) => {
 }
 
 export const showApplications = async (cardId) => {
-    document.querySelector("#update-offer").style.visibility = "hidden";
-    document.querySelector("#delete-offer").style.visibility = "hidden";
-    document.querySelector("#see-offer-application").style.visibility = "hidden";
+    document.querySelectorAll('#update-offer, #delete-offer, #see-offer-application').forEach(item => item.style.visibility = 'hidden')
 
     const footer = document.querySelector("#offer-details");
 

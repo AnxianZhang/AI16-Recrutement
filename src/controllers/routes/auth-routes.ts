@@ -8,7 +8,7 @@ import { login, logout, refreshAccessToken, register } from "../auth-controller"
 const authRouter: Router = Router();
 
 authRouter.post('/register', validateSchema(registerSchema), register);
-authRouter.post('/login', validateSchema(loginSchema), login);
+authRouter.post('/login', validateSchema(loginSchema), loginLimiter, login);
 authRouter.delete('/logout', logout);
 authRouter.get('/refresh', refreshAccessToken);
 
