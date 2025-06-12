@@ -2,7 +2,7 @@ import { deleteAccount, setAccountAdmin, changeToInputs } from './admin-card-det
 import { ApiCall } from "./api-call.js";
 import { downloadJobApplication } from './card-details-container.js';
 import { deleteOffer, updateOfferEvents } from "./organization-offer-events.js";
-import {addEventToJoinOrganizationButtons} from "./manage-join-organization-request.js";
+import { addEventToJoinOrganizationButtons } from "./manage-join-organization-request.js";
 
 const pageTitleToApiUrl = new Map([
     ['Postuler à une offre', '/api/card/offer'],
@@ -17,8 +17,8 @@ const clearCurrentCardDetails = () => {
     document.querySelector('#content-detail-container').innerHTML = '';
 }
 
-const getAllEnabledFilterParamsData = () => {
-    return [...document.querySelectorAll('.filters-form input:checked')].reduce((result, input) => {
+const getAllEnableFilterParamsDataWithSearchInput = () => {
+    const data = [...document.querySelectorAll('.filters-form input:checked')].reduce((result, input) => {
         const name = input.name;
         const type = input.type;
 
@@ -28,6 +28,12 @@ const getAllEnabledFilterParamsData = () => {
         result[name].entities.push(input.id);
         return result;
     }, {});
+
+    const searchInput = document.querySelector('section#search-container input[name=searchPattern]');
+
+    if (searchInput) data.searchPattern = searchInput.value.trim();
+
+    return data;
 }
 
 const attachDynamicsEvents = () => {
@@ -41,7 +47,7 @@ const attachDynamicsEvents = () => {
             else if (item.id === 'next-page') ++currentPageNumber;
             else currentPageNumber = parseInt(item.textContent);
 
-            const data = getAllEnabledFilterParamsData();
+            const data = getAllEnableFilterParamsDataWithSearchInput();
             data.page = currentPageNumber;
 
             await loadCards(data);
@@ -57,7 +63,11 @@ const loadCards = async (data) => {
     if (pageTitleToApiUrl.has(document.title))
         apiToCall = pageTitleToApiUrl.get(document.title);
 
-    const result = await ApiCall.post(apiToCall, data);
+    const urlParams = new URLSearchParams({
+        filters: JSON.stringify({filters: data})
+    }).toString();
+
+    const result = await ApiCall.get(`${apiToCall}?${urlParams}`);
 
     document.querySelector('#cards-container').outerHTML = await result.text();
     attachDynamicsEvents();
@@ -82,8 +92,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelector('form.filters-form').addEventListener('submit', async e => {
         e.preventDefault();
-        await loadCards(getAllEnabledFilterParamsData());
+        await loadCards(getAllEnableFilterParamsDataWithSearchInput());
     })
+
+    document.querySelector('section#search-container button#search-btn').addEventListener('click', async () => {
+        await loadCards(getAllEnableFilterParamsDataWithSearchInput())
+    })
+
+    document.querySelector('section#search-container input[name=searchPattern]').addEventListener('keydown', async (event) => {
+        if (event.key === 'Enter') {
+            await loadCards(getAllEnableFilterParamsDataWithSearchInput());
+        }
+    });
 
     // ===== Card details =====
     document.addEventListener('click', async function (event) {

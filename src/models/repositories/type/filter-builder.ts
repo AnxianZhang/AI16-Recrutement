@@ -3,12 +3,13 @@ import { EN_VERSION_SORT_FILTERS, Filter, FilterGroupMapper, FilterGroupsTitle }
 import { PaginateQuery } from "./paginate-query";
 import { UserEssentialData } from "../../entities/user";
 
-export type FilterBuilderConstructor = new (filterGroupMapper: FilterGroupMapper, user?: UserEssentialData) => FilterBuilder;
+export type FilterBuilderConstructor = new (filterGroupMapper: FilterGroupMapper, user?: UserEssentialData, searchPattern?: string) => FilterBuilder;
 
 export abstract class FilterBuilder {
     protected sqlQueryParams: (string | number)[];
 
-    constructor(protected filterGroupMapper: FilterGroupMapper, protected user?: UserEssentialData) {
+    constructor(protected filterGroupMapper: FilterGroupMapper, protected user?: UserEssentialData, protected searchPattern?: string) {
+
         this.sqlQueryParams = [];
     }
 
@@ -21,19 +22,32 @@ export abstract class FilterBuilder {
             delete this.filterGroupMapper[FilterGroupsTitle.SORT];
         }
 
-        let whereCondition: string = Object.entries(this.filterGroupMapper).map(([group, filter]: [string, Filter]): string =>
-            this.constructWhereClause(group, filter)
-        ).filter(Boolean).join(' AND ');
+        let whereCondition: string = Object.entries(this.filterGroupMapper)
+            .map(([group, filter]: [string, Filter]) => this.constructWhereClause(group, filter))
+            .filter(Boolean)
+            .join(' AND ');
 
+        const searchClause: string = this.constructSearchClause(this.getSearchableColumns());
+        if (searchClause) whereCondition += (whereCondition ? ' AND ' : '') + searchClause;
 
         if (whereCondition) whereCondition = `AND ${whereCondition}`
-
 
         return {
             query: `${this.defaultQuery()} ${whereCondition} ${orderByClause}`,
             params: this.sqlQueryParams
         };
     }
+
+    protected constructSearchClause(columns: string[]): string {
+        if (!this.searchPattern) return '';
+
+        const likePattern: string = `%${this.searchPattern}%`;
+        const conditions: string[] = columns.map((col: string) => `${col} LIKE ?`);
+        this.sqlQueryParams.push(...columns.map(() => likePattern));
+        return `(${conditions.join(' OR ')})`;
+    }
+
+    protected abstract getSearchableColumns(): string[];
 
     protected abstract defaultQuery(): string;
 
@@ -73,6 +87,10 @@ export class OfferFilterBuilder extends FilterBuilder {
 
         return '';
     }
+
+    protected override getSearchableColumns(): string[] {
+        return ['JD.jobName', 'ORG.name', 'ORG.headquarters'];
+    }
 }
 
 export class ManageUserFilterBuilder extends FilterBuilder {
@@ -97,9 +115,13 @@ export class ManageUserFilterBuilder extends FilterBuilder {
         return '';
     }
 
+    protected getSearchableColumns(): string[] {
+        return ['P.lastName', 'P.firstName', 'U.email'];
+    }
+
 }
 
-// TODO
+// TODO: If we put the data in a dedicated page
 export class ManageOrganizationFilterBuilder extends FilterBuilder {
     protected override constructWhereClause(group: string, filter: Filter): string {
         return '';
@@ -115,6 +137,10 @@ export class ManageOrganizationFilterBuilder extends FilterBuilder {
                      INNER JOIN organization ORG ON JD.siren = ORG.siren
             WHERE O.publishedDate IS NOT NULL
         `;
+    }
+
+    protected getSearchableColumns(): string[] {
+        return [];
     }
 }
 
@@ -205,5 +231,9 @@ export class ManageJoinRequestCardBuilder extends FilterBuilder {
             return `(JOR.status IN (${placeholders}))`;
         }
         return '';
+    }
+
+    protected override getSearchableColumns(): string[] {
+        return ['O.name', 'P.firstName', 'P.lastName'];
     }
 }

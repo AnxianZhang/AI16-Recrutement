@@ -12,7 +12,7 @@ import {
 
 const cardRouter: Router = Router();
 
-cardRouter.post('/offer/', paginateData<OfferCard>(OfferFilterBuilder), filterOffers);
+cardRouter.get('/offer/', paginateData<OfferCard>(OfferFilterBuilder), filterOffers);
 cardRouter.get('/offer/details/:id',detailsOffer);
 cardRouter.get('/offer/details/:id/application', detailsMyApplication);
 cardRouter.get('/offer/details/:id/documents', requiredDocumentsOffer);

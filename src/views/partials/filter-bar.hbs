@@ -2,13 +2,13 @@
 <section id="search-container">
     <aside class="search-box">
         <img class="search-icon" src="images/search_icon.png" alt="search.img">
-        <input type="text" class="form-control border-0 bg-transparent" placeholder="Search...">
+        <input name="searchPattern" type="text" class="form-control border-0 bg-transparent" placeholder="Search...">
     </aside>
     <button class="btn btn-add d-flex align-items-center justify-content-center gap-2 filter-button open-close-filter">
         Filtres
         <img class="filter-icon" src="images/filter_icon.png" alt="filter.img">
     </button>
-    <button class="btn btn-update">Rechercher</button>
+    <button class="btn btn-update" id="search-btn">Rechercher</button>
 </section>
 
 <form class="filters-form modal modal-dialog modal-content">

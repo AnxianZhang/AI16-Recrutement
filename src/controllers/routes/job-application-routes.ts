@@ -7,7 +7,7 @@ import {OfferCandidateFilterBuilder} from "../../models/repositories/type/filter
 
 const jobApplicationRouter: Router = Router();
 
-jobApplicationRouter.post('/', paginateData<OfferCard>(OfferCandidateFilterBuilder), filterUserApplication)
+jobApplicationRouter.get('/', paginateData<OfferCard>(OfferCandidateFilterBuilder), filterUserApplication)
 jobApplicationRouter.post('/:idOffer', upload.array('files'), createJobApplication);
 jobApplicationRouter.get('/:idOffer/download', downloadMyApplication);
 
