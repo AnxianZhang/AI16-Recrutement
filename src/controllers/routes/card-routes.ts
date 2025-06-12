@@ -9,6 +9,7 @@ import {
     filterOffers,
     requiredDocumentsOffer
 } from "../card-controller";
+import { deleteMyApplication } from "../job-application-controller";
 
 const cardRouter: Router = Router();
 
@@ -16,6 +17,8 @@ cardRouter.get('/offer/', paginateData<OfferCard>(OfferFilterBuilder), filterOff
 cardRouter.get('/offer/details/:id',detailsOffer);
 cardRouter.get('/offer/details/:id/application', detailsMyApplication);
 cardRouter.get('/offer/details/:id/documents', requiredDocumentsOffer);
+cardRouter.delete('/offer/details/:id/application', deleteMyApplication)
+
 cardRouter.get('/user/details/:id', detailsUser);
 
 export default cardRouter;

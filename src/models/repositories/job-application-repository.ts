@@ -6,8 +6,9 @@ export const insertJobApplication = async (filePath: string, idPerson: number, n
     const client = await connectDatabase();
 
     try {
-        await client.query<ResultSetHeader>(`INSERT INTO Attachment VALUES (?, ?, ?, ?)`,
-            toSQLValues(filePath, numOffer, idPerson, new Date())
+        await client.query<ResultSetHeader>(`INSERT INTO Attachment
+                                             VALUES (?, ?, ?)`,
+            toSQLValues(filePath, numOffer, idPerson)
         );
     } catch (error) {
         throw error;
@@ -19,7 +20,10 @@ export const getJobApplicationExists = async (idPerson: number, numOffer: number
 
     try {
         const [rows] = await client.query<(RowDataPacket & Attachment)[]>(
-            `SELECT * FROM Attachment WHERE idPerson = ? AND offerNum = ?;`,
+            `SELECT *
+             FROM Attachment
+             WHERE idPerson = ?
+               AND offerNum = ?;`,
             [idPerson, numOffer]
         );
         return rows.length > 0;
@@ -33,11 +37,30 @@ export const getJobApplicationByIdPersonAndNumOffer = async (idPerson: number, n
 
     try {
         const [rows] = await client.query<(RowDataPacket & Attachment)[]>(
-            `SELECT * FROM Attachment WHERE idPerson = ? AND offerNum = ?;`,
+            `SELECT *
+             FROM Attachment
+             WHERE idPerson = ?
+               AND offerNum = ?;`,
             [idPerson, numOffer]
         );
         return rows.length > 0 ? rows : [];
     } catch (error) {
         throw error;
+    }
+}
+
+export const deleteJobApplication = async (idPerson: number, numOffer: number): Promise<void> => {
+    const client = await connectDatabase();
+    try {
+        await client.query(
+            `DELETE
+             FROM Attachment
+             WHERE idPerson = ?
+               AND offerNum = ?`,
+            [idPerson, numOffer]
+        );
+
+    } catch (error) {
+        throw error
     }
 }

@@ -49,7 +49,10 @@ export enum SuccessMessages {
     
     // Job applications
     JOB_APPLICATION_CREATED = "Job application successfully created",
+    JOB_APPLICATION_DELETED = "The application is deleted",
+
     USER_DELETED = "User is successfully deleted",
     USER_UPDATED = "User is successfully updated",
     USER_SET_ADMIN = "User is successfully set as Admin",
+
 }
