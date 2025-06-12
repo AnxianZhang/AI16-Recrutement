@@ -5,7 +5,7 @@ export const login = async (email, password) => {
         email, password
     };
 
-    const response = await ApiCall.post('/api/auth/login/', JSON.stringify(inputData));
+    const response = await ApiCall.post('/api/auth/login/', inputData);
 
     return await response.json();
 }

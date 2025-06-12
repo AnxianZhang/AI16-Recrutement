@@ -10,7 +10,7 @@ window.addEventListener("load", (event) => {
 
         const inputData = Object.fromEntries(formData.entries());
 
-        const response = await ApiCall.post('/api/auth/register/', JSON.stringify(inputData))
+        const response = await ApiCall.post('/api/auth/register/', inputData)
 
         const result = await response.json();
 
