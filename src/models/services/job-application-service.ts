@@ -7,6 +7,10 @@ import { ErrorMessage } from '../../helpers/types/http-response/error-message';
 import { HttpError } from '../../helpers/types/http-response/http-status';
 import * as JobApplicationRepository from '../repositories/job-application-repository';
 import * as OfferRepository from '../repositories/offer-repository';
+import {
+    getJobApplicationByIdPersonAndNumOffer,
+    getJobApplicationExists
+} from "../repositories/job-application-repository";
 
 export const createJobApplication = async (idPerson: number, numOffer: number, filePaths: string[]) => {
     const offer = await OfferRepository.getOfferDetailsById(numOffer);
@@ -48,7 +52,7 @@ export const downloadJobApplication = async (idPerson: number, numOffer: number)
 const uploadFile = async (sourcePath: string, targetPath: string): Promise<void> => {
     const folderPath = path.dirname(targetPath);
     if (!fs.existsSync(folderPath)) {
-        fs.mkdirSync(folderPath, { recursive: true });
+        fs.mkdirSync(folderPath, {recursive: true});
     }
 
     const readStream = fs.createReadStream(sourcePath);
@@ -71,3 +75,33 @@ const uploadFile = async (sourcePath: string, targetPath: string): Promise<void>
         readStream.on("error", reject);
     });
 };
+
+export const deleteMyApplication = async (idPerson: number, offerId: number) => {
+    if (!await getJobApplicationExists(idPerson, offerId))
+        throw new Ai16Exception({
+            type: HttpError.NOT_FOUND,
+            description: ErrorMessage.NO_ORGANISATION_FOUND
+        });
+
+    try {
+        const files = await getJobApplicationByIdPersonAndNumOffer(idPerson, offerId);
+        let baseFolder: string | null = null;
+
+        for (const file of files) {
+            const filePath = path.join(__dirname, '..', '..', '..', file.attachedFilePath);
+
+            if (!baseFolder) {
+                baseFolder = path.dirname(filePath);
+            }
+
+            await fs.promises.unlink(filePath);
+        }
+
+        if (baseFolder)
+            await fs.promises.rmdir(baseFolder);
+
+        await JobApplicationRepository.deleteJobApplication(idPerson, offerId);
+    } catch (e) {
+        throw e
+    }
+}

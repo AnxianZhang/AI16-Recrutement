@@ -1,16 +1,16 @@
 import archiver from 'archiver';
-import {Request, Response} from 'express';
+import { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
-import {renderPartialResponse, sendJsonResponse} from '../helpers/send-json-response';
+import { renderPartialResponse, sendJsonResponse } from '../helpers/send-json-response';
 import { Ai16Exception } from '../helpers/types/http-response/ai16-Exception';
 import { ErrorMessage, SuccessMessages } from '../helpers/types/http-response/error-message';
 import { HttpError, HttpSuccess } from '../helpers/types/http-response/http-status';
 import { AuthenticateTokenRequest } from '../middlewares/types/authentificate-token-request';
 import * as JobApplicationService from '../models/services/job-application-service';
-import {PaginateResponse} from "../middlewares/types/PaginateResponse";
-import {OfferCard} from "../helpers/types/card";
-import {buildMyJobApplicationCard} from "../helpers/card-builder";
+import { PaginateResponse } from "../middlewares/types/PaginateResponse";
+import { OfferCard } from "../helpers/types/card";
+import { buildMyJobApplicationCard } from "../helpers/card-builder";
 
 export const createJobApplication = async (req: AuthenticateTokenRequest, res: Response) => {
     const userId = req.user?.idPerson;
@@ -33,7 +33,7 @@ export const createJobApplication = async (req: AuthenticateTokenRequest, res: R
             contents: {},
         });
     } catch (e) {
-        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -51,15 +51,15 @@ export const downloadMyApplication = async (req: AuthenticateTokenRequest, res: 
         res.setHeader('Content-Type', 'application/zip');
         res.setHeader('Content-Disposition', 'attachment; filename=archive.zip');
 
-        const archive = archiver('zip', { zlib: { level: 9 } });
+        const archive = archiver('zip', {zlib: {level: 9}});
         archive.on('error', err => {
-            res.status(500).send({ error: err.message });
+            res.status(500).send({error: err.message});
         });
         archive.pipe(res);
 
         documentsFullPaths.forEach(filePath => {
             if (fs.existsSync(filePath)) {
-                archive.file(filePath, { name: path.basename(filePath) });
+                archive.file(filePath, {name: path.basename(filePath)});
             } else {
                 console.warn(`Fichier introuvable : ${filePath}`);
             }
@@ -69,7 +69,7 @@ export const downloadMyApplication = async (req: AuthenticateTokenRequest, res: 
         archive.finalize();
 
     } catch (e) {
-        sendJsonResponse(res, { ...Ai16Exception.getError(e) });
+        sendJsonResponse(res, {...Ai16Exception.getError(e)});
     }
 }
 
@@ -111,4 +111,33 @@ export const filterUserApplication = async (req: Request, res: Response): Promis
         cards: buildMyJobApplicationCard(content),
         pagination
     });
+}
+
+export const deleteMyApplication = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    const cardId: number = parseInt(req.params.id);
+
+    if (!req.user || !req.user.idPerson) {
+        return;
+    }
+    let userId = req.user.idPerson;
+
+    if (!userId || isNaN(cardId)) {
+        sendJsonResponse(res, {
+            type: HttpError.BAD_REQUEST,
+            description: ErrorMessage.NOT_VALID_DATA,
+        });
+        return;
+    }
+
+    try {
+        await JobApplicationService.deleteMyApplication(userId, cardId);
+
+        sendJsonResponse(res, {
+            type: HttpSuccess.OK,
+            description: SuccessMessages.JOB_APPLICATION_DELETED,
+            contents: {},
+        });
+    } catch (error) {
+        sendJsonResponse(res, {...Ai16Exception.getError(error)});
+    }
 }

@@ -20,4 +20,19 @@ export const downloadJobApplication = async (id) => {
     } catch (error) {
         console.error('Erreur lors du téléchargement du ZIP :', error);
     }
+}
+
+export const deleteJobApplication = async (idOffer) => {
+    try {
+        const response = await ApiCall.delete(`/api/card/offer/details/${idOffer}/application`);
+
+        if (!response.ok) {
+            const text = await response.text();
+            new Error(`Erreur serveur: ${response.status}\n${text}`);
+        }
+
+        window.location.reload()
+    } catch (error) {
+        console.error('Erreur lors de la suppression de la candidature :', error);
+    }
 };

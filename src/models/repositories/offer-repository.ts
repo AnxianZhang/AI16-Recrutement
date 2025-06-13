@@ -4,7 +4,6 @@ import {connectDatabase, toSQLValues} from "../configs/database";
 import {RequiredDocument, JobOfferDetails} from "../entities/organization";
 import {Ai16Exception} from "../../helpers/types/http-response/ai16-Exception";
 import {HttpError} from "../../helpers/types/http-response/http-status";
-import {getRecruiterSiren} from "./organization-repository";
 import { User } from "../entities/user";
 
 export const canRecruiterAccessToThisOffer = async (offerId: number, email: string | undefined): Promise<boolean> => {
