@@ -1,14 +1,14 @@
 # Summary
 
-1. [TDs Submissions](#tds-submissions)
-   1.1 [TD 1](#td-1)
-   1.2 [TD 2](#td-2)
+1. [TDs Submissions](#tds-submissions)  
+   1.1 [TD 1](#td-1)  
+   1.2 [TD 2](#td-2)  
 
-2. [Report](#report)
-   2.1 [Introduction](#introduction)
-   2.2 [Used Technologies](#used-technologies)
-   2.3 [Good Practices](#good-practices)
-       2.3.1 [Weekly Meeting](#weekly-meeting)
+2. [Report](#report)  
+   2.1 [Introduction](#introduction)  
+   2.2 [Used Technologies](#used-technologies)  
+   2.3 [Good Practices](#good-practices)  
+       2.3.1 [Weekly Meeting](#weekly-meeting)  
        2.3.2 [Development Process with Git](#development-process-with-git)
        2.3.3 [Naming Conventions](#naming-conventions)
        2.3.4 [End-points Structure & Decoupling](#end-points-structure--decoupling)
