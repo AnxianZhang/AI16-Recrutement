@@ -98,6 +98,7 @@ export const recruiter = async (req: AuthenticateTokenRequest, res: Response) =>
         pageTitle: 'Gérer les offres',
         navTitles: [
             { name: 'Gérer les offres', url: '#' },
+            { name: '', url: '#' },
             { name: 'Candidater', url: '#' },
         ],
         cards: buildOrganizationOfferCard(content),

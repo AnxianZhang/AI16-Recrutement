@@ -7,8 +7,8 @@ export const insertJobApplication = async (filePath: string, idPerson: number, n
 
     try {
         await client.query<ResultSetHeader>(`INSERT INTO Attachment
-                                             VALUES (?, ?, ?)`,
-            toSQLValues(filePath, numOffer, idPerson)
+                                             VALUES (?, ?, ?, ?)`,
+            toSQLValues(filePath, numOffer, idPerson, new Date())
         );
     } catch (error) {
         throw error;
