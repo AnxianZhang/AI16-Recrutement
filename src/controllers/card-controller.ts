@@ -44,7 +44,7 @@ export const detailsMyApplication = async (req: AuthenticateTokenRequest, res: R
 
     try {
         const offerDetails: JobOfferDetails = await getJobOfferDetails(cardId);
-        const offerDocuments = await getRequiredDocuments(cardId);
+        const offerDocuments = await getRequiredDocuments(offerDetails.jobId);
         renderPartialResponse(res, 'offer-card-details-container', {...offerDetails,
             myApplicationPage: true,
             title: "Ma candidature",
