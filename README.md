@@ -246,7 +246,7 @@ openssl req -x509 -newkey rsa:2048 -keyout server.key -out server.crt -days 365 
 npm i
 ```
 
-3. And finally launch the project locally in dev mode:
+3. Finally launch the project locally in dev mode:
 
 ```bash
 npm run start:dev
