@@ -78,6 +78,7 @@ export const getOfferDetailsById = async (offerId: number): Promise<JobOfferDeta
                     j.salaryRange,
                     j.salaryPerPeriod,
                     j.salaryUnit,
+                    j.id AS jobId,
                     o.name AS 'organizationName', o.headquarters,
                     OO.status,
                     OO.additionalInfo,
