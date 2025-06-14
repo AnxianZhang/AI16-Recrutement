@@ -1,30 +1,29 @@
 # Table des matières
-1. [Rendu de TDs](#tds-submissions)  
+1. [Rendu de TDs](#rendu-de-tds)  
    1.1 [TD 1](#td-1)  
    1.2 [TD 2](#td-2)  
 
 2. [Rapport](#report)  
    2.1 [Introduction](#introduction)  
-   2.2 [Technologies utilisées](#used-technologies)  
-   2.3 [Bonnes pratiques](#good-practices)  
-       2.3.1 [Réunions hebdomadaires](#weekly-meeting)  
-       2.3.2 [Processus de développement avec Git](#development-process-with-git)  
-       2.3.3 [Convention de nommage](#naming-conventions)  
-       2.3.4 [Structure des points d'entrées & découplage](#end-points-structure--decoupling)  
-       2.3.5 [Données spécifiques côté serveur](#server-specific-data)  
+   2.2 [Technologies utilisées](#technologies-utilisées)  
+   2.3 [Bonnes pratiques](#bonnes-pratiques)  
+       2.3.1 [Réunions hebdomadaires](#réunions-hebdomadaires)  
+       2.3.2 [Processus de développement avec Git](#processus-de-développement-avec-git)  
+       2.3.3 [Convention de nommage](#convention-de-nommage)  
+       2.3.4 [Structure des points d'entrées \& découplage](#structure-des-points-dentrées--découplage)  
+       2.3.5 [Données spécifiques côté serveur](#données-spécifiques-côté-serveur)  
 
-   2.4 [Aperçu de l'architecture du projet](#project-architecture-overview)  
-       2.4.1 [Communication entre front-end et back-end](#communication-between-front-end-and-back-end)  
-       2.4.2 [Choix de pagination](#pagination-chose)  
-       2.4.3 [Architecture des dossiers](#directories-architecture)  
+   2.4 [Aperçu de l'architecture du projet](#aperçu-de-larchitecture-du-projet)  
+       2.4.1 [Communication entre front-end et back-end](#communication-entre-front-end-et-back-end)  
+       2.4.2 [Choix de pagination](#choix-de-pagination)  
+       2.4.3 [Architecture des dossiers](#architecture-des-dossiers)  
 
-   2.5 [Comment lancer le projet](#how-to-run-project)  
+   2.5 [Comment lancer le projet](#comment-lancer-le-projet)  
        2.5.1 [Configurations](#configurations)  
-           2.5.1.1 [Fichier .env](#env-file)  
-           2.5.1.2 [Répertoire .ssl](#ssl-directory)  
-       2.5.2 [Mise en place](#set-up)  
-       2.5.3 [TypeScript avec Express](#typescript-with-express) 
-
+           2.5.1.1 [Fichier .env](#fichier-env)  
+           2.5.1.2 [Répertoire .ssl](#répertoire-ssl)  
+       2.5.2 [Mise en place](#mise-en-place)  
+       2.5.3 [TypeScript avec Express](#typescript-avec-express) 
 
 ---
 # Rendu de TDs
