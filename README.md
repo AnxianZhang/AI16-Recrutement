@@ -57,8 +57,7 @@ which were created based on the specifications and the requirements provided by 
 ## Used Technologies
 
 On the back-end side, we used TypeScript instead of JavaScript because TypeScript provides typing features, better 
-developer tooling (such as IntelliSense a code-completion), and improved maintainability, which are helpful *
-in building scalable web applications.
+developer tooling (such as IntelliSense a code-completion), and improved maintainability, which are helpful in building scalable web applications.
 
 For the templating engine, we used Handlebars (HBS) instead of EJS because, during our Bachelor's degree, we had already 
 used something similar (the JSP templating engine), and we were less familiar with HBS.
@@ -106,7 +105,7 @@ This data is defined and stored in an environment file (**[here is our template]
 ### Communication between front-end and back-end
 
 For each endpoint call, we use the fetch method. For example, when submitting a form to create an organization, the data
-is first handled on the front end and then sent to the server using a fetch request.
+is first handled on the front-end and then sent to the server using a fetch request.
 
 As development progressed, we noticed that many API calls followed the same structure. To improve code reuse and
 maintainability, we refactored these calls into a dedicated class called api-call.
@@ -181,13 +180,13 @@ Contains code used to simulate web attacks for testing and demonstration purpose
 
 #### /views
 
-Frontend templates and assets for server-side rendering.
+Front-end templates and assets for server-side rendering.
 
 * `/images`: static image files.
-* `/js`: savaScript files used in frontend templates (trigger events, or api calls).
+* `/js`: JavaScript files used in front-end templates (trigger events, or api calls).
 * `/layouts`: layout templates shared across pages views. All pages are based on it.
 * `/partials`: reusable view components (e.g., header, filter, card, ...).
-* `/static`: publicly served static assets (in our case is the html pages that we've made on the 2ed TD).
+* `/static`: publicly served static assets (in our case is the html pages that we've made on the 2nd TD).
 * `/styles`: CSS files used for styling.
 
 
@@ -231,7 +230,7 @@ JOB_APPLICATION_DIRECTORY=
 
 ### .ssl directory
 
-To enable HTTPS locally, you'll need to install openssl and create a certificate with a private key in ./src/.ssl
+To enable HTTPS locally, you'll need to install `openssl` and create a certificate with a private key in `./src/.ssl`
 directory, like bellow
 
 ```bash
@@ -240,14 +239,14 @@ openssl req -x509 -newkey rsa:2048 -keyout server.key -out server.crt -days 365 
 
 ## Set up
 
-1. Install nodeJS, then download this repository
-2. run this command to install package:
+1. Install NodeJS, then download this repository
+2. Run this command to install package:
 
 ```bash
 npm i
 ```
 
-3. and finally launch the project locally in dev mode:
+3. Finally launch the project locally in dev mode:
 
 ```bash
 npm run start:dev
@@ -262,7 +261,7 @@ npm run start
 
 ## TypeScript with express
 
-For each package installed with npm, you may need to install the equivalent with TS to get the variable typing:
+For each package installed with npm, you may need to install the equivalent with TypeScript to get the variable typing:
 
 ```bash
 npm i @types/<package-name>
