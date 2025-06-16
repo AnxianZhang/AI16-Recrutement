@@ -67,7 +67,7 @@ section#error-404-container h1 {
 
 
 section#error-404-container button {
-    background: linear-gradient(rgba(142, 209, 220, 0.75), rgba(142, 209, 220, 0.5));
+    background: linear-gradient(rgba(142, 209, 220, 0.80), rgba(142, 209, 220, 0.75));
     margin-top: 2em;
     padding: 0.5em 1em;
     border: none;
@@ -79,7 +79,7 @@ section#error-404-container button {
 }
 
 section#error-404-container .bubble {
-    background: linear-gradient(rgba(142, 209, 220, 0.75), rgba(142, 209, 220, 0.5));
+    background: linear-gradient(rgba(142, 209, 220, 0.80), rgba(142, 209, 220, 0.75));
     border-radius: 50%;
     box-shadow: 0 30px 15px rgba(0, 0, 0, 0.15);
     position: absolute;
@@ -87,7 +87,7 @@ section#error-404-container .bubble {
 
 section#error-404-container .bubble:before, .bubble:after {
     content: "";
-    background: linear-gradient(rgba(142, 209, 220, 0.75), rgba(142, 209, 220, 0.5));
+    background: linear-gradient(rgba(142, 209, 220, 0.80), rgba(142, 209, 220, 0.75));
     border-radius: 50%;
     box-shadow: 0 30px 15px rgba(0, 0, 0, 0.15);
     position: absolute;
