@@ -7,7 +7,7 @@ import {
     buildOrganizationOfferCard
 } from "../helpers/card-builder";
 import { connexionInputs, registrationInputs } from "../helpers/types/authentication-inputs";
-import {ManageJoinRequestCard, ManageUserCard, OfferCard} from "../helpers/types/card";
+import { ManageJoinRequestCard, ManageUserCard, OfferCard } from "../helpers/types/card";
 import {
     CANDIDATE_FILTERS,
     MANAGE_JOIN_ORGANIZATION_REQUEST,
@@ -15,13 +15,13 @@ import {
     MANAGE_USER_FILTERS
 } from "../helpers/types/filters";
 import { PaginateResponse } from "../middlewares/types/PaginateResponse";
-import {Organization, OrganizationRequest} from "../models/entities/organization";
+import { Organization, OrganizationRequest } from "../models/entities/organization";
 import { UserType } from "../models/entities/user";
 import * as OrganisationRequestsService from "../models/services/organization-request-service";
 import * as OrganizationService from '../models/services/organization-service';
-import {getAllOffersConstants} from "../models/services/offer-services";
-import {getJobIds} from "../models/services/organization-service";
-import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
+import { getAllOffersConstants } from "../models/services/offer-services";
+import { getJobIds } from "../models/services/organization-service";
+import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
 
 export const authentication = (req: Request, res: Response): void => {
     res.render('authentication', {
@@ -37,6 +37,13 @@ export const authentication = (req: Request, res: Response): void => {
         inputs: connexionInputs,
         scriptOnSubmit: "/js/auth.js",
     });
+}
+
+export const notFound = (req: Request, res: Response): void => {
+    res.render('404', {
+        pageTitle: 'Erreur 404',
+        isLogin: true,
+    })
 }
 
 export const registration = (req: Request, res: Response): void => {

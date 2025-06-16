@@ -1,15 +1,15 @@
-import {Router} from "express";
+import { Router } from "express";
 import {
     admin,
     authentication,
     candidate,
     manageJoinOrganizationRequest,
-    myJobApplications,
+    myJobApplications, notFound,
     recruiter,
     registration
 } from "../page-controller";
-import {paginateData} from "../../middlewares/pagination";
-import {ManageJoinRequestCard, ManageUserCard, OfferCard, OrganizationOfferCard} from "../../helpers/types/card";
+import { paginateData } from "../../middlewares/pagination";
+import { ManageJoinRequestCard, ManageUserCard, OfferCard, OrganizationOfferCard } from "../../helpers/types/card";
 import {
     ManageJoinRequestCardBuilder,
     ManageUserFilterBuilder,
@@ -18,10 +18,10 @@ import {
     OrganizationFilterBuilder
 } from "../../models/repositories/type/filter-builder";
 
-const
-    route: Router = Router();
+const route: Router = Router();
 
 route.get('/', authentication);
+route.get('/notFound', notFound);
 route.get('/registration', registration);
 
 route.get('/candidate', paginateData<OfferCard>(OfferFilterBuilder), candidate);

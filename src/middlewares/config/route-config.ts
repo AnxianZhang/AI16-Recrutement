@@ -3,7 +3,8 @@ import {UserType} from "../../models/entities/user";
 export const ROUTE_CONFIG = {
     PUBLIC_PAGES: [
         '/',
-        '/registration'
+        '/registration',
+        '/notFound',
     ],
 
     LOGIN_PAGES: [
