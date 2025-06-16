@@ -9,17 +9,15 @@ import joinOrganizationRequestRouter from "./controllers/routes/join-organizatio
 import organizationRequestRouter from "./controllers/routes/organization-request-routes";
 import layoutRoute from "./controllers/routes/page-routes";
 import userRouter from "./controllers/routes/user-routes";
-import { sendJsonResponse } from "./helpers/send-json-response";
-import { ErrorMessage } from "./helpers/types/http-response/error-message";
-import { HttpError } from "./helpers/types/http-response/http-status";
 import organizationRouter from "./controllers/routes/organization-routes";
 import manageOrganizationRouter from "./controllers/routes/manage-organization-routes";
-import {configureMorgan} from "./configs/morgan-logger";
+import { configureMorgan } from "./configs/morgan-logger";
 import jobApplicationRouter from "./controllers/routes/job-application-routes";
 import cardRouter from "./controllers/routes/card-routes";
-import {globalAuthMiddleware} from "./middlewares/redirect";
+import { globalAuthMiddleware } from "./middlewares/redirect";
 import manageOrganizationRequestRouter from "./controllers/routes/manage-organization-request-routes";
 import manageJoinOrganizationRequestRouter from "./controllers/routes/manage-join-organization-request-routes";
+import { notFound } from "./controllers/routes/not-found-route";
 
 const app: Express.Express = Express();
 
@@ -60,11 +58,6 @@ app.use('/api/joinOrganizationRequest', joinOrganizationRequestRouter);
 app.use('/api/manageJoinOrganizationRequest', manageJoinOrganizationRequestRouter);
 app.use('/api/jobApplication', jobApplicationRouter);
 
-app.use('*', (req: Request, res: Response, next: NextFunction): void => {
-    sendJsonResponse(res, {
-        type: HttpError.NOT_FOUND,
-        description: ErrorMessage.PATH_NOT_FOUND
-    });
-})
+app.use('*', notFound)
 
 export default app;

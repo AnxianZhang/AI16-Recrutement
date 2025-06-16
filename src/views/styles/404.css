@@ -1,0 +1,169 @@
+section#error-404-container {
+    height: 100vh;
+    background: linear-gradient(#f6d100, rgba(225, 181, 0, 0.75));
+    overflow: hidden;
+}
+
+section#error-404-container:before, section#error-404-container:after{
+    content: "";
+    background: linear-gradient(#f6d100, rgba(225, 181, 0, 0.75));
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+section#error-404-container:before {
+    background: linear-gradient(#f6d100, rgba(225, 181, 0, 0.75));
+}
+
+section#error-404-container:before {
+    height: 105vmax;
+    width: 105vmax;
+    z-index: -4;
+}
+
+section#error-404-container:after {
+    height: 80vmax;
+    width: 80vmax;
+    z-index: -3;
+}
+
+section#error-404-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-shadow: 0 30px 10px rgba(0, 0, 0, 0.15);
+}
+
+section#error-404-container:before {
+    height: 60vmax;
+    width: 60vmax;
+    z-index: -2;
+}
+
+section#error-404-container:after {
+    height: 40vmax;
+    width: 40vmax;
+    z-index: -1;
+}
+
+section#error-404-container .main {
+    text-align: center;
+    z-index: 5;
+}
+
+section#error-404-container p {
+    font-size: 18px;
+    margin-top: 0;
+}
+
+section#error-404-container h1 {
+    font-size: 95px;
+    margin: 0;
+}
+
+
+section#error-404-container button {
+    background: linear-gradient(rgba(142, 209, 220, 0.75), rgba(142, 209, 220, 0.5));
+    margin-top: 2em;
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 30px 15px rgba(0, 0, 0, 0.15);
+    outline: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+section#error-404-container .bubble {
+    background: linear-gradient(rgba(142, 209, 220, 0.75), rgba(142, 209, 220, 0.5));
+    border-radius: 50%;
+    box-shadow: 0 30px 15px rgba(0, 0, 0, 0.15);
+    position: absolute;
+}
+
+section#error-404-container .bubble:before, .bubble:after {
+    content: "";
+    background: linear-gradient(rgba(142, 209, 220, 0.75), rgba(142, 209, 220, 0.5));
+    border-radius: 50%;
+    box-shadow: 0 30px 15px rgba(0, 0, 0, 0.15);
+    position: absolute;
+}
+
+section#error-404-container .bubble:nth-child(1) {
+    top: 15vh;
+    left: 15vw;
+    height: 22vmin;
+    width: 22vmin;
+}
+
+section#error-404-container .bubble:nth-child(1):before {
+    width: 13vmin;
+    height: 13vmin;
+    bottom: -25vh;
+    right: -10vmin;
+}
+
+section#error-404-container .bubble:nth-child(2) {
+    top: 20vh;
+    left: 38vw;
+    height: 10vmin;
+    width: 10vmin;
+}
+
+section#error-404-container .bubble:nth-child(2):before {
+    width: 5vmin;
+    height: 5vmin;
+    bottom: -10vh;
+    left: -8vmin;
+}
+
+section#error-404-container .bubble:nth-child(3) {
+    top: 12vh;
+    right: 30vw;
+    height: 13vmin;
+    width: 13vmin;
+}
+
+section#error-404-container .bubble:nth-child(3):before {
+    width: 3vmin;
+    height: 3vmin;
+    bottom: -15vh;
+    left: -18vmin;
+    z-index: 6;
+}
+
+section#error-404-container .bubble:nth-child(4) {
+    top: 25vh;
+    right: 18vw;
+    height: 18vmin;
+    width: 18vmin;
+}
+
+section#error-404-container .bubble:nth-child(4):before {
+    width: 7vmin;
+    height: 7vmin;
+    bottom: -10vmin;
+    left: -15vmin;
+}
+
+section#error-404-container .bubble:nth-child(5) {
+    top: 60vh;
+    right: 18vw;
+    height: 28vmin;
+    width: 28vmin;
+}
+
+section#error-404-container .bubble:nth-child(5):before {
+    width: 10vmin;
+    height: 10vmin;
+    bottom: 5vmin;
+    left: -25vmin;
+}
+
+section#error-404-container a {
+    text-decoration: none;
+}
