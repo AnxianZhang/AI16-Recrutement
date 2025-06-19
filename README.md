@@ -7,6 +7,7 @@ ZHANG Anxian
 1. [TDs Submissions](#tds-submissions)  
    1.1 [TD 1](#td-1)  
    1.2 [TD 2](#td-2)  
+   1.3 [TD 3 & 4](#td-3-and-4)
 
 2. [Report](#report)  
    2.1 [Introduction](#introduction)  
@@ -44,7 +45,7 @@ ZHANG Anxian
 The static files can be found in:  
 **[./src/views/static](./src/views/static)**
 
-## TD 3 & 4
+## TD 3 and 4
 The entire application has been developed, including certain security aspects such as HTTP to HTTPS, SQL Injection, or even brute force management (to see more on the security, go to: **[./documents](./documents)**).
 
 # Report
