@@ -1,3 +1,8 @@
+# Auteurs
+TEA Steven  
+ZHANG Anxian
+
+
 # Table des matières
 1. [Rendu de TDs](#rendu-de-tds)  
    1.1 [TD 1](#td-1)  
