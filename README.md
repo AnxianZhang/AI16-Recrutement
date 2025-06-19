@@ -44,6 +44,9 @@ ZHANG Anxian
 The static files can be found in:  
 **[./src/views/static](./src/views/static)**
 
+## TD 3 & 4
+The entire application has been developed, including certain security aspects such as HTTP to HTTPS, SQL Injection, or even brute force management (to see more on the security, go to: **[./documents](./documents)**).
+
 # Report
 
 ## Introduction
