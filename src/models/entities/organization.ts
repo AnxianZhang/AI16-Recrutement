@@ -18,8 +18,8 @@ export interface JoinOrganizationRequest {
 }
 
 export enum OrganizationRequestStatus {
-    ACCEPTED = 'Accepter',
-    REJECTED = 'refuser',
+    ACCEPTED = 'Accepté',
+    REJECTED = 'Refusé',
     PENDING = 'En attente'
 }
 

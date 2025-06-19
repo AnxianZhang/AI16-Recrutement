@@ -47,7 +47,7 @@ CREATE TABLE OrganizationRequest
     name         VARCHAR(50),
     headquarters VARCHAR(100),
     typeOrganization VARCHAR(30),
-    status          ENUM('Refuser', 'En attente', 'Accepter'),
+    status          ENUM('Refusé', 'En attente', 'Accepté'),
 
     CONSTRAINT FK_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idRecruiter) REFERENCES User (idPerson) ON DELETE CASCADE,
     CONSTRAINT FK_ORGANIZATION_REQUEST_ORGANIZATION_TYPE FOREIGN KEY (typeOrganization) REFERENCES OrganizationType (label)
@@ -58,7 +58,7 @@ CREATE TABLE JoinOrganizationRequest
     idRequest   INTEGER PRIMARY KEY AUTO_INCREMENT,
     idUser      INTEGER,
     siren       VARCHAR(50),
-    status      ENUM('Refuser', 'En attente', 'Accepter'),
+    status      ENUM('Refusé', 'En attente', 'Accepté'),
 
     CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_USER_ID FOREIGN KEY (idUser) REFERENCES User (idPerson) ON DELETE CASCADE,
     CONSTRAINT FK_JOIN_ORGANIZATION_REQUEST_SIREN FOREIGN KEY (siren) REFERENCES Organization (siren)
