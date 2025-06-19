@@ -5,10 +5,11 @@ import { sendJsonResponse } from "../helpers/send-json-response";
 import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
 import { ErrorMessage, SuccessMessages } from "../helpers/types/http-response/error-message";
 import { HttpError, HttpSuccess } from "../helpers/types/http-response/http-status";
-import { getUrlByRole } from "../helpers/url-by-role";
 import { AuthenticateTokenRequest } from "../middlewares/types/authentificate-token-request";
 import { UserEssentialData } from "../models/entities/user";
 import * as AuthService from "../models/services/auth-service";
+import { isUserActive } from "../helpers/status-utils";
+import { getUrlByRole } from "../helpers/url-by-role";
 
 const cookieOptions: CookieOptions = {
     httpOnly: true,  // protect to XSS
@@ -39,11 +40,19 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     const {email, password} = req.body;
 
     try {
-        const {idPerson, userType} = await AuthService.login(email, password);
-        const user: UserEssentialData = {idPerson, email, password, userType};
+        const {idPerson, userType, status} = await AuthService.login(email, password);
+        const user: UserEssentialData = {idPerson, email, password, userType, status};
 
         const accessToken: string = generateNewAccessToken(user);
         const refreshToken: string = jwt.sign(user, REFRESH_TOKEN_SECRET); // is manually handled
+
+        if (!isUserActive(user.status)){
+            sendJsonResponse(res, {
+                type: HttpError.BAD_REQUEST,
+                description: ErrorMessage.BANNED,
+            });
+            return;
+        }
 
         res.cookie('accessToken', accessToken, cookieOptions)
             .cookie('refreshToken', refreshToken, cookieOptions);
@@ -101,8 +110,8 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
     }
 
     try {
-        const {email, password, userType} = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET) as UserEssentialData;
-        const newAccessToken: string = generateNewAccessToken({email, password, userType});
+        const {email, password, userType, status} = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET) as UserEssentialData;
+        const newAccessToken: string = generateNewAccessToken({email, password, userType, status});
 
         res.cookie('accessToken', newAccessToken, cookieOptions)
             .cookie('refreshToken', refreshToken, cookieOptions);

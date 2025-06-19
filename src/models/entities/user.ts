@@ -14,6 +14,7 @@ export interface UserEssentialData {
     email: string,
     password: string,
     userType: UserType,
+    status: UserStatus,
 }
 
 export interface User extends UserEssentialData {
@@ -22,6 +23,5 @@ export interface User extends UserEssentialData {
     lastName?: string,
     phoneNumber?: string,
     siren?: string,
-    status: UserStatus,
     createdAt: Date,
 }

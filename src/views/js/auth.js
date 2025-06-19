@@ -1,4 +1,4 @@
-import {login} from '/js/login.js';
+import {login} from './login.js';
 
 window.addEventListener("load", (event) => {
     document.getElementById("authentication-form").addEventListener("submit", async function (event) {

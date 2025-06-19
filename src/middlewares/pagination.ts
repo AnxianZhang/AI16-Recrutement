@@ -6,8 +6,6 @@ import { sendJsonResponse } from "../helpers/send-json-response";
 import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
 import { FilterBuilderConstructor } from "../models/repositories/type/filter-builder";
 import { AuthenticateTokenRequest } from "./types/authentificate-token-request";
-import { HttpError } from "../helpers/types/http-response/http-status";
-import { ErrorMessage } from "../helpers/types/http-response/error-message";
 
 const DEFAULT_NUMBER_PAGES = 1;
 const DEFAULT_LIMIT = 6;

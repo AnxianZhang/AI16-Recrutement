@@ -1,4 +1,5 @@
 import {OrganizationRequestStatus} from "../../models/entities/organization";
+import { UserStatus } from "../../models/entities/user";
 
 enum UserCardStatus {
     ACTIVE = "actif",
@@ -39,7 +40,7 @@ export interface OrganizationOfferCard extends OfferCard {
 
 export interface ManageUserCard extends Card {
     email: string,
-    userStatus: UserCardStatus,
+    userStatus: UserStatus,
 }
 
 export interface ManageJoinRequestCard extends Card {

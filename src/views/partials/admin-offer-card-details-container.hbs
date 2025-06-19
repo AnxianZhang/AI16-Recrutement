@@ -17,8 +17,17 @@
     </div>
 
     <div class="d-flex flex-column align-items-end gap-2">
-        <button id="btn-update-user" class="btn btn-update">Update</button>
-        <button id="btn-remove-user" class="btn btn-remove">Delete account</button>
-        <button id="btn-set-admin-user" class="btn btn-update">Add admin role</button>
+        <div class="flex">
+            <button id="btn-update-user" class="btn btn-update">Mettre à jour</button>
+            <button id="btn-set-admin-user" class="btn btn-other"> + role admin</button>
+        </div>
+        <button id="btn-toggle-user" class="btn btn-add">
+            {{#if (isUserActive status)}}
+                Bannir
+            {{else}}
+                Débannir
+            {{/if}}
+        </button>
+        <button id="btn-remove-user" class="btn btn-remove">Supprimer</button>
     </div>
 </div>

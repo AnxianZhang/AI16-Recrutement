@@ -13,5 +13,6 @@ userRoute.get('/', paginateData<ManageUserCard>(ManageUserFilterBuilder), UserCo
 userRoute.delete('/:id', UserController.deleteUser);
 userRoute.post('/:id/setAdmin', UserController.setUserAdmin);
 userRoute.put('/:id', UserController.updateUser);
+userRoute.put('/status/:id', UserController.toggleUser);
 
 export default userRoute;

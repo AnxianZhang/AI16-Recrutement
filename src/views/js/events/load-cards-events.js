@@ -1,4 +1,4 @@
-import { deleteAccount, setAccountAdmin, changeToInputs } from './admin-card-details-container.js';
+import { deleteAccount, setAccountAdmin, changeToInputs, toggleUser } from './admin-card-details-container.js';
 import { ApiCall } from "./api-call.js";
 import { deleteJobApplication, downloadJobApplication } from './card-details-container.js';
 import { deleteOffer, updateOfferEvents } from "./organization-offer-events.js";
@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelector('#btn-update-user')?.addEventListener('click', () => changeToInputs(cardId));
             document.querySelector('#btn-remove-user')?.addEventListener('click', () => deleteAccount(cardId));
             document.querySelector('#btn-set-admin-user')?.addEventListener('click', () => setAccountAdmin(cardId));
+            document.querySelector('#btn-toggle-user')?.addEventListener('click', () => toggleUser(cardId))
         } catch (error) {
             console.error('Erreur pour charger les détails :', error);
         }
