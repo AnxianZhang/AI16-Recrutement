@@ -28,7 +28,7 @@ export const detailsOffer = async (req: AuthenticateTokenRequest, res: Response)
 
         if (req.user) {
             if (isCandidate(req.user.userType))
-                renderPartialResponse(res, 'offer-card-details-container', {...offerDetails})
+                renderPartialResponse(res, 'offer-card-details-container', { cardId, ...offerDetails })
 
             if (isRecruiter(req.user.userType))
                 renderPartialResponse(res, 'organization-offer-card-details-container', {...offerDetails})

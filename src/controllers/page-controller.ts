@@ -70,7 +70,7 @@ export const admin = async (req: Request, res: Response): Promise<void> => {
         pageTitle: 'Gérer les utilisateurs',
         navTitles: [
             { name: 'Gérer les utilisateurs', url: '#' },
-            { name: 'Gérer les organisation', url: '/manageJoinOrganizationRequest' }
+            { name: "Requêtes d'adhésion", url: '/manageJoinOrganizationRequest' }
         ],
         cards: buildManageUserCard(content),
         pagination: pagination,

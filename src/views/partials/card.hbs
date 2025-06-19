@@ -28,7 +28,7 @@
                 {{else if (isJoinOrganizationRequest cardType)}}
                     <p>Souhaite joindre: {{subName}}</p>
                     <p class="d-flex align-items-center gap-2">Etat:
-                        <span class="{{#if (equal status 'En attente')}} pending {{else if (equal status 'Refuser')}} refuse {{else}} accept {{/if}}">{{status}}</span>
+                        <span class="{{#if (equal status 'En attente')}} pending {{else if (equal status 'Refusé')}} refuse {{else}} accept {{/if}}">{{status}}</span>
                     </p>
                 {{/if}}
             </div>
