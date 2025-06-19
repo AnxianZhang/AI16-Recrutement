@@ -7,7 +7,7 @@ import { JobOfferDetails } from "../models/entities/organization";
 import {getAllOffersConstants, getJobOfferDetails, getRequiredDocuments} from "../models/services/offer-services";
 import { Ai16Exception } from "../helpers/types/http-response/ai16-Exception";
 import {AuthenticateTokenRequest} from "../middlewares/types/authentificate-token-request";
-import {isCandidate, isRecruiter} from "../helpers/role-utils";
+import {isCandidate, isRecruiter} from "../helpers/status-utils";
 import {HttpSuccess} from "../helpers/types/http-response/http-status";
 import {SuccessMessages} from "../helpers/types/http-response/error-message";
 import * as UserService from "../models/services/user-service";

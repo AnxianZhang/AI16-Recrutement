@@ -1,6 +1,6 @@
 import { ResultSetHeader, RowDataPacket } from 'mysql2';
 import { connectDatabase, toSQLValues } from "../configs/database";
-import { User, UserType } from "../entities/user";
+import { User, UserStatus, UserType } from "../entities/user";
 import { Pool } from "mysql2/promise";
 import { EN_VERSION_SORT_FILTERS, FilterGroupMapper, FilterGroupsTitle } from "../../helpers/types/filters";
 
@@ -157,5 +157,19 @@ export const deleteUserByIdPerson = async (idPerson: number) => {
         );
     } catch (error) {
         throw error;
+    }
+}
+
+export const toggleUser = async (idPerson: number, status: UserStatus) => {
+    const connection: Pool = await connectDatabase();
+
+    try {
+        await connection.execute(`
+            UPDATE User
+            SET status = ?
+            WHERE idPerson = ?
+        `, toSQLValues(status, idPerson));
+    } catch (e) {
+        throw e;
     }
 }

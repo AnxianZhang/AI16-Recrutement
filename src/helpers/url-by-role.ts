@@ -1,5 +1,5 @@
 import {UserType} from "../models/entities/user";
-import {isAdmin, isRecruiter} from "./role-utils";
+import {isAdmin, isRecruiter} from "./status-utils";
 
 export const getUrlByRole = (userType: UserType): string => {
     if (isAdmin(userType))

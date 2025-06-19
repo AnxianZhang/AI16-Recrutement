@@ -30,6 +30,21 @@ export const setAccountAdmin = async (id) => {
     }
 };
 
+export const toggleUser = async (id) => {
+    try {
+        const response = await ApiCall.put(`/api/user/status/${id}`)
+
+        if (!response.ok){
+            const text = await response.text();
+            throw new Error(`Erreur serveur: ${response.status}\n${text}`);
+        }
+
+        window.location.reload();
+    } catch (e) {
+        console.error('Pb pdt le changement de la l\'état');
+    }
+}
+
 export const changeToInputs = (id) => {
     const fields = [
         { id: "user-manager-name", label: ["lastName", "firstName"], parse: (text) => text.split(", ") },
@@ -52,17 +67,17 @@ export const changeToInputs = (id) => {
 
         if (Array.isArray(value)) {
             element.innerHTML = `
-                <input type="text" id="input-${field.id}-1" value="${value[0]}" placeholder="Nom" style="margin-right: 5px;">
-                <input type="text" id="input-${field.id}-2" value="${value[1]}" placeholder="Prénom">
+                <input type="text" id="input-${field.id}-1" value="${value[0]}" placeholder="Nom" style="margin-right: 5px;" class ="form-control fw-bold my-2">
+                <input type="text" id="input-${field.id}-2" value="${value[1]}" placeholder="Prénom" class ="form-control fw-bold my-2">
             `;
         } else {
             if (element.tagName.toLowerCase() === "a") {
                 const span = document.createElement("span");
                 span.id = field.id;
-                span.innerHTML = `<input type="text" id="input-${field.id}" value="${value}">`;
+                span.innerHTML = `<input type="text" id="input-${field.id}" value="${value}" class ="form-control fw-bold my-2">`;
                 element.replaceWith(span);
             } else {
-                element.innerHTML = `<input type="text" id="input-${field.id}" value="${value}">`;
+                element.innerHTML = `<input type="text" id="input-${field.id}" value="${value}" class ="form-control fw-bold my-2">`;
             }
 
         }

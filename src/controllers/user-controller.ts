@@ -69,3 +69,18 @@ export const updateUser = async (req: Request, res: Response): Promise<void> => 
         throw error;
     }
 }
+
+export const toggleUser = async (req: AuthenticateTokenRequest, res: Response): Promise<void> => {
+    const idUser = parseInt(req.params.id);
+
+    try {
+        await UserService.toggleUser(idUser);
+
+        sendJsonResponse(res, {
+            type: HttpSuccess.OK,
+            description: SuccessMessages.USER_UPDATED,
+        });
+    } catch (e) {
+        throw e;
+    }
+}

@@ -25,6 +25,8 @@ export enum ErrorMessage {
     JOB_DETAILS_NOT_FOUND = "Job details not found",
     JOB_APPLICATION_ALREADY_EXISTS = "Job application already exists",
     JOB_APPLICATION_NOT_FOUND = "Job application not found",
+
+    BANNED = "Vous etes bannis",
 }
 
 export enum SuccessMessages {

@@ -1,6 +1,6 @@
 import { OrganizationRequestStatus } from "../models/entities/organization";
 import { CardTypes } from "./types/card";
-import {isAdmin, isCandidate, isRecruiter} from "./role-utils";
+import { isAdmin, isCandidate, isRecruiter, isUserActive } from "./status-utils";
 
 // General
 const or = (a: any, b: any): boolean => a || b;
@@ -49,6 +49,7 @@ const forPaginationHelper = (page: number, maxPage: number, limit: number, html:
 
 
 export const HandlebarsHelpers = {
+    isUserActive,
     isAdmin,
     isRecruiter,
     isCandidate,
