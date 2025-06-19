@@ -7,6 +7,7 @@ ZHANG Anxian
 1. [Rendu de TDs](#rendu-de-tds)  
    1.1 [TD 1](#td-1)  
    1.2 [TD 2](#td-2)  
+   1.3 [TD 3 & 4](#td-3-et-4)
 
 2. [Rapport](#report)  
    2.1 [Introduction](#introduction)  
@@ -43,6 +44,9 @@ ZHANG Anxian
 ## TD 2
 Les fichiers du site statique peuvent être trouver dans le dossier :
 **[./src/views/static](./src/views/static)**
+
+## TD 3 et 4
+L'application entière a été développée, incluant certains aspects de sécurité comme le passage du HTTP en HTTPS, l'injection SQL, ou encore la gestion des attaques par force brute (pour voir plus allez dans: **[./documents](./documents)**).
 
 # Rapport
 
