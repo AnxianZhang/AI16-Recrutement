@@ -1,8 +1,8 @@
-.job-navigation {
+#content-navigation {
     background-color: white;
     max-width: 40%;
     min-width: 40%;
     border-radius: 20px 0 0 20px;
-    overflow-y: scroll;
-    scrollbar-width: thin;
+    display: flex;
+    flex-direction: column;
 }

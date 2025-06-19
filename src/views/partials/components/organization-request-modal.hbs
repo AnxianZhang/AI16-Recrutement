@@ -1,0 +1,47 @@
+<script type="module" src="js/events/organization-request-events.js"></script>
+
+<div class="modal-overlay" id="organization-modal">
+    <section class="modal-content">
+        <form id="organization-form">
+            <header class="modal-header">
+                <p id="modal-title">Rejoindre une organisation</p>
+                <button type="button" class="modal-close" aria-label="Close"></button>
+            </header>
+
+            <hr>
+
+            <article class="action-selector">
+                <label>
+                    <input type="radio" name="organization-action" value="join" checked>
+                    Rejoindre
+                </label>
+                <label>
+                    <input type="radio" name="organization-action" value="create">
+                    Ajouter 
+                </label>
+            </article>
+
+            <article class="action-join" id="join-section">
+                <select name="organization-select" class="dropdown">
+                    {{#each organizationDetails}}
+                        <option data-organization-siren="{{this.siren}}" value="{{this.name}}">{{this.name}}</option>
+                    {{/each}}
+                </select>
+            </article>
+
+            <article class="action-create" id="create-section" style="display: none;">
+                {{>components/large-input type="text" name="Siren" placeholder="SIREN"}}
+                {{>components/large-input type="text" name="Name" placeholder="Nom de l'organisation"}}
+                {{>components/large-input type="text" name="Address" placeholder="Quartier général"}}
+                {{>components/large-input type="text" name="Type" placeholder="Association, SARL, SASU, ..."}}
+            </article>
+
+            <div id="error-message" class="mb-3"></div>
+
+            <footer class="modal-footer">
+                <button type="submit" class="btn btn-update">Joindre</button>
+                <button type="button" class="btn btn-add btn-cancel">Annuler</button>
+            </footer>
+        </form>
+    </section>
+</div>

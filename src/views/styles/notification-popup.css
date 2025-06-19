@@ -7,10 +7,17 @@
     z-index: 10;
     top: 2.25em;
     border: #bfbfbf 1px solid;
+    display: none;
+    max-height: 80vh;
+    overflow-y: auto;
 }
 
 #notification-container > section{
     padding: 1em;
+}
+
+#notification-container.show{
+    display: block;
 }
 
 .notification-card {

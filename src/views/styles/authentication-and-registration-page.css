@@ -4,7 +4,7 @@ body {
     overflow: hidden;
 }
 
-.authentification-container {
+#authentication-container {
     height: 100vh;
     width: 100vw;
     display: flex;
@@ -12,7 +12,7 @@ body {
     align-items: center;
 }
 
-.authentification-container > div > section > form > div{
+#authentication-container > div > section > form > div{
     display: flex;
     gap: 1em;
 }
@@ -73,7 +73,18 @@ body {
     text-align: center;
 }
 
-.form-control {
+.right-panel img[id='logoUTC'] {
+    z-index: 10;
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.75);
+    margin: 1em;
+    padding: 0.5em;
+    right: 0;
+    top: 0;
+    height: 7.5%;
+}
+
+#authentication-container .form-control {
     margin-bottom: 15px;
 }
 
@@ -84,4 +95,12 @@ body {
 
 .right-panel img {
     max-width: 80%;
+}
+
+#error-message {
+    color: red;
+}
+
+.error-message {
+    color: red;
 }

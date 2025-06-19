@@ -1,0 +1,37 @@
+<article class="d-flex align-items-center mb-3">
+    <div class="organization-logo">
+        <img src="../images/sorbonne_logo.jpg" alt="Logo">
+    </div>
+    <div>
+        <h5 class="mb-0">{{organizationName}}</h5>
+    </div>
+</article>
+<h3 class="fw-bold card-title">{{jobName}} ({{employmentStatus}})</h3>
+<p class="text-muted">{{headquarters}}</p>
+{{#if myApplicationPage}}
+<article>
+    <hr>
+    <h5 class="fw-bold">{{title}}</h5>
+    <div>
+        <button class="btn btn-add" id="download-job-application">Télécharger ma candidature</button>
+        <button class="btn btn-remove" id="delete-job-application">Supprimer ma candidature</button>
+    </div>
+</article>
+{{else}}
+<button class="btn btn-update mt-3 mb-3" data-card-id="{{cardId}}" data-open-modal='create-application'>Candidater</button>
+{{/if}}
+<hr>
+<h5 class="fw-bold">Description de l'offre d'emploi</h5>
+<p>{{jobDescription}}</p>
+<h6 class="fw-bold">Missions:</h6>
+<p>{{missions}}</p>
+<h6 class="fw-bold">Informations supplémentaire:</h6>
+<p>{{additionalInfo}}</p>
+<h6 class="fw-bold">Liste des pièces demandées:</h6>
+<ul>
+    {{#each requiredDocuments}}
+        <li>{{this}}</li>
+    {{/each}}
+</ul>
+<p><strong>Rythme:</strong> {{workSchedule}}</p>
+<p><strong>Salaire:</strong> {{salaryRange}} {{salaryUnit}} / {{salaryPerPeriod}}</p>

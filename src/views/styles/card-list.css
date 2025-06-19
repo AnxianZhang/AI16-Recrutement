@@ -1,0 +1,55 @@
+#cards-container {
+    overflow-y: scroll;
+    scrollbar-width: thin;
+}
+
+.app-card {
+    background-color: #f1f1f1;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    cursor: pointer;
+}
+
+.organization-logo {
+    width: 95px;
+    height: 95px;
+    background-color: #1a237e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    margin-right: 20px;
+}
+
+.organization-logo img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.card-content {
+    flex-grow: 1;
+}
+
+.card-title {
+    color: #1a237e;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.job-published {
+    font-style: italic;
+}
+
+.right-job-card {
+    align-self: flex-start;
+}
+
+#cards-container .card-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}

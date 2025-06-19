@@ -1,3 +1,35 @@
+<script type="module" src="js/events/header-event.js"></script>
+<script type="module" src="js/events/organization-request-events.js"></script>
 <header>
-    <h1>LE SITE DE RECRUTEMENT EST FINIS</h1>
+    <nav class="navbar navbar-responsive navbar-custom">
+        <div class="container-fluid collapse navbar-collapse justify-content-between">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{navTitles.[0].url}}">{{navTitles.[0].name}}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{navTitles.[1].url}}">{{navTitles.[1].name}}</a>
+                </li>
+            </ul>
+            <aside class="d-flex align-items-center gap-2">
+                <!-- the specific modal is in recruiter.hbs file -->
+                {{#if (isRecruiter role)}}
+                    <button class="btn btn-update" id="add-organization-offer">Ajouter une offre</button>
+                {{/if}}
+                {{#unless (isAdmin role)}}
+                    <button class="btn btn-add" data-open-modal="organization">{{navTitles.[2].name}}</button>
+                {{/unless}}
+                <button class="btn btn-remove" id="logout-btn">Se déconnecter</button>
+                {{#if (isAdmin role)}}
+                    <button class="btn mx-1" id="notification-button">
+                        <img src="images/notif.png" alt="Jobs">
+                    </button>
+                {{/if}}
+                <img class="profile-icon" alt="profile icon" src="images/sorbonne_logo.jpg"/>
+            </aside>
+        </div>
+        {{#if (isAdmin role)}}
+            {{>notification-popup notifs=notificationsContents}}
+        {{/if}}
+    </nav>
 </header>

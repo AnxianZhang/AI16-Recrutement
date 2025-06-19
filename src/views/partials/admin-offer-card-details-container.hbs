@@ -1,0 +1,33 @@
+<div class="profile-card">
+    <div class="user-info">
+        <div class="organization-logo">
+            <img src="images/sorbonne_logo.jpg" alt="Logo">
+        </div>
+        <div>
+            <h5><strong id="user-manager-name">{{lastName}}, {{firstName}}</strong></h5>
+            <p class="mb-0"><em id="user-manager-status">Statut: {{status}}</em></p>
+            <a href="mailto:utilisateur@gmail.com" id="user-manager-email">{{email}}</a>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <h6 class="text-primary" id="user-manager-role">Role: {{userType}}</h6>
+        <p class="mb-0"><em id="user-manager-created-at">Date de création: {{createdAt}}</em></p>
+        <p id="user-manager-phone">Téléphone: {{phoneNumber}}</p>
+    </div>
+
+    <div class="d-flex flex-column align-items-end gap-2">
+        <div class="flex">
+            <button id="btn-update-user" class="btn btn-update">Mettre à jour</button>
+            <button id="btn-set-admin-user" class="btn btn-other"> + role admin</button>
+        </div>
+        <button id="btn-toggle-user" class="btn btn-add">
+            {{#if (isUserActive status)}}
+                Bannir
+            {{else}}
+                Débannir
+            {{/if}}
+        </button>
+        <button id="btn-remove-user" class="btn btn-remove">Supprimer</button>
+    </div>
+</div>

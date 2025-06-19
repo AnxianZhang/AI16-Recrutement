@@ -1,0 +1,38 @@
+<script type="module" src="js/events/load-cards-events.js"></script>
+<section id="search-container">
+    <aside class="search-box">
+        <img class="search-icon" src="images/search_icon.png" alt="search.img">
+        <input name="searchPattern" type="text" class="form-control border-0 bg-transparent" placeholder="Rechercher...">
+    </aside>
+    <button class="btn btn-add d-flex align-items-center justify-content-center gap-2 filter-button open-close-filter">
+        Filtres
+        <img class="filter-icon" src="images/filter_icon.png" alt="filter.img">
+    </button>
+    <button class="btn btn-update" id="search-btn">Rechercher</button>
+</section>
+
+<form class="filters-form modal modal-dialog modal-content">
+    <header class="modal-header">
+        <h5 class="modal-title">Les filtres</h5>
+        <button type="button" class="btn-close open-close-filter" data-bs-dismiss="modal" aria-label="Close"></button>
+
+    </header>
+    <div class="modal-body">
+        {{#each filters as | f |}}
+            <article class="filter-section">
+                <h5>
+                    {{#if f.imagePath}}
+                        <img src="{{f.imagePath}}" alt="{{f.groupTitle}}">
+                    {{/if}}
+                    {{f.groupTitle}}
+                </h5>
+                {{>components/toggle-button labels=f.entities groupTitle=f.groupTitle type=f.type}}
+            </article>
+        {{/each}}
+    </div>
+    <footer class="modal-footer d-flex justify-content-start">
+        <button type="submit" class="btn btn-update open-close-filter">Rechercher</button>
+        <button type="button" class="btn btn-remove open-close-filter" data-bs-dismiss="modal">Fermer</button>
+        <button type="button" class="btn btn-reset"><img src="images/reset.png" alt="Sort"> Annuler</button>
+    </footer>
+</form>

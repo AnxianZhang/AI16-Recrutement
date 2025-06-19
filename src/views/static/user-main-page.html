@@ -7,7 +7,7 @@
     <title>Offre d'emploi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="../styles/global.css" rel="stylesheet">
-    <link href="../styles/job-offer-card.css" rel="stylesheet">
+    <link href="../styles/card-list.css" rel="stylesheet">
     <link href="../styles/search-bar.css" rel="stylesheet">
     <link href="../styles/left-navigation.css" rel="stylesheet">
     <link href="../styles/nav-bar.css" rel="stylesheet">
@@ -28,35 +28,35 @@
             <button class="btn btn-add">Devenir recruteur</button>
             <button class="btn btn-remove">Se déconnecter</button>
             <button class="btn mx-1">
-                <img src="../public/images/notif.png" alt="Jobs">
+                <img src="../images/notif.png" alt="Jobs">
             </button>
-            <img class="profile-icon" alt="profile icon" src="../public/images/sorbonne_logo.jpg"/>
+            <img class="profile-icon" alt="profile icon" src="../images/sorbonne_logo.jpg"/>
         </aside>
     </div>
 </nav>
 
     <main class="main-content">
-        <article class="job-navigation">
+        <article id="content-navigation">
             <section class="search-container">
                 <aside class="search-box">
-                    <img class="search-icon" src="../public/images/search_icon.png" alt="search.img">
+                    <img class="search-icon" src="../images/search_icon.png" alt="search.img">
                     <input type="text" class="form-control border-0 bg-transparent" placeholder="Search...">
                 </aside>
                 <button class="btn btn-add d-flex align-items-center justify-content-center gap-2">
                     Filtres
-                    <img class="filter-icon" src="../public/images/filter_icon.png" alt="filter.img">
+                    <img class="filter-icon" src="../images/filter_icon.png" alt="filter.img">
                 </button>
                 <button class="btn btn-update">Search</button>
             </section>
 
             <section class="container mt-4">
-                <div class="job-card d-flex">
+                <div class="app-card d-flex">
                     <aside class="d-flex align-items-start flex-grow-1">
                         <div class="organization-logo">
-                            <img src="../public/images/sorbonne_logo.jpg" alt="Logo">
+                            <img src="../images/sorbonne_logo.jpg" alt="Logo">
                         </div>
-                        <div class="job-content ms-3">
-                            <p class="job-title">Titre de l'offre / Intitulé</p>
+                        <div class="card-content ms-3">
+                            <p class="card-title">Titre de l'offre / Intitulé</p>
                             <p>Nom de l'organisation</p>
                             <p>Lieu: Ville, Département, Pays</p>
                             <p class="text-muted job-published">Publiée il y a n jours</p>
@@ -69,13 +69,13 @@
         <article class="job-offer-container">
             <div class="d-flex align-items-center mb-3">
                 <div class="organization-logo">
-                    <img src="../public/images/sorbonne_logo.jpg" alt="Logo">
+                    <img src="../images/sorbonne_logo.jpg" alt="Logo">
                 </div>
                 <div>
                     <h5 class="mb-0">Nom de l'organisation</h5>
                 </div>
             </div>
-            <h3 class="fw-bold job-title">Titre de l'offre / Intitulé</h3>
+            <h3 class="fw-bold card-title">Titre de l'offre / Intitulé</h3>
             <p class="text-muted">Lieu: Ville, Département, Pays</p>
             <button class="btn btn-update mt-3 mb-3">Candidater</button>
             <hr>

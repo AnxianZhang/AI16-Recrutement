@@ -1,0 +1,21 @@
+<script type="module" src="{{scriptOnSubmit}}"></script>
+
+<h2 class="fw-bold">{{pageTitle}}</h2>
+<form id="authentication-form">
+    {{#each inputs}}
+        <div class="d-flex gap-2">
+            {{#each this}}
+                {{>components/large-input type=type name=name placeholder=placeholder}}
+            {{/each}}
+        </div>
+    {{/each}}
+
+    {{#if isConnection}}
+        <a href="#" class="d-block mb-3 text-white-50 password-forgot">Mot de passe oublié ?</a>
+    {{/if}}
+
+    <div id="error-message" class="mb-3"></div>
+
+    <button class="btn btn-warning w-100">{{textButton}}</button>
+    <p class="mt-3 no-account">{{changePage.message}}<a href="{{changePage.link}}" class="text-warning">{{changePage.clickable}}</a></p>
+</form>

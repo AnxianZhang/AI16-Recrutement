@@ -1,2 +1,16 @@
-{{title}}
-<p>Index work</p>
+{{> aside-background-form }}
+
+<main id="authentication-container">
+    <div class="content">
+        <section class="left-panel">
+            {{> auth-form }}
+
+            <!-- TODO: these buttons need to be removed / commented at the end of dev -->
+            <br/>
+            <button id="dev-admin" class="btn-remove">Connect as admin</button>
+            <button id="dev-recruiter" class="btn-update">Connect as recruiter</button>
+            <button id="dev-candidate" class="btn-add">Connect as candidate</button>
+        </section>
+        {{> illustration-panel-form }}
+    </div>
+</main>

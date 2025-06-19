@@ -13,13 +13,17 @@ p {
 .main-content {
     display: flex;
     margin: auto 4em;
-    height: 58rem;
+    height: 93.5vh;
 }
 
-.job-offer-container, #user-container {
+#content-detail-container {
+    overflow-y: scroll;
+}
+
+#content-detail-container, #user-container {
     width: 100%;
     margin: 0 auto;
-    padding: 20px;
+    padding: 3.5em;
     background: white;
     border-radius: 0 20px 0 0;
 }
@@ -46,6 +50,17 @@ p {
     background-color: #ca6666;
 }
 
+.btn-other {
+    background-color: gray;
+    color: white;
+    border-radius: 20px;
+}
+
+.btn-other:hover {
+    background-color: #b5b5b5;
+    color: black;
+}
+
 .btn-update {
     background-color: #ffcc00;
     color: black;
@@ -55,4 +70,26 @@ p {
 .btn-update:hover {
     background-color: #e1b500;
     color: white;
+}
+
+.btn-reset:hover {
+    box-shadow: 5px 5px 8px rgba(175, 152, 152, 0.1);
+}
+
+.pending, .refuse, .accept {
+    border-radius: 25px;
+    padding: 0.25em 0.5em;
+    text-align: center;
+}
+
+.pending {
+    background-color: rgba(255, 204, 0, 0.75);
+}
+
+.refuse {
+    background-color: rgba(229, 115, 115, 0.75);
+}
+
+.accept {
+    background-color: rgba(142, 209, 220, 0.75);
 }

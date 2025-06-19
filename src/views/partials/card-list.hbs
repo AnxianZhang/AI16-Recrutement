@@ -1,0 +1,16 @@
+<section id="cards-container">
+    <!--  Displaying cards  -->
+    {{#with cards}}
+        {{#if contents}}
+            {{#each contents}}
+                {{>card this cardType=../type cardApiOnClick=../apiClick cardButtons=../buttons}}
+            {{/each}}
+        {{else}}
+            <blockquote class="blockquote text-center mt-5">
+                <h2>Pas de contenu trouvé</h2>
+                <footer class="blockquote-footer">Réessayez plus tard</footer>
+            </blockquote>
+        {{/if}}
+    {{/with}}
+    {{>pagination-nav}}
+</section>
